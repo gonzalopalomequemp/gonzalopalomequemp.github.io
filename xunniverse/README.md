@@ -1,6 +1,6 @@
-# Xunniverse · juego online (fase 2)
+# Xunniverse · juego online (fase 3)
 
-Mesa para jugar Xunniverse entre dos personas por internet o contra la IA, con el reglamento aplicado.
+Mesa para jugar Xunniverse entre dos personas por internet o contra la IA, con el reglamento aplicado y los efectos de las 220 cartas automáticos.
 
 - `index.html`, `style.css`: la página.
 - `engine.js`: lee el texto de los efectos de las 220 cartas y los convierte en efectos que el juego entiende.

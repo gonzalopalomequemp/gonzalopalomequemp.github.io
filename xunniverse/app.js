@@ -1,6 +1,6 @@
 'use strict';
 /* =========================================================
-   Xunniverse · mesa online (fase 2: reglas estrictas)
+   Xunniverse · mesa online (fase 3: reglas estrictas y efectos automáticos)
    Dos jugadores, conexión directa entre navegadores (PeerJS).
    Cada jugador controla sus propias cartas; las acciones sobre
    cartas del rival se envían como pedidos y las aplica su dueño.
@@ -392,7 +392,7 @@ const shortFx = t => { const s = t.replace(/^\([^)]*\)\s*/, ''); return s.length
 function allEffects() {
   const list = effectsOf(() => true);
   if (!list.length) { toast('No tenés efectos para usar ahora.'); return }
-  modal(`<h3>Tus efectos</h3><p class="hint">⚡ se aplica solo · ✋ lo aplicás con la caja de herramientas.</p><div class="fxlist">${list.map((u, i) => `<button class="ghost fxb ${u.ok ? '' : 'off'}" data-i="${i}"><b>${esc(u.s.card.n)}</b> ${u.auto ? '⚡' : '✋'}<span>${esc(u.s.e.text.replace(/^\([^)]*\)\s*/, ''))}</span>${u.ok ? '' : `<em>${esc(u.why)}</em>`}</button>`).join('')}</div><div class="acts"><button class="main" onclick="closeModal()">Cerrar</button></div>`, b => {
+  modal(`<h3>Tus efectos</h3><p class="hint">Tocá un efecto para usarlo. Los grises no se pueden usar ahora.</p><div class="fxlist">${list.map((u, i) => `<button class="ghost fxb ${u.ok ? '' : 'off'}" data-i="${i}"><b>${esc(u.s.card.n)}</b> ${u.auto ? '⚡' : '✋'}<span>${esc(u.s.e.text.replace(/^\([^)]*\)\s*/, ''))}</span>${u.ok ? '' : `<em>${esc(u.why)}</em>`}</button>`).join('')}</div><div class="acts"><button class="main" onclick="closeModal()">Cerrar</button></div>`, b => {
     b.querySelectorAll('.fxb').forEach(el => el.onclick = () => { const u = list[+el.dataset.i]; closeModal(); act(() => runEffect(u)) })
   })
 }
@@ -482,7 +482,7 @@ $('#btnLeave').onclick = () => modal(`<h3>¿Salir de la partida?</h3><p class="h
 $('#lnkRules').onclick = e => { e.preventDefault(); modal(`<h3>Cómo se juega en la mesa</h3>
 <p><b>Reglas estrictas:</b> el juego solo deja hacer lo que permite el reglamento. Las cartas que podés jugar se ven resaltadas en tu mano.</p><br>
 <p><b>Tu turno:</b> al empezar se Reaniman tus Caídos, se Recargan tus Minerales y robás 1. En la fase de <b>Minerales e Invocación</b> bajás hasta 2 cartas a Minerales, Invocás pagando el Coste (el juego elige los Minerales y te avisa si resuena) y Equipás 1 Objeto. Después, en <b>Combate</b>, cada Personaje ataca 1 vez (no el turno en que entra, salvo un efecto). Al terminar, mano máxima 6.</p><br>
-<p><b>Efectos:</b> los de «Al Invocar», inicio de turno, los que se activan al atacar o al dejar Caído, y los bonos de Ataque y Defensa se aplican solos. Los de «Una vez por turno» se usan desde el menú de la carta o el botón <b>Efectos</b>: ⚡ se aplica solo; ✋ es un efecto que el juego todavía no entiende y lo aplicás con la caja de herramientas.</p><br>
+<p><b>Efectos:</b> todos los efectos de las 220 cartas se aplican solos. Los de «Al Invocar», inicio de turno, Resonancia, «cuando ataca» o «cuando deja Caído», los bonos y las protecciones funcionan sin que hagas nada (si son opcionales, el juego te pregunta). Los de «Una vez por turno» o «Una vez por partida» se usan desde el menú de la carta o el botón <b>Efectos</b>, y el juego controla que no los repitas.</p><br>
 <p><b>Combate:</b> Ataque contra Defensa (con todos los bonos). El que pierde queda Caído; empate, los dos. Atacar a un Caído lo Destruye. Si el rival no tiene Personajes En pie, atacás su Vida o su Ubicación.</p>
 <div class="acts"><button class="main" onclick="closeModal()">Entendido</button></div>`) };
 

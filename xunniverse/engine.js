@@ -303,7 +303,64 @@ const XE = (() => {
     return { kind: 'manual', note: true }
   }
 
-  function init(cards) { CARDS = cards; BY = {}; cards.forEach(c => BY[c.id] = c); cards.forEach(c => c.E = compile(c)) }
+
+  /* ---------------- fase 3: efectos especiales escritos carta por carta ---------------- */
+  const OVR = {
+    4: { 0: { kind: 'act', once: 'turn', cost: { c: 'life', n: 3 }, ops: [{ op: 'handReset' }] } },
+    6: { 0: { kind: 'act', once: 'turn', ops: [{ op: 'shield', max: 10 }] } },
+    7: { 1: { kind: 'repl', repl: 'hand', names: ['Julio Rosas'], optional: true } },
+    8: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', cl: 'Sin efecto', max: 6 }] } },
+    20: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', max: 12, resMax: 18, back: true, rush: true }] }, 1: { kind: 'auto' } },
+    21: { 0: { kind: 'start', once: 'game', cond: { t: 'ownUp' }, optional: true, ops: [{ op: 'reviveSelf' }] } },
+    23: { 2: { kind: 'invoke', res: true, ops: [{ op: 'shieldOthers' }] } },
+    28: { 1: { kind: 'act', once: 'turn', cost: { c: 'destroyOwn', other: true }, ops: [{ op: 'fallOpp' }] } },
+    31: { 2: { kind: 'resMod', mod: { freeLoc: true } } },
+    36: { 1: { kind: 'auto' } },
+    38: { 1: { kind: 'stat', cond: { t: 'inField', names: ['WolfJak'], side: 'opp' }, tgt: { t: 'self' }, b: { a: 5, d: 0 }, subs: [] }, 2: { kind: 'invoke', res: true, ops: [{ op: 'steal', cl: 'Sin efecto', max: 6 }] } },
+    40: { 0: { kind: 'act', once: 'game', cond: { t: 'eqNamed', names: ['Pistola de Cryssis'] }, ops: [{ op: 'destroyOpp', fallen: false, max: 20, anyName: 'Red Glove' }] } },
+    41: { 0: { kind: 'onKO', on: 'any', cl: 'Con efecto', optional: true, ops: [{ op: 'targetToMins' }] }, 2: { kind: 'invoke', res: true, optional: true, ops: [{ op: 'oppDiscToMins', cl: 'Con efecto' }] } },
+    42: { 2: { kind: 'resMod', mod: { equipFound: true } } },
+    51: { 1: { kind: 'auto' } },
+    57: { 2: { kind: 'invoke', res: true, ops: [{ op: 'copyAtk' }] } },
+    66: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', fallen: true, max: 10 }] } },
+    69: { 0: { kind: 'act', once: 'turn', ops: [{ op: 'swap' }] } },
+    76: { 0: { kind: 'onSelfDestroyed', optional: true, ops: [{ op: 'destroyOpp', fallen: true }] } },
+    81: { 1: { kind: 'onKO', on: 'fall', once: 'turn', optional: true, ops: [{ op: 'freeInvoke', from: ['hand'], spec: { cl: 'Sin efecto', max: 8 } }] } },
+    82: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', up: true, max: 12, back: true }] }, 2: { kind: 'invoke', res: true, ops: [{ op: 'protectSelf' }] } },
+    83: { 1: { kind: 'act', once: 'game', cond: { t: 'anyFallen' }, ops: [{ op: 'reviveSelf', pay: true }] } },
+    93: { 0: { kind: 'onKO', on: 'fall', once: 'turn', ops: [{ op: 'extraAttack' }] } },
+    97: { 0: { kind: 'invoke', optional: true, ops: [{ op: 'stealEquip', to: 'pick' }] } },
+    100: { 1: { kind: 'onKO', on: 'fall', once: 'turn', optional: true, ops: [{ op: 'bounceTarget' }] } },
+    107: { 0: { kind: 'act', once: 'turn', ops: [{ op: 'steal', fallen: true, max: 6 }] } },
+    121: { 1: { kind: 'onKO', on: 'fall', cond: { t: 'holderIs', names: ['Lirfis'] }, ops: [{ op: 'oppLife', n: -3 }] } },
+    124: { 1: { kind: 'onKO', on: 'fall', ops: [{ op: 'noReTarget' }] } },
+    132: { 1: { kind: 'onKO', on: 'fall', cond: { t: 'holderIs', names: ['Caronte'] }, ops: [{ op: 'destroyTarget' }] } },
+    136: { 0: { kind: 'onKO', on: 'fall', once: 'turn', ops: [{ op: 'markBonus' }] }, 1: { kind: 'auto' } },
+    142: { 1: { kind: 'oppStat', names: ['Espada Fundamental'], b: { a: -5, d: 0 } } },
+    150: { 2: { kind: 'resIthar' } },
+    159: { 1: { kind: 'rule', rule: 'noFallAtk', tgt: { t: 'holder' } } },
+    164: { 2: { kind: 'invoke', res: true, ops: [{ op: 'protectAf', af: 'Blanco' }] } },
+    169: { 1: { kind: 'repl', repl: 'fall', self: true, combatOnly: true, once: 'game' } },
+    171: { 0: { kind: 'act', once: 'turn', ops: [{ op: 'stealEquip', to: 'self' }] } },
+    173: { 1: { kind: 'auto' } },
+    184: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', max: 10, back: true, rush: true }] } },
+    190: { 1: { kind: 'act', once: 'turn', cost: { c: 'destroyOwn', other: true }, ops: [{ op: 'destroyOpp', maxPaid: true }] } },
+    191: { 1: { kind: 'repl', repl: 'hand', names: ['Ladrón de Ordihazaz', 'Sorhem', 'Baguera'], optional: true } },
+    198: { 0: { kind: 'onKO', on: 'destroy', cond: { t: 'eqNamed', names: ['Facón del caudillo'] }, ops: [{ op: 'myLife', n: 4 }] } },
+    199: { 0: { kind: 'repl', repl: 'hand', self: true, combatOnly: true, notByEq: 'Facón del caudillo' } },
+    201: { 0: { kind: 'act', once: 'game', ops: [{ op: 'steal', max: 12, locMax: { names: ['Salamanca do Jarau'], max: 16 } }] }, 1: { kind: 'auto' } },
+    207: { 0: { kind: 'redirect', once: 'turn' } },
+    211: { 0: { kind: 'saveDestroyed', once: 'turn' } },
+    212: { 1: { kind: 'seal' } },
+    216: { 1: { kind: 'act', once: 'turn', cond: { t: 'loc', names: ['Mundo onírico'] }, ops: [{ op: 'fallOpp', max: 12 }] } },
+    223: { 1: { kind: 'stat', cond: { t: 'holderAf', af: 'Negro' }, tgt: { t: 'holder' }, b: { a: 2, d: 0 }, subs: [] } },
+    225: { 1: { kind: 'onKO', on: 'fall', cond: { t: 'eqOther', names: ['Armadura de Kotar'] }, ops: [{ op: 'destroyTarget' }] } },
+    226: { 0: { kind: 'auto', immune: true }, 1: { kind: 'act', once: 'turn', ops: [{ op: 'kennAxis' }] } },
+  };
+  function applyOverrides(cards) {
+    for (const c of cards) { const o = OVR[c.id]; if (!o) continue; for (const k in o) { const e = c.E[+k]; if (!e) continue; const keep = { text: e.text, card: e.card, idx: e.idx, zone: e.zone, part: e.part }; for (const p of Object.keys(e)) delete e[p]; Object.assign(e, keep, o[k]) } }
+  }
+  function init(cards) { CARDS = cards; BY = {}; cards.forEach(c => BY[c.id] = c); cards.forEach(c => c.E = compile(c)); applyOverrides(cards) }
   return { init, norm, nameIs, splitNames, parseBonus, parseCond, SIX, COLW, get BY() { return BY }, get CARDS() { return CARDS } }
 })();
 if (typeof module !== 'undefined') module.exports = XE;

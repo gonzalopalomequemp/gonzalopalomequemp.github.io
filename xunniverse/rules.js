@@ -21,6 +21,8 @@ const XR = (() => {
   const val = id => { const c = B(id); return c.t === 'P' ? (c.a || 0) + (c.d || 0) + (c.c || 0) * .6 + (c.cl === 'Con efecto' ? 4 : 0) : (c.c || 6) + 6 };
   const inName = (id, names) => names.some(n => XE.nameIs(B(id).n, n));
 
+  const hasSeal = F => F.eq.some(o => B(o.id).E.some(e => e.kind === 'seal'));
+  const isImmune = F => B(F.id).E.some(e => e.immune);
   function newPlayer(name) { return { name, life: 60, deck: [], hand: [], field: [], mins: [], loc: null, disc: [], used: {}, turn: { n: 0, mins: 0, eq: 0, inv: 0, phase: 'main' }, first: false, over: false } }
 
   /* ---------- fuentes de efectos activas ---------- */
@@ -58,6 +60,7 @@ const XR = (() => {
       case 'ownUp': return P.field.some(x => !x.fallen && x !== F && (!cond.af || B(x.id).af.includes(cond.af)));
       case 'minColors': return new Set(P.mins.flatMap(x => B(x.id).mt)).size >= cond.n;
       case 'anyFallen': return P.field.some(x => x.fallen) || oppField.some(x => x.fallen);
+      case 'eqOther': return P.field.some(x => x !== F && x.eq.some(o => inName(o.id, cond.names)));
       case 'ownEqUp': return P.field.some(x => !x.fallen && x.eq.some(o => inName(o.id, cond.names)));
       default: return false
     }
@@ -81,7 +84,9 @@ const XR = (() => {
       const s = st.get(F.u);
       for (const t of F.tmp) { s.A += t.a || 0; s.D += t.d || 0 }
       if (F.res) for (const e of c.E) { if (e.kind === 'resStat') { s.A += e.b.a; s.D += e.b.d } if (e.kind === 'resRule' && e.rule === 'rush' && F.t === P.turn.n) s.rush = true }
-      if (F.prot && F.prot >= P.turn.n) s.noDestroy = true;
+      if (F.prot != null && F.prot >= P.turn.n) s.noDestroy = true;
+      if (F.shield != null && F.shield >= P.turn.n) s.noAtk = true;
+      for (const o of F.eq) if (o.bonus) s.A += o.bonus;
     }
     const apply = (list, b) => list.forEach(F => { const s = st.get(F.u); if (s) { s.A += b.a || 0; s.D += b.d || 0 } });
     const handle = (s, Pown, isOpp) => {
@@ -114,6 +119,8 @@ const XR = (() => {
     };
     for (const s of sources(P)) handle(s, P, false);
     if (O && O.srcIds) for (const id of O.srcIds) for (const e of B(id).E) if (e.kind === 'stat' && e.tgt && e.tgt.t === 'all' && !e.cond) handle({ e, F: null, src: 'opp' }, P, true);
+    if (O && O.srcEq) for (const id of O.srcEq) for (const e of B(id).E) if (e.kind === 'oppStat') apply(P.field.filter(F => F.eq.some(o => inName(o.id, e.names)) && !isImmune(F)), e.b);
+    for (const F of P.field) { const x = st.get(F.u); if (F.setA && F.setA.until >= P.turn.n) x.A = F.setA.v; if (F.swap === P.turn.n) { const t = x.A; x.A = x.D; x.D = t } }
     for (const x of st.values()) { if (x.canAttack) x.noAttack = false; x.D = Math.max(0, x.D); x.A = Math.max(0, x.A) }
     return st
   }
@@ -126,10 +133,10 @@ const XR = (() => {
     const st = stats(P, O);
     return Object.assign({
       name: P.name, life: P.life, hand: P.hand.length, deck: P.deck.length, disc: P.disc.map(c => c.id),
-      field: P.field.map(F => { const s = st.get(F.u); return { u: F.u, id: F.id, fallen: F.fallen, eq: F.eq.map(o => o.id), A: s.A, D: s.D, noAtk: s.noAtk, stolen: !!F.stolen } }),
+      field: P.field.map(F => { const s = st.get(F.u); return { u: F.u, id: F.id, fallen: F.fallen, eq: F.eq.map(o => o.id), eqU: F.eq.map(o => ({ id: o.id, u: o.u })), A: s.A, D: s.D, noAtk: s.noAtk, stolen: !!F.stolen } }),
       mins: P.mins.map(x => ({ u: x.u, id: x.id, tap: x.tap })), loc: P.loc ? { u: P.loc.u, id: P.loc.id } : null,
       avail: sum(P.mins.filter(x => !x.tap).map(x => minVal(P, x))), turnN: P.turn.n, phase: P.turn.phase,
-      srcIds: [...(P.loc ? [P.loc.id] : []), ...P.field.map(F => F.id)]
+      srcIds: [...(P.loc ? [P.loc.id] : []), ...P.field.map(F => F.id)], srcEq: P.field.flatMap(F => F.eq.map(o => o.id)), immune: P.field.filter(isImmune).map(F => F.u)
     }, extra || {})
   }
 
@@ -158,13 +165,13 @@ const XR = (() => {
   function invokeLimit(P) { return P.loc && B(P.loc.id).E.some(e => e.kind === 'oneInvoke') ? 1 : 99 }
   // combinaciones de pago: la de menor sobrante que alcance, priorizando resonar
   function payInfo(P, sel, card) {
-    let tot = 0, res = false, wildUsed = null;
+    let tot = 0, res = false, wildUsed = null; const colors = new Set();
     for (const x of sel) {
       tot += minVal(P, x);
-      if (card.af.length && B(x.id).mt.some(c => card.af.includes(c))) res = true;
-      const w = B(x.id).E.find(e => e.kind === 'wildMin'); if (w && usedOk(P, 'wild:' + x.u, 'turn')) { tot += w.n; if (card.af.length) res = true; wildUsed = x.u }
+      if (card.af.length && B(x.id).mt.some(c => card.af.includes(c))) { res = true; B(x.id).mt.forEach(c => card.af.includes(c) && colors.add(c)) }
+      const w = B(x.id).E.find(e => e.kind === 'wildMin'); if (w && usedOk(P, 'wild:' + x.u, 'turn')) { tot += w.n; if (card.af.length) { res = true; card.af.forEach(c => colors.add(c)) } wildUsed = x.u }
     }
-    return { tot, res, wildUsed }
+    return { tot, res, wildUsed, colors: [...colors] }
   }
   function bestPay(P, card, cost) {
     const avail = P.mins.filter(x => !x.tap); if (cost <= 0) return { sel: [], tot: 0, res: false };
@@ -183,9 +190,9 @@ const XR = (() => {
     const cost = costOf(P, O, k); if (cost > 0 && !bestPay(P, k, cost)) return `No te alcanza el Mineral (coste ${cost}).`;
     return null
   }
-  function canEquip(P, obj, F, myTurn) {
-    if (!myTurn) return 'No es tu turno.'; if (P.turn.phase !== 'main') return 'Solo se Equipa en la fase de Minerales e Invocación.';
-    if (P.turn.eq >= 1) return 'Ya Equipaste un Objeto este turno.';
+  function canEquip(P, obj, F, myTurn, free) {
+    if (!free) { if (!myTurn) return 'No es tu turno.'; if (P.turn.phase !== 'main') return 'Solo se Equipa en la fase de Minerales e Invocación.';
+    if (P.turn.eq >= 1) return 'Ya Equipaste un Objeto este turno.' }
     if (!F) return null;
     for (const e of B(obj.id).E) {
       if (e.kind === 'rule' && e.rule === 'eqMinCost' && (B(F.id).c || 0) < e.n) return `Solo puede Equiparse a un Personaje de coste ${e.n} o más.`;
@@ -209,27 +216,52 @@ const XR = (() => {
   function placeField(P, c, extra) { const F = Object.assign({ u: c.u, id: c.id, fallen: false, t: P.turn.n, eq: [], tmp: [], res: false, atks: 0, rush: false }, extra || {}); P.field.push(F); return F }
 
   // destruir uno de mis Personajes (con protecciones y reemplazos)
-  async function destroyOwn(env, F, src = 'effect') {
+  async function destroyOwn(env, F, src = 'effect', opts = {}) {
     const P = env.P; if (!P.field.includes(F)) return false; const st = stats(P, env.O).get(F.u);
     if (st.noDestroy) { env.log(`${CN(F.id)} no puede ser Destruido.`); return false }
     if (src === 'effect' && st.noFx) { env.log(`${CN(F.id)} no puede ser Destruido por efectos de cartas.`); return false }
     for (const s of sources(P)) {
       const e = s.e; if (e.kind !== 'repl') continue;
-      if (e.self && s.F === F && e.repl === 'hand') { P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); P.hand.push({ u: F.u, id: F.id }); env.log(`${CN(F.id)} iba a ser Destruido: vuelve a la mano de ${NM(P)}.`); return false }
-      if (e.any && e.repl === 'fall' && usedOk(P, key(s), e.once) && !F.fallen) {
-        if (await env.confirm(`¿Usar ${B(s.card.id).n} para que ${B(F.id).n} quede Caído en vez de Destruido?`, true)) { markUsed(P, key(s), e.once); await fallOwn(env, F, 'effect'); env.log(`${CN(s.card.id)}: ${CN(F.id)} queda Caído en lugar de ser Destruido.`); return false }
+      const applies = e.self ? s.F === F : e.names ? inName(F.id, e.names) : !!e.any; if (!applies) continue;
+      if (e.combatOnly && src !== 'combat') continue;
+      if (e.notByEq && (opts.byEq || []).some(id => XE.nameIs(B(id).n, e.notByEq))) continue;
+      if (!usedOk(P, key(s), e.once)) continue;
+      if (e.repl === 'hand') {
+        if (opts.seal || F.stolen) continue;
+        if (e.optional && !(await env.confirm(`${B(F.id).n} va a ser Destruido. ¿Usar ${s.card.n} para devolverlo a tu mano?`, true))) continue;
+        markUsed(P, key(s), e.once); P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); P.hand.push({ u: F.u, id: F.id });
+        env.log(`${CN(F.id)} iba a ser Destruido: vuelve a la mano de ${NM(P)}${s.card.id !== F.id ? ` (${CN(s.card.id)})` : ''}.`); return false
+      }
+      if (e.repl === 'fall') {
+        if (e.any && F.fallen) continue;
+        if (!(await env.confirm(`${B(F.id).n} va a ser Destruido. ¿Usar ${s.card.n} para que quede Caído en su lugar?`, true))) continue;
+        markUsed(P, key(s), e.once); if (!F.fallen) await fallOwn(env, F, 'effect');
+        env.log(`${CN(s.card.id)}: ${CN(F.id)} queda Caído en lugar de ser Destruido.`); return false
       }
     }
+    const hadHoja = F.eq.some(o => inName(o.id, ['Hoja sagrada']));
     P.field.splice(P.field.indexOf(F), 1); toDisc(P, F);
-    if (F.stolen) env.req({ act: 'addDisc', id: F.id, u: F.u });
-    env.log(`${CN(F.id)} se Destruye.`);
+    const dEntry = P.disc.find(c => c.u === F.u); if (dEntry && opts.seal) dEntry.sealed = true;
+    if (F.stolen) env.req({ act: 'addDisc', id: F.id, u: F.u, seal: !!opts.seal });
+    env.log(`${CN(F.id)} se Destruye${opts.seal ? ' (no podrá volver: descanso eterno)' : ''}.`);
+    // WolfJak: si tenía la Hoja sagrada, vuelve al inicio del siguiente turno
+    if (inName(F.id, ['WolfJak']) && hadHoja && !F.stolen && usedOk(P, 'wolfrev', 'game') && !opts.seal) { markUsed(P, 'wolfrev', 'game'); (P.revive = P.revive || []).push(F.u); env.log(`${CN(F.id)} tenía la Hoja sagrada: podrá volver al inicio del próximo turno.`) }
+    // efectos propios al ser Destruido (Caronte)
+    for (const e of B(F.id).E) if (e.kind === 'onSelfDestroyed') { if (e.optional && !(await env.confirm(`¿Usar el efecto de ${B(F.id).n}?`, true))) continue; env.log(`Efecto de ${CN(F.id)}:`); await runOps(env, e.ops, { e, card: B(F.id), F: null, src: 'disc', entry: dEntry }) }
     for (const s of sources(P)) if (s.e.kind === 'onOwnDestroyed' && usedOk(P, key(s), s.e.once)) { markUsed(P, key(s), s.e.once); env.log(`Efecto de ${CN(s.card.id)}:`); await runOps(env, s.e.ops, s) }
+    // Laguna de Brea: Descartar 1 para devolverlo a la mano
+    for (const s of sources(P)) if (s.e.kind === 'saveDestroyed' && usedOk(P, key(s), s.e.once) && dEntry && !dEntry.sealed && P.hand.length) {
+      if (!(await env.confirm(`¿Usar ${s.card.n}: Descartar 1 carta para devolver ${B(F.id).n} a tu mano?`, true))) continue;
+      const it = await pickOne(env, 'Descartá 1 carta', P.hand.map(c => ({ id: c.id, u: c.u, label: B(c.id).n, score: -val(c.id) })), true); if (!it) continue;
+      markUsed(P, key(s), s.e.once); P.disc.push(P.hand.splice(P.hand.findIndex(x => x.u === it.u), 1)[0]); P.disc.splice(P.disc.indexOf(dEntry), 1); P.hand.push({ u: dEntry.u, id: dEntry.id });
+      env.log(`${CN(s.card.id)}: ${NM(P)} Descarta ${CN(it.id)} y ${CN(F.id)} vuelve a su mano.`)
+    }
     return true
   }
   async function fallOwn(env, F, src = 'effect', by = null) {
     const P = env.P; if (!P.field.includes(F) || F.fallen) return;
     // Nobi: volver a la mano en lugar de quedar Caído
-    if (src === 'combat') for (const e of B(F.id).E) if (e.kind === 'manual' && /va a quedar Ca[ií]do en combate, puedes devolverlo a tu mano/i.test(e.text)) {
+    if (src === 'combat') for (const e of B(F.id).E) if (/va a quedar Ca[ií]do en combate, puedes devolverlo a tu mano/i.test(e.text)) {
       const k = `${F.u}:${e.idx}`; if (usedOk(P, k, 'turn') && await env.confirm(`¿Devolver a ${B(F.id).n} a tu mano en lugar de que quede Caído?`, true)) { markUsed(P, k, 'turn'); P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); P.hand.push({ u: F.u, id: F.id }); env.log(`${CN(F.id)} vuelve a la mano de ${NM(P)} en lugar de quedar Caído.`); return }
     }
     F.fallen = true; let t = `${CN(F.id)} queda Caído`;
@@ -264,6 +296,8 @@ const XR = (() => {
           if (!it) { env.log(`${NM(P)} Busca en su mazo y no toma ninguna carta.`); break }
           const c = P.deck.splice(P.deck.findIndex(x => x.u === it.u), 1)[0];
           if (o.invoke && B(c.id).t === 'P' && P.field.length < 5) { placeField(P, c); env.log(`${NM(P)} Busca ${CN(c.id)} y lo Invoca sin coste.`); await onInvoked(env, P.field[P.field.length - 1], false) }
+          else if (mods.freeLoc && B(c.id).t === 'U' && await env.confirm(`¿Poner en juego ${B(c.id).n} sin coste?`, true)) { placeLoc(env, c); env.log(`${NM(P)} Busca ${CN(c.id)} y la pone en juego sin coste (Resonancia).`) }
+          else if (mods.equipFound && B(c.id).t === 'O' && self && P.field.includes(self) && !canEquip(P, c, self, true, true) && await env.confirm(`¿Equipar ${B(c.id).n} a ${B(self.id).n} sin que cuente como tu Objeto del turno?`, true)) { self.eq.push({ u: c.u, id: c.id }); env.log(`${NM(P)} Busca ${CN(c.id)} y lo Equipa a ${CN(self.id)} (Resonancia).`) }
           else { P.hand.push(c); env.log(`${NM(P)} Busca ${CN(c.id)} en su mazo y lo pone en su mano.`) }
           break
         }
@@ -274,7 +308,8 @@ const XR = (() => {
         case 'oppDraw': if (!mods.noOppDraw) env.req({ act: 'draw', n: o.n }); break;
         case 'destroyOppLoc': if (env.O && env.O.loc) env.req({ act: 'destroyLoc', u: env.O.loc.u, src: 'effect' }); else env.note && env.note('El rival no tiene Ubicación.'); break;
         case 'destroyOpp': {
-          const items = oppField(env).filter(f => (o.fallen == null || !!f.fallen === o.fallen) && (!o.max || (B(f.id).c || 0) <= o.max)).map(itemOpp);
+          if (o.maxPaid) o.max = (s && s.paidCost) || 0;
+          const items = oppField(env).filter(f => (o.fallen == null || !!f.fallen === o.fallen) && (o.max == null || (B(f.id).c || 0) <= o.max || (o.anyName && XE.nameIs(B(f.id).n, o.anyName)))).map(itemOpp);
           if (o.all) { items.forEach(it => env.req({ act: 'destroy', u: it.u, src: 'effect' })); if (!items.length) env.note && env.note('No hay Personajes para Destruir.'); break }
           const it = await pickOne(env, 'Destruir un Personaje rival', items); if (it) env.req({ act: 'destroy', u: it.u, src: 'effect' }); break
         }
@@ -304,7 +339,7 @@ const XR = (() => {
         }
         case 'freeInvoke': case 'payInvoke': {
           const zones = { hand: P.hand, deck: P.deck, disc: P.disc }; const items = [];
-          for (const z of o.from) for (const c of zones[z]) { const k = B(c.id); if (k.t !== 'P' && !(o.spec.name && k.t === 'U')) continue; if (o.spec.name && !XE.nameIs(k.n, o.spec.name)) continue; if (o.spec.af && !k.af.includes(o.spec.af)) continue; if (o.spec.cl && k.cl !== o.spec.cl) continue; if (o.spec.max && (k.c || 0) > o.spec.max) continue; if (o.op === 'payInvoke' && !bestPay(P, k, costOf(P, env.O, k, false))) continue; items.push({ id: c.id, u: c.u, label: `${k.n} (${z === 'hand' ? 'mano' : z === 'deck' ? 'mazo' : 'descartes'})`, score: val(c.id), z }) }
+          for (const z of o.from) for (const c of zones[z]) { const k = B(c.id); if (c.sealed) continue; if (k.t !== 'P' && !(o.spec.name && k.t === 'U')) continue; if (o.spec.name && !XE.nameIs(k.n, o.spec.name)) continue; if (o.spec.af && !k.af.includes(o.spec.af)) continue; if (o.spec.cl && k.cl !== o.spec.cl) continue; if (o.spec.max && (k.c || 0) > o.spec.max) continue; if (o.op === 'payInvoke' && !bestPay(P, k, costOf(P, env.O, k, false))) continue; items.push({ id: c.id, u: c.u, label: `${k.n} (${z === 'hand' ? 'mano' : z === 'deck' ? 'mazo' : 'descartes'})`, score: val(c.id), z }) }
           if (P.field.length >= 5) { env.note && env.note('El Campo de batalla está lleno.'); break }
           const it = await pickOne(env, o.op === 'payInvoke' ? 'Invocar pagando su coste' : 'Invocar sin coste', items); if (!it) break;
           const arr = zones[it.z]; const c = arr.splice(arr.findIndex(x => x.u === it.u), 1)[0]; if (it.z === 'deck') shuffle(P.deck);
@@ -328,7 +363,74 @@ const XR = (() => {
         }
         case 'rushSelf': if (self) { self.rush = true } break;
         case 'oppSacrifice': env.req({ act: 'sacrifice' }); break;
-        case 'destroyTarget': if (s && s.target) env.req({ act: 'destroy', u: s.target.u, src: 'effect' }); break;
+        case 'destroyTarget': if (s && s.target) env.req({ act: 'destroy', u: s.target.u, src: 'effect', seal: !!(self && hasSeal(self)) }); break;
+        case 'handReset': {
+          const n = P.hand.length; P.deck.push(...P.hand); P.hand = []; shuffle(P.deck);
+          const it = await pickOne(env, 'Elegí la carta que sacás de tu mazo', P.deck.map(c => ({ id: c.id, u: c.u, label: B(c.id).n, score: val(c.id) })), false);
+          if (it) P.hand.push(P.deck.splice(P.deck.findIndex(x => x.u === it.u), 1)[0]); shuffle(P.deck);
+          env.log(`${NM(P)} devuelve ${n} carta${n === 1 ? '' : 's'} al mazo y saca una a su elección.`); break
+        }
+        case 'shield': {
+          const it = await pickOne(env, 'Elegí el Personaje que no podrá ser atacado', P.field.filter(F => !o.max || (B(F.id).c || 0) <= o.max).map(itemOwn)); if (!it) break;
+          it.ref.shield = P.turn.n; env.log(`${CN(it.id)} no puede ser atacado hasta el final del turno de tu oponente.`); break
+        }
+        case 'shieldOthers': { const l = P.field.filter(F => F !== self); l.forEach(F => F.shield = P.turn.n); env.log(`Los otros Personajes de ${NM(P)} no pueden ser atacados hasta el final del siguiente turno del rival.`); break }
+        case 'protectSelf': if (self) { self.prot = P.turn.n; env.log(`${CN(self.id)} no puede ser Destruido hasta el final del siguiente turno del rival.`) } break;
+        case 'protectAf': { const l = P.field.filter(F => B(F.id).af.includes(o.af)); l.forEach(F => F.prot = P.turn.n); env.log(`Los Personajes de afinidad ${o.af.toLowerCase()} de ${NM(P)} no pueden ser Destruidos hasta el final del siguiente turno del rival.`); break }
+        case 'steal': {
+          if (P.field.length >= 5) { env.note && env.note('Tu Campo de batalla está lleno.'); break }
+          let max = o.max; if (o.resMax && self && self.res) max = o.resMax; if (o.locMax && P.loc && inName(P.loc.id, o.locMax.names)) max = o.locMax.max;
+          const imm = new Set((env.O && env.O.immune) || []);
+          const items = oppField(env).filter(f => !imm.has(f.u) && !f.stolen && (!o.cl || B(f.id).cl === o.cl) && (!max || (B(f.id).c || 0) <= max) && (!o.fallen || f.fallen) && (!o.up || !f.fallen)).map(itemOpp);
+          const it = await pickOne(env, `Tomar el control de un Personaje rival${o.back ? ' hasta el final del turno' : ''}`, items); if (!it) break;
+          env.req({ act: 'steal', u: it.u, back: !!o.back, rush: !!o.rush }); break
+        }
+        case 'reviveSelf': {
+          const e0 = s && s.entry; if (!e0 || !P.disc.includes(e0) || e0.sealed) break; if (P.field.length >= 5) { env.note && env.note('Tu Campo de batalla está lleno.'); break }
+          const k = B(e0.id); if (o.pay) { const pay = bestPay(P, k, costOf(P, env.O, k, false)); if (!pay) { env.note && env.note('No te alcanza el Mineral.'); break } pay.sel.forEach(x => x.tap = true) }
+          P.disc.splice(P.disc.indexOf(e0), 1); const F = placeField(P, e0); env.log(`${NM(P)} Invoca ${CN(e0.id)} desde sus descartes${o.pay ? ' pagando su coste' : ' sin coste'}.`); await onInvoked(env, F, false); break
+        }
+        case 'targetToMins': if (s && s.target) env.req({ act: 'giveToMins', u: s.target.u }); break;
+        case 'oppDiscToMins': {
+          const items = ((env.O && env.O.disc) || []).filter(id => B(id).t === 'P' && (!o.cl || B(id).cl === o.cl)).map((id, i) => ({ id, u: 'd' + i, label: B(id).n, score: val(id) }));
+          const it = await pickOne(env, 'Elegí un Personaje de los descartes rivales para tu Zona de minerales', items); if (it) env.req({ act: 'giveDiscToMins', id: it.id }); break
+        }
+        case 'copyAtk': {
+          if (!self) break; const st = stats(P, env.O);
+          const items = P.field.filter(F => F !== self && !F.fallen).map(F => Object.assign(itemOwn(F), { label: `${B(F.id).n} (Ataque ${st.get(F.u).A})`, A: st.get(F.u).A, score: st.get(F.u).A }))
+            .concat(oppField(env).filter(f => !f.fallen).map(f => Object.assign(itemOpp(f), { label: `${B(f.id).n} (Ataque ${f.A})`, A: f.A, score: f.A })));
+          const it = await pickOne(env, `¿El Ataque de quién copia ${B(self.id).n}?`, items); if (!it) break;
+          self.setA = { v: it.A, until: P.turn.n + 2 }; env.log(`${CN(self.id)} cambia de forma: su Ataque pasa a ser ${it.A} hasta el final de su siguiente turno.`); break
+        }
+        case 'swap': {
+          const it = await pickOne(env, 'Elegí el Personaje que intercambia Ataque y Defensa', P.field.filter(F => !F.fallen).map(itemOwn)); if (!it) break;
+          it.ref.swap = P.turn.n; env.log(`${CN(it.id)} intercambia su Ataque y su Defensa hasta el final del turno.`); break
+        }
+        case 'extraAttack': if (self) { self.atks = Math.max(0, self.atks - 1); env.log(`${CN(self.id)} puede atacar otra vez este turno.`) } break;
+        case 'bounceTarget': if (s && s.target) env.req({ act: 'toHand', u: s.target.u }); break;
+        case 'noReTarget': if (s && s.target) env.req({ act: 'noRe', u: s.target.u }); break;
+        case 'markBonus': {
+          const o2 = s && s.entry; const F = self; if (!o2 || !F) break; o2.bonus = (o2.bonus || 0) + 2;
+          env.log(`${CN(o2.id)}: ${CN(F.id)} gana +2 de Ataque (bono total +${o2.bonus}).`);
+          if (o2.bonus >= 8) { env.log(`El bono de ${CN(o2.id)} llegó a +8: ${CN(F.id)} se Destruye.`); await destroyOwn(env, F, 'effect') }
+          break
+        }
+        case 'stealEquip': {
+          const items = oppField(env).flatMap(f => (f.eqU || []).map(x => ({ id: x.id, u: x.u, holder: f.u, label: `${B(x.id).n} (de ${B(f.id).n})`, score: val(x.id) })));
+          const it = await pickOne(env, 'Elegí el Objeto rival que tomás', items); if (!it) break;
+          let to = self; if (o.to === 'pick') { const t = await pickOne(env, `¿A quién le Equipás ${B(it.id).n}?`, P.field.filter(F => !F.fallen).map(itemOwn)); to = t && t.ref }
+          if (!to) break; env.req({ act: 'takeEquip', holder: it.holder, eqU: it.u, to: to.u }); break
+        }
+        case 'kennAxis': {
+          if (!self) break;
+          const it = await pickOne(env, 'Activá un Eje de Kenn', [{ label: 'Fuerza: +4 de Ataque', k: 'f', score: 3 }, { label: 'Gravedad: +4 de Defensa', k: 'g', score: 2 }, { label: 'Movimiento: puede atacar el turno en que fue Invocado', k: 'm', score: self.t === P.turn.n ? 4 : 0 }, { label: 'Realidad: Recarga 1 Mineral', k: 'r', score: 1 }], false);
+          const k = it ? it.k : 'f';
+          if (k === 'f') { self.tmp.push({ a: 4, d: 0, until: P.turn.n }); env.log(`${CN(self.id)} activa el Eje de la Fuerza: +4 de Ataque.`) }
+          if (k === 'g') { self.tmp.push({ a: 0, d: 4, until: P.turn.n }); env.log(`${CN(self.id)} activa el Eje de la Gravedad: +4 de Defensa.`) }
+          if (k === 'm') { self.rush = true; env.log(`${CN(self.id)} activa el Eje del Movimiento: puede atacar este turno.`) }
+          if (k === 'r') { await runOps(env, [{ op: 'recharge', n: 1 }], s); env.log(`${CN(self.id)} activa el Eje de la Realidad.`) }
+          break
+        }
         case 'fallAttacker': if (s && s.by) env.req({ act: 'fall', u: s.by.u, src: 'effect' }); break;
       }
     }
@@ -336,9 +438,13 @@ const XR = (() => {
   function placeLoc(env, c) { const P = env.P; if (P.loc) { env.log(`${CN(P.loc.id)} se Destruye: entra una Ubicación nueva.`); P.disc.push(P.loc) } P.loc = { u: c.u, id: c.id } }
 
   // al Invocar: efectos «Al Invocar» y los de Resonancia
-  async function onInvoked(env, F, res) {
+  async function onInvoked(env, F, res, colors = []) {
     const card = B(F.id); F.res = !!res;
     const mods = {}; if (res) for (const e of card.E) if (e.kind === 'resMod') Object.assign(mods, e.mod);
+    if (res && card.E.some(e => e.kind === 'resIthar')) {
+      if (colors.includes('Blanco')) { env.log(`${CN(F.id)} resuena con energía blanca: protege a su pueblo.`); changeLife(env, 6) }
+      if (colors.includes('Negro')) { mods.max = 18; env.log(`${CN(F.id)} resuena con energía negra: su efecto al Invocar alcanza coste 18 o menos.`) }
+    }
     for (const e of card.E) {
       if (e.kind !== 'invoke') continue; if (e.res && !res) continue;
       if (e.optional && !(await env.confirm(`¿Usar el efecto de ${card.n}?\n${e.text.replace(/^\([^)]*\)\s*/, '')}`, true))) continue;
@@ -360,7 +466,7 @@ const XR = (() => {
     if (k.t === 'U') { placeLoc(env, c); env.log(`${NM(P)} juega la Ubicación ${CN(c.id)} pagando ${info.tot} de Mineral.`); return true }
     const F = placeField(P, c); P.turn.inv++;
     env.log(`${NM(P)} Invoca ${CN(c.id)} pagando ${info.tot} de Mineral${cost !== (k.c || 0) ? ` (coste ${cost})` : ''}${info.res && k.af.length ? ' · <span class="res">resuena</span>' : ''}.`);
-    env.sync(); await onInvoked(env, F, info.res && k.af.length > 0); return true
+    env.sync(); await onInvoked(env, F, info.res && k.af.length > 0, info.colors); return true
   }
   async function equip(env, obj, F) {
     const P = env.P; P.hand.splice(P.hand.indexOf(obj), 1); F.eq.push({ u: obj.u, id: obj.id }); P.turn.eq++;
@@ -373,8 +479,9 @@ const XR = (() => {
     const add = (s, entry) => {
       const e = s.e; const k = key(s);
       if (e.kind === 'act') {
-        const ok = myTurn && condOk(e.cond, P, O, s.F) && usedOk(P, k, e.once) && costPayable(P, e.cost, s);
-        out.push({ s, key: k, auto: true, ok, why: !myTurn ? 'Solo en tu turno.' : !usedOk(P, k, e.once) ? (e.once === 'game' ? 'Ya lo usaste en esta partida.' : 'Ya lo usaste este turno.') : !condOk(e.cond, P, O, s.F) ? 'No se cumple la condición.' : !costPayable(P, e.cost, s) ? 'No podés pagar su coste.' : '' })
+        const tg = hasTargets(P, O, e.ops, s);
+        const ok = myTurn && condOk(e.cond, P, O, s.F) && usedOk(P, k, e.once) && costPayable(P, e.cost, s) && tg;
+        out.push({ s, key: k, auto: true, ok, why: !myTurn ? 'Solo en tu turno.' : !usedOk(P, k, e.once) ? (e.once === 'game' ? 'Ya lo usaste en esta partida.' : 'Ya lo usaste este turno.') : !condOk(e.cond, P, O, s.F) ? 'No se cumple la condición.' : !costPayable(P, e.cost, s) ? 'No podés pagar su coste.' : !tg ? 'No hay objetivos válidos.' : '' })
       } else if (e.kind === 'manual' && !e.note) {
         const once = /Una vez por partida/i.test(e.text) ? 'game' : /Una vez por turno/i.test(e.text) ? 'turn' : null;
         const ownTurnOnly = e.act; const ok = (!ownTurnOnly || myTurn) && usedOk(P, k, once);
@@ -385,6 +492,24 @@ const XR = (() => {
     };
     for (const s of sources(P)) if (s.src !== 'mins') add(s);
     return out
+  }
+  function hasTargets(P, O, ops, s) {
+    const of = (O && O.field) || [];
+    return ops.every(o => {
+      switch (o.op) {
+        case 'fallOpp': return of.some(f => !f.fallen && (!o.max || (B(f.id).c || 0) <= o.max));
+        case 'destroyOpp': return o.maxPaid ? of.length > 0 : of.some(f => (o.fallen == null || !!f.fallen === o.fallen) && (o.max == null || (B(f.id).c || 0) <= o.max || (o.anyName && XE.nameIs(B(f.id).n, o.anyName))));
+        case 'steal': return P.field.length < 5 && of.some(f => !f.stolen && !((O && O.immune) || []).includes(f.u) && (!o.cl || B(f.id).cl === o.cl) && (!o.fallen || f.fallen) && (!o.up || !f.fallen));
+        case 'stealEquip': return of.some(f => (f.eqU || []).length);
+        case 'bounce': return of.some(f => (B(f.id).c || 0) <= o.max && (!o.up || !f.fallen) && (o.who !== 'fallen' || f.fallen)) || (o.who === 'fallen' && P.field.some(F => F.fallen));
+        case 'reanimate': return P.field.some(F => F.fallen && (!o.names || inName(F.id, o.names)));
+        case 'recharge': return P.mins.some(x => x.tap);
+        case 'destroyOppLoc': return !!(O && O.loc);
+        case 'shield': case 'tempOwn': case 'swap': return P.field.length > 0;
+        case 'freeInvoke': case 'payInvoke': return P.field.length < 5;
+        default: return true
+      }
+    })
   }
   function costPayable(P, cost, s) {
     if (!cost) return true;
@@ -407,10 +532,14 @@ const XR = (() => {
       case 'fallOwn': { const it = await pickOne(env, 'Elegí el Personaje propio que queda Caído', P.field.filter(F => !F.fallen && (!cost.other || F !== s.F)).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; await fallOwn(env, it.ref, 'effect'); return true }
       case 'destroyThis': {
         if (s.src === 'loc') { env.log(`${NM(P)} Destruye ${CN(P.loc.id)}.`); P.disc.push(P.loc); P.loc = null; return true }
-        if (s.src === 'eq') { const F = s.F; F.eq.splice(F.eq.indexOf(s.entry), 1); P.disc.push(s.entry); env.log(`${NM(P)} Destruye ${CN(s.entry.id)}.`); return true }
+        if (s.src === 'eq') {
+          const F = s.F; F.eq.splice(F.eq.indexOf(s.entry), 1);
+          if (inName(s.entry.id, ['Máquina del tiempo']) && inName(F.id, ['Paradox']) && await env.confirm('Paradox tiene la Máquina del tiempo: ¿devolverla a tu mano en lugar de Destruirla?', true)) { P.hand.push({ u: s.entry.u, id: s.entry.id }); env.log(`${CN(s.entry.id)} vuelve a la mano de ${NM(P)} en lugar de Destruirse.`); return true }
+          P.disc.push(s.entry); env.log(`${NM(P)} Destruye ${CN(s.entry.id)}.`); return true
+        }
         return false
       }
-      case 'destroyOwn': { const it = await pickOne(env, 'Elegí el Personaje propio que se Destruye', P.field.filter(F => F !== s.F).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; return await destroyOwn(env, it.ref, 'cost') }
+      case 'destroyOwn': { const it = await pickOne(env, 'Elegí el Personaje propio que se Destruye', P.field.filter(F => F !== s.F).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; s.paidCost = B(it.id).c || 0; return await destroyOwn(env, it.ref, 'cost') }
       case 'destroyOwnFallen': { const it = await pickOne(env, 'Elegí el Personaje Caído que se Destruye', P.field.filter(F => F.fallen).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; return await destroyOwn(env, it.ref, 'cost') }
       case 'tapOwnAf': { const x = P.mins.filter(x => !x.tap && B(x.id).mt.includes(cost.af)).sort((a, b) => minVal(P, a) - minVal(P, b))[0]; if (!x) return false; x.tap = true; env.log(`${NM(P)} Agota ${CN(x.id)} para pagar el efecto.`); return true }
     }
@@ -475,22 +604,24 @@ const XR = (() => {
     // ¿el defensor esquiva?
     const ans = await env.ask({ q: 'attacked', u: tg.f.u, by: F.id });
     if (ans && ans.dodge) { env.log(`${CN(tg.f.id)} esquiva el ataque: el combate no se realiza.`); return { res: 'dodge' } }
-    const cur = (env.O.field || []).find(x => x.u === tg.f.u) || tg.f;
+    let cur = (env.O.field || []).find(x => x.u === tg.f.u) || tg.f; let A2 = A, D2 = D;
+    if (ans && ans.redirect) { const nf = (env.O.field || []).find(x => x.u === ans.redirect); if (nf) { cur = nf; const cn = combatNumbers(P, env.O, F, { kind: 'pers', f: nf }); A2 = cn.A; D2 = cn.D; env.log(`El ataque se desvía hacia ${CN(nf.id)} (Ataque ${A2} contra Defensa ${D2}).`) } }
+    const by = { u: F.u, id: F.id }, byEq = F.eq.map(o => o.id), seal = hasSeal(F);
     if (cur.fallen) {
-      env.req({ act: 'destroy', u: cur.u, src: 'combat', by: { u: F.u, id: F.id } });
+      env.req({ act: 'destroy', u: cur.u, src: 'combat', by, byEq, seal });
       await koTriggers(env, F, cur, 'destroy'); return { res: 'destroy' }
     }
-    const defFalls = A >= D, atkFalls = A <= D;
-    if (defFalls) { env.req({ act: 'fall', u: cur.u, src: 'combat', by: { u: F.u, id: F.id } }); await koTriggers(env, F, cur, 'fall') }
-    if (atkFalls) { if (st.noFallAtk) env.log(`${CN(F.id)} pierde el combate pero no queda Caído.`); else await fallOwn(env, F, 'combat', { u: cur.u, id: cur.id }) }
-    return { res: defFalls && atkFalls ? 'both' : defFalls ? 'def' : 'atk', A, D }
+    const defFalls = A2 >= D2, atkFalls = A2 <= D2;
+    if (defFalls) { env.req({ act: 'fall', u: cur.u, src: 'combat', by, byEq }); await koTriggers(env, F, cur, 'fall') }
+    if (atkFalls) { if (stats(P, env.O).get(F.u)?.noFallAtk) env.log(`${CN(F.id)} pierde el combate pero no queda Caído.`); else await fallOwn(env, F, 'combat', { u: cur.u, id: cur.id }) }
+    return { res: defFalls && atkFalls ? 'both' : defFalls ? 'def' : 'atk', A: A2, D: D2 }
   }
   async function koTriggers(env, F, target, on) {
     const P = env.P;
     for (const s of sources(P)) {
       const e = s.e; if (e.kind !== 'onKO') continue;
       if (e.any) { if (e.af && !B(F.id).af.includes(e.af)) continue } else if (s.F !== F) continue;
-      if (e.on === 'fall' && on !== 'fall') continue; if (e.on === 'destroy' && on !== 'destroy') continue;
+      if (e.on === 'fall' && on !== 'fall') continue; if (e.on === 'destroy' && on !== 'destroy') continue; if (e.cl && B(target.id).cl !== e.cl) continue;
       if (!condOk(e.cond, P, env.O, s.F) || !usedOk(P, key(s), e.once)) continue;
       if (e.optional && !(await env.confirm(`¿Usar el efecto de ${s.card.n}?`, true))) continue;
       markUsed(P, key(s), e.once); env.log(`Efecto de ${CN(s.card.id)}:`); await runOps(env, e.ops, Object.assign({}, s, { target }))
@@ -508,12 +639,18 @@ const XR = (() => {
     const list = sources(P).filter(s => s.e.kind === 'start' || s.e.kind === 'startRepl');
     for (const s of list) {
       const e = s.e; if (e.kind !== 'start') continue;
-      if (!condOk(e.cond, P, env.O, s.F)) continue;
+      if (!condOk(e.cond, P, env.O, s.F) || !usedOk(P, key(s), e.once)) continue;
+      if (s.src === 'disc' && (s.entry.sealed || P.field.length >= 5)) continue;
       const repl = list.find(x => x.e.kind === 'startRepl' && x.card.id === s.card.id && condOk(x.e.cond, P, env.O, x.F));
       const cancel = s.src === 'eq' && sources(P).some(x => x.e.cancelsStartLoss && x.F === s.F && condOk(x.e.cond, P, env.O, x.F)) && e.ops.every(o => o.op === 'myLife' && o.n < 0);
       if (cancel) continue;
       if (e.optional && !(await env.confirm(`¿Usar el efecto de ${s.card.n}?`, true))) continue;
-      env.log(`Efecto de ${CN(s.card.id)} al inicio del turno:`); await runOps(env, repl ? repl.e.ops : e.ops, s)
+      markUsed(P, key(s), e.once); env.log(`Efecto de ${CN(s.card.id)} al inicio del turno:`); await runOps(env, repl ? repl.e.ops : e.ops, s)
+    }
+    for (const u of (P.revive || []).splice(0)) {
+      const c = P.disc.find(x => x.u === u); if (!c || c.sealed || P.field.length >= 5) continue;
+      if (!(await env.confirm(`¿Invocar sin coste a ${B(c.id).n} desde tus descartes (Hoja sagrada)?`, true))) continue;
+      P.disc.splice(P.disc.indexOf(c), 1); const F = placeField(P, c); env.log(`${CN(c.id)} vuelve desde los descartes sin coste.`); await onInvoked(env, F, false)
     }
   }
   async function endTurn(env) {
@@ -539,7 +676,13 @@ const XR = (() => {
     const P = env.P; const F = r.u ? P.field.find(x => x.u === r.u) : null;
     switch (r.act) {
       case 'fall': if (F) await fallOwn(env, F, r.src || 'effect', r.by); break;
-      case 'destroy': if (F) { const ok = await destroyOwn(env, F, r.src || 'effect'); if (ok && r.src === 'combat') env.req({ act: 'killedInCombat' }) } break;
+      case 'destroy': if (F) { const ok = await destroyOwn(env, F, r.src || 'effect', { seal: r.seal, byEq: r.byEq }); if (ok && r.src === 'combat') env.req({ act: 'killedInCombat' }) } break;
+      case 'noRe': if (F) { F.noRe = true; env.log(`${CN(F.id)} no se Reanimará en el próximo inicio de turno.`) } break;
+      case 'giveToMins': { let c = null; if (F) { P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); c = F } else { const i = P.disc.findIndex(x => x.u === r.u); if (i >= 0) c = P.disc.splice(i, 1)[0] } if (c) { env.req({ act: 'addMin', id: c.id, u: c.u }); env.log(`${CN(c.id)} pasa a la Zona de minerales del rival.`) } } break;
+      case 'giveDiscToMins': { const i = P.disc.findIndex(x => x.id === r.id); if (i >= 0) { const c = P.disc.splice(i, 1)[0]; env.req({ act: 'addMin', id: c.id, u: c.u }); env.log(`${CN(c.id)} pasa de los descartes de ${NM(P)} a la Zona de minerales del rival.`) } } break;
+      case 'addMin': P.mins.push({ u: r.u, id: r.id, tap: false }); env.log(`${NM(P)} pone ${CN(r.id)} en su Zona de minerales.`); break;
+      case 'takeEquip': { const H = P.field.find(x => x.u === r.holder); const o = H && H.eq.find(x => x.u === r.eqU); if (o) { H.eq.splice(H.eq.indexOf(o), 1); env.req({ act: 'addEquip', id: o.id, u: o.u, to: r.to }); env.log(`${NM(P)} pierde ${CN(o.id)}.`) } } break;
+      case 'addEquip': { const T = P.field.find(x => x.u === r.to); if (T) { T.eq.push({ u: r.u, id: r.id }); env.log(`${NM(P)} toma ${CN(r.id)} y lo Equipa a ${CN(T.id)}.`) } else P.disc.push({ u: r.u, id: r.id }) } break;
       case 'raise': if (F && F.fallen) { F.fallen = false; env.log(`${CN(F.id)} se Reanima.`) } break;
       case 'toHand': if (F) { P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); if (F.stolen) env.req({ act: 'addHand', id: F.id, u: F.u }); else P.hand.push({ u: F.u, id: F.id }); env.log(`${CN(F.id)} vuelve a la mano de su dueño.`) } break;
       case 'destroyLoc': if (P.loc && P.loc.u === r.u) { env.log(`${CN(P.loc.id)} se Destruye.`); P.disc.push(P.loc); P.loc = null } break;
@@ -549,11 +692,11 @@ const XR = (() => {
       case 'discardRandom': { const n = Math.min(r.n || 1, P.hand.length); for (let i = 0; i < n; i++) { const c = P.hand.splice(Math.floor(Math.random() * P.hand.length), 1)[0]; P.disc.push(c); env.log(`${NM(P)} Descarta ${CN(c.id)}.`) } } break;
       case 'draw': draw(env, r.n || 1); break;
       case 'sacrifice': { const up = P.field.filter(x => !x.fallen); const it = await pickOne(env, 'Tenés que Destruir uno de tus Personajes En pie', up.map(x => Object.assign(itemOwn(x), { score: -val(x.id) })), false); if (it) await destroyOwn(env, it.ref, 'effect') } break;
-      case 'mod': if (F) { F.tmp.push({ a: r.a || 0, d: r.d || 0, until: r.perm ? 1e9 : (r.until || P.turn.n + 1) }); env.log(`${CN(F.id)} recibe ${r.a ? (r.a > 0 ? '+' : '') + r.a + ' de Ataque' : ''}${r.a && r.d ? ' y ' : ''}${r.d ? (r.d > 0 ? '+' : '') + r.d + ' de Defensa' : ''}${r.perm ? '' : ' hasta el final del turno'}.`) } break;
-      case 'steal': if (F) { P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); env.req({ act: 'gift', id: F.id, u: F.u, fallen: F.fallen, back: !!r.back }); env.log(`${NM(P)} pierde el control de ${CN(F.id)}.`) } break;
-      case 'gift': { const G = placeField(P, { u: r.u, id: r.id }, { fallen: !!r.fallen, stolen: true, back: !!r.back, t: P.turn.n }); if (r.back) G.stolenRush = true; env.log(`${NM(P)} toma el control de ${CN(r.id)}${r.back ? ' hasta el final del turno' : ''}.`) } break;
+      case 'mod': if (F && isImmune(F) && ((r.a || 0) < 0 || (r.d || 0) < 0)) { env.log(`${CN(F.id)} no puede perder Ataque ni Defensa por el rival.`); break } if (F) { F.tmp.push({ a: r.a || 0, d: r.d || 0, until: r.perm ? 1e9 : (r.until || P.turn.n + 1) }); env.log(`${CN(F.id)} recibe ${r.a ? (r.a > 0 ? '+' : '') + r.a + ' de Ataque' : ''}${r.a && r.d ? ' y ' : ''}${r.d ? (r.d > 0 ? '+' : '') + r.d + ' de Defensa' : ''}${r.perm ? '' : ' hasta el final del turno'}.`) } break;
+      case 'steal': if (F && isImmune(F)) { env.log(`${CN(F.id)} no puede ser controlado por el rival.`); break } if (F) { P.field.splice(P.field.indexOf(F), 1); for (const o of F.eq) P.disc.push(o); env.req({ act: 'gift', id: F.id, u: F.u, fallen: F.fallen, back: !!r.back, rush: !!r.rush }); env.log(`${NM(P)} pierde el control de ${CN(F.id)}.`) } break;
+      case 'gift': { const G = placeField(P, { u: r.u, id: r.id }, { fallen: !!r.fallen, stolen: true, back: !!r.back, t: P.turn.n }); if (r.rush) G.stolenRush = true; env.log(`${NM(P)} toma el control de ${CN(r.id)}${r.back ? ' hasta el final del turno' : ''}.`) } break;
       case 'giveBack': if (P.field.length < 5) { placeField(P, { u: r.u, id: r.id }, { fallen: !!r.fallen }); env.log(`${CN(r.id)} vuelve al Campo de batalla de ${NM(P)}.`) } else P.disc.push({ u: r.u, id: r.id }); break;
-      case 'addDisc': P.disc.push({ u: r.u, id: r.id }); break;
+      case 'addDisc': P.disc.push({ u: r.u, id: r.id, sealed: !!r.seal }); break;
       case 'addHand': P.hand.push({ u: r.u, id: r.id }); break;
       case 'oppFell': for (const s of sources(P)) if (s.e.kind === 'onOppFall' && usedOk(P, key(s), s.e.once)) { markUsed(P, key(s), s.e.once); env.log(`Efecto de ${CN(s.card.id)}:`); env.req({ act: 'life', n: -s.e.n }) } break;
       case 'killedInCombat': break;
@@ -565,6 +708,13 @@ const XR = (() => {
       for (const s of sources(P)) {
         if (s.e.kind !== 'dodge' || s.F !== F || !usedOk(P, key(s), s.e.once)) continue;
         if (await env.confirm(`${B(q.by).n} ataca a ${B(F.id).n}. ¿Usar ${s.card.n} para esquivar el ataque?`, true)) { markUsed(P, key(s), s.e.once); env.log(`Efecto de ${CN(s.card.id)}: esquiva el ataque.`); return { dodge: true } }
+      }
+      for (const s of sources(P)) {
+        if (s.e.kind !== 'redirect' || !usedOk(P, key(s), s.e.once)) continue;
+        const others = P.field.filter(x => x !== F && !x.fallen); if (!others.length) continue;
+        if (!(await env.confirm(`${B(q.by).n} ataca a ${B(F.id).n}. ¿Usar ${s.card.n} para que el ataque vaya a otro de tus Personajes?`, true))) continue;
+        const st = stats(P, env.O); const it = await pickOne(env, 'Elegí quién recibe el ataque', others.map(x => Object.assign(itemOwn(x), { score: st.get(x.u).D })), true); if (!it) continue;
+        markUsed(P, key(s), s.e.once); env.log(`Efecto de ${CN(s.card.id)}: el ataque va hacia ${CN(it.id)}.`); return { redirect: it.u }
       }
       return { dodge: false }
     }
