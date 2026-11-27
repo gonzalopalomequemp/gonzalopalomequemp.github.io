@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Xunniverse · Juego online</title>
+<meta name="description" content="Xunniverse, juego de cartas para dos jugadores de Gonzalo Palomeque. Mesa virtual para jugar online.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="js/peerjs.min.js"></script>
+</head>
+<body>
+<div id="stars"></div>
+
+<!-- ===================== INICIO ===================== -->
+<section id="lobby" class="screen">
+  <header class="brand">
+    <div class="lx"></div>
+    <h1>XUNNI<span>V</span>ERSE</h1>
+    <p>Juego de cartas para dos jugadores · mesa online</p>
+  </header>
+
+  <div class="lobby-grid">
+    <div class="panel">
+      <h2>1 · Tu nombre</h2>
+      <input id="inName" maxlength="20" placeholder="Por ejemplo: Gonzalo">
+      <h2>2 · Tu mazo</h2>
+      <select id="selDeck"></select>
+      <p class="hint" id="deckInfo"></p>
+      <button class="ghost" id="btnBuilder">Armar o editar mazos</button>
+    </div>
+    <div class="panel">
+      <h2>3 · Jugar</h2>
+      <button class="main" id="btnCreate">Crear sala</button>
+      <p class="hint">Te da un código para pasarle a tu rival.</p>
+      <div class="or">o</div>
+      <div class="row"><input id="inCode" maxlength="6" placeholder="CÓDIGO" class="code-in"><button class="main" id="btnJoin">Unirme</button></div>
+      <p class="status" id="lobbyStatus"></p>
+    </div>
+  </div>
+  <p class="foot">Las reglas las aplican los jugadores, como en la mesa: el juego ordena las zonas, paga los costes y calcula los combates. <a href="#" id="lnkRules">Reglas rápidas</a></p>
+</section>
+
+<!-- ===================== ARMADO DE MAZO ===================== -->
+<section id="builder" class="screen hidden">
+  <div class="b-top">
+    <button class="ghost" id="bBack">← Volver</button>
+    <input id="bName" maxlength="30" placeholder="Nombre del mazo">
+    <button class="ghost" id="bNew">Nuevo</button>
+    <button class="ghost" id="bRandom">Al azar</button>
+    <button class="ghost" id="bCode">Código</button>
+    <button class="ghost danger" id="bDelete">Borrar</button>
+    <button class="main" id="bSave">Guardar</button>
+  </div>
+  <div class="b-body">
+    <div class="b-pool">
+      <div class="b-filters">
+        <input id="fText" placeholder="Buscar carta o texto…">
+        <select id="fType"><option value="">Todos los tipos</option><option value="Psin">Personajes sin efecto</option><option value="Pcon">Personajes con efecto</option><option value="O">Objetos</option><option value="U">Ubicaciones</option></select>
+        <select id="fAf"><option value="">Todas las afinidades</option><option>Rojo</option><option>Verde</option><option>Azul</option><option>Amarillo</option><option>Negro</option><option>Blanco</option><option value="none">Sin afinidad</option></select>
+      </div>
+      <div id="pool" class="pool"></div>
+    </div>
+    <aside class="b-deck">
+      <div class="b-count"><b id="dCount">0</b>/35</div>
+      <div class="b-mix" id="dMix"></div>
+      <div id="dList" class="dlist"></div>
+    </aside>
+  </div>
+</section>
+
+<!-- ===================== MESA ===================== -->
+<section id="game" class="screen hidden">
+  <div class="board">
+    <!-- Rival -->
+    <div class="side opp" id="opp">
+      <div class="infobar">
+        <span class="pname" id="oName">Rival</span>
+        <span class="life" id="oLife">60</span>
+        <span class="chip" id="oHand">Mano 0</span>
+        <span class="chip" id="oDeck">Mazo 35</span>
+        <span class="chip" id="oMin">Mineral 0</span>
+      </div>
+      <div class="row2">
+        <div class="zone small" data-z="oLoc"><label>Ubicación</label><div class="slots" id="oLoc"></div></div>
+        <div class="zone grow" data-z="oMinZ"><label>Minerales</label><div class="slots mins" id="oMins"></div></div>
+        <div class="zone small" data-z="oDisc"><label>Descartes</label><div class="slots" id="oDisc"></div></div>
+      </div>
+      <div class="zone field"><label>Campo de batalla</label><div class="slots" id="oField"></div></div>
+    </div>
+
+    <div class="midline">
+      <span id="turnInfo">Esperando…</span>
+      <span id="phaseHint" class="hint"></span>
+    </div>
+
+    <!-- Yo -->
+    <div class="side me" id="me">
+      <div class="zone field"><label>Campo de batalla</label><div class="slots" id="mField"></div></div>
+      <div class="row2">
+        <div class="zone small" data-z="mLoc"><label>Ubicación</label><div class="slots" id="mLoc"></div></div>
+        <div class="zone grow"><label>Minerales <b id="mMinTotal"></b></label><div class="slots mins" id="mMins"></div></div>
+        <div class="zone small"><label>Mazo</label><div class="slots" id="mDeck"></div></div>
+        <div class="zone small"><label>Descartes</label><div class="slots" id="mDisc"></div></div>
+      </div>
+      <div class="infobar">
+        <span class="pname" id="mName">Yo</span>
+        <span class="life mine" id="mLife">60</span>
+        <button class="mini" id="lifeMinus">−</button><button class="mini" id="lifePlus">+</button>
+        <button class="mini" id="btnDraw">Robar</button>
+        <button class="mini" id="btnMull">Mulligan</button>
+        <span class="spacer"></span>
+        <button class="main sm" id="btnEnd">Terminar turno</button>
+      </div>
+      <div class="hand" id="mHand"></div>
+    </div>
+  </div>
+
+  <aside class="sidebar">
+    <div class="zoom" id="zoom"><img id="zoomImg" alt=""><p id="zoomTxt" class="hint">Pasá el mouse o tocá una carta para verla grande.</p></div>
+    <div class="room">Sala <b id="roomCode">—</b> <span id="connDot" class="dot"></span></div>
+    <div class="log" id="log"></div>
+    <form id="chatForm"><input id="chatIn" placeholder="Escribir al rival…" maxlength="200"></form>
+    <button class="ghost sm" id="btnLeave">Salir de la partida</button>
+  </aside>
+</section>
+
+<!-- menús y ventanas -->
+<div id="menu" class="menu hidden"></div>
+<div id="modal" class="modal hidden"><div class="mbox"><div id="mBody"></div></div></div>
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
