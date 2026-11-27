@@ -40,10 +40,10 @@
       <p class="status" id="lobbyStatus"></p>
       <div class="or">o</div>
       <button class="ghost" id="btnAI">Jugar contra la IA</button>
-      <p class="hint">Practicá solo contra Kotar, la IA del juego. Juega las reglas básicas: baja Minerales, Invoca, Equipa y ataca.</p>
+      <p class="hint">Practicá solo contra Kotar, la IA del juego. Juega con las mismas reglas y usa los efectos de sus cartas.</p>
     </div>
   </div>
-  <p class="foot">Las reglas las aplican los jugadores, como en la mesa: el juego ordena las zonas, paga los costes y calcula los combates. <a href="#" id="lnkRules">Reglas rápidas</a></p>
+  <p class="foot">El juego aplica el reglamento: fases, costes, Resonancia, combates y los efectos de las cartas. <a href="#" id="lnkRules">Reglas rápidas</a></p>
 </section>
 
 <!-- ===================== ARMADO DE MAZO ===================== -->
@@ -111,10 +111,10 @@
       <div class="infobar">
         <span class="pname" id="mName">Yo</span>
         <span class="life mine" id="mLife">60</span>
-        <button class="mini" id="lifeMinus">−</button><button class="mini" id="lifePlus">+</button>
-        <button class="mini" id="btnDraw">Robar</button>
         <button class="mini" id="btnMull">Mulligan</button>
+        <button class="mini" id="btnFx">Efectos</button>
         <span class="spacer"></span>
+        <button class="ghost sm" id="btnCombat">Pasar a Combate</button>
         <button class="main sm" id="btnEnd">Terminar turno</button>
       </div>
       <div class="hand" id="mHand"></div>
@@ -135,6 +135,8 @@
 <div id="modal" class="modal hidden"><div class="mbox"><div id="mBody"></div></div></div>
 <div id="toast" class="toast hidden"></div>
 
+<script src="engine.js"></script>
+<script src="rules.js"></script>
 <script src="app.js"></script>
 <script src="bot.js"></script>
 </body>

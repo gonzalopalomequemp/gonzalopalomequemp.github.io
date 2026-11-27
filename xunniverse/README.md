@@ -1,11 +1,14 @@
-# Xunniverse · juego online (etapa 1)
+# Xunniverse · juego online (fase 2)
 
-Mesa virtual para jugar Xunniverse entre dos personas por internet, desde el navegador.
+Mesa para jugar Xunniverse entre dos personas por internet o contra la IA, con el reglamento aplicado.
 
-- `index.html`, `style.css`, `app.js`: el juego.
-- `data/cards.json`: las 220 cartas de la Base de datos 0.4.
-- `img/`: el frente de cada carta (ORG-xxx.jpg), el dorso (back.jpg) y el logo.
+- `index.html`, `style.css`: la página.
+- `engine.js`: lee el texto de los efectos de las 220 cartas y los convierte en efectos que el juego entiende.
+- `rules.js`: el reglamento (fases, límites por turno, costes, Resonancia, combate, efectos).
+- `app.js`: la mesa, el armado de mazos y la conexión entre jugadores.
 - `bot.js`: el rival controlado por la IA (Kotar).
-- `js/peerjs.min.js`: la librería que conecta los dos navegadores (PeerJS 1.5.4).
+- `data/cards.json`: las 220 cartas de la Base de datos 0.4.
+- `img/`: el frente de cada carta (ORG-xxx.jpg), el dorso y el logo.
+- `js/peerjs.min.js`: conecta los dos navegadores (PeerJS 1.5.4).
 
 Para probar en una sola computadora: abrir dos pestañas con `?local=1` al final de la dirección.
