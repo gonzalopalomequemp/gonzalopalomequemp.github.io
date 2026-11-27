@@ -117,8 +117,8 @@ $('#bCode').onclick = () => modal(`<h3>Código del mazo</h3><p class="hint">Copi
 /* ---------------- conexión ---------------- */
 const NET = {
   peer: null, conn: null, bc: null, me: Math.random().toString(36).slice(2), connected: false,
-  send(m) { m.from = this.me; try { if (this.bc) this.bc.postMessage(m); else if (this.conn && this.conn.open) this.conn.send(m) } catch (e) { console.warn(e) } },
-  close() { try { this.conn && this.conn.close() } catch (e) { } try { this.peer && this.peer.destroy() } catch (e) { } try { this.bc && this.bc.close() } catch (e) { } this.peer = this.conn = this.bc = null; this.connected = false }
+  send(m) { m.from = this.me; if (this.bot) { const b = this.bot, c = JSON.parse(JSON.stringify(m)); setTimeout(() => b.onMsg(c), 0); return } try { if (this.bc) this.bc.postMessage(m); else if (this.conn && this.conn.open) this.conn.send(m) } catch (e) { console.warn(e) } },
+  close() { try { this.conn && this.conn.close() } catch (e) { } try { this.peer && this.peer.destroy() } catch (e) { } try { this.bc && this.bc.close() } catch (e) { } if (this.bot) this.bot.stop(); this.peer = this.conn = this.bc = this.bot = null; this.connected = false }
 };
 const LOCAL = new URLSearchParams(location.search).has('local');   // prueba en dos pestañas del mismo navegador
 const PEER_OPTS = { debug: 1, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
@@ -196,7 +196,7 @@ function onMsg(m) {
     case 'pass': beginMyTurn(); break;
     case 'reveal': zoom(m.id); toast(`${esc(G.opName)} te muestra <b>${esc(BY[m.id].n)}</b>`); break;
     case 'req': applyReq(m); break;
-    case 'over': G.over = true; persist(); modal(`<h3>¡Ganaste!</h3><p>${esc(G.opName)} se quedó sin Vida.</p><div class="acts"><button class="main" onclick="closeModal()">Seguir mirando la mesa</button></div>`); break;
+    case 'over': G.over = true; persist(); modal(`<h3>¡Ganaste!</h3><p>${m.why ? esc(m.why) : esc(G.opName) + ' se quedó sin Vida.'}</p><div class="acts"><button class="main" onclick="closeModal()">Seguir mirando la mesa</button></div>`); break;
   }
 }
 function resetFresh() { const n = G.me.name; G.me = blankMe(n); G.resumed = false; G.over = false; LS.del('xv_game_' + G.code) }
