@@ -13,6 +13,8 @@ window.DESCUBRIMIENTOS = [
   { mes: 'Noviembre 2026', items: [
     { tipo: 'Cine', n: 75, titulo: 'Chinatown', anio: '1974', nota: 4, texto: [] },
     { tipo: 'Música', n: 55, titulo: 'Perfect', autor: 'Queens of the Stone Age', nota: 4, texto: [] },
+    { tipo: 'Música', n: 56, titulo: '† (Cross)', autor: 'Justice', anio: '2007', nota: 4, texto: [] },
+    { tipo: 'Música', n: 57, titulo: 'Audio, Video, Disco', autor: 'Justice', anio: '2011', nota: null, texto: [] },
     { tipo: 'Cómics', n: 20, titulo: 'Dragon Ball vol. 9', autor: 'Akira Toriyama', nota: 4, texto: [] },
   ]},
 
