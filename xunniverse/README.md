@@ -9,6 +9,6 @@ Mesa para jugar Xunniverse entre dos personas por internet o contra la IA, con e
 - `bot.js`: el rival controlado por la IA (Kotar).
 - `data/cards.json`: las 220 cartas de la Base de datos 0.4.
 - `img/`: el frente de cada carta (ORG-xxx.jpg), el dorso y el logo.
-- `js/peerjs.min.js`: conecta los dos navegadores (PeerJS 1.5.4).
+- `net.js` y `js/mqtt.min.js`: conectan a los dos jugadores a través de servidores públicos de mensajes (MQTT), así funciona en cualquier red. (`js/peerjs.min.js` ya no se usa.)
 
 Para probar en una sola computadora: abrir dos pestañas con `?local=1` al final de la dirección.

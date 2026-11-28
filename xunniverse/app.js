@@ -116,38 +116,44 @@ $('#bCode').onclick = () => modal(`<h3>Código del mazo</h3><p class="hint">Copi
 
 /* ---------------- conexión ---------------- */
 const NET = {
-  peer: null, conn: null, bc: null, me: Math.random().toString(36).slice(2), connected: false,
-  send(m) { m.from = this.me; if (this.bot) { const b = this.bot, c = JSON.parse(JSON.stringify(m)); setTimeout(() => b.receive(c), 0); return } try { if (this.bc) this.bc.postMessage(m); else if (this.conn && this.conn.open) this.conn.send(m) } catch (e) { console.warn(e) } },
-  close() { try { this.conn && this.conn.close() } catch (e) { } try { this.peer && this.peer.destroy() } catch (e) { } try { this.bc && this.bc.close() } catch (e) { } if (this.bot) this.bot.stop(); this.peer = this.conn = this.bc = this.bot = null; this.connected = false }
+  bc: null, bot: null, relay: false, me: Math.random().toString(36).slice(2), connected: false,
+  send(m) { m.from = this.me; if (this.bot) { const b = this.bot, c = JSON.parse(JSON.stringify(m)); setTimeout(() => b.receive(c), 0); return } try { if (this.bc) this.bc.postMessage(m); else if (this.relay) Relay.send(m) } catch (e) { console.warn(e) } },
+  close() { try { this.bc && this.bc.close() } catch (e) { } if (this.relay) Relay.close(); if (this.bot) this.bot.stop(); clearInterval(this.helloTimer); this.bc = this.bot = null; this.relay = false; this.connected = false }
 };
 const LOCAL = new URLSearchParams(location.search).has('local');   // prueba en dos pestañas del mismo navegador
-const PEER_OPTS = { debug: 1, config: { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }, { urls: 'stun:global.stun.twilio.com:3478' }] } };
 function setStatus(h) { $('#lobbyStatus').innerHTML = h }
 function newCode() { const a = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; let s = ''; for (let i = 0; i < 5; i++) s += a[Math.floor(Math.random() * a.length)]; return s }
 function checkName() { const n = $('#inName').value.trim(); if (!n) { toast('Escribí tu nombre.'); $('#inName').focus(); return null } LS.set('xv_name', n); return n }
-
+let lastUp = -1;
+function relayStatus(st) {
+  const dot = $('#connDot'); if (dot) dot.className = 'dot ' + (st.up ? 'on' : 'off');
+  if (st.up && lastUp === 0 && G && G.started) addLog('Conexión recuperada.', 'sys', false);
+  if (!st.up && lastUp > 0 && G && G.started) addLog('Se perdió la conexión a internet o al servidor. Reintentando…', 'sys', false);
+  lastUp = st.up; NET.connected = st.up > 0;
+  if (!G || G.started) return;
+  if (G.role === 'host') setStatus(st.up ? `Sala creada. Pasale este código a tu rival:<b>${G.code}</b><span class="hint">Esperando que se una…</span>` : 'Conectando con el servidor…');
+  else setStatus(st.up ? 'Buscando la sala…' : 'Conectando con el servidor…');
+}
+function useRelay(code) { NET.relay = true; lastUp = -1; Relay.connect(code, m => onMsg(m), relayStatus) }
 function createRoom() {
-  const name = checkName(); if (!name) return; const code = newCode(); prepare(name, code, 'host');
+  const name = checkName(); if (!name) return; NET.close(); const code = newCode(); prepare(name, code, 'host');
   if (LOCAL) { NET.bc = new BroadcastChannel('xv-' + code); NET.bc.onmessage = e => onMsg(e.data); setStatus(`Sala creada. Pasale este código a tu rival:<b>${code}</b>`); return }
-  setStatus('Creando la sala…');
-  NET.peer = new Peer('xunniverse-' + code.toLowerCase(), PEER_OPTS);
-  NET.peer.on('open', () => setStatus(`Sala creada. Pasale este código a tu rival:<b>${code}</b><span class="hint">Esperando que se una…</span>`));
-  NET.peer.on('connection', c => { if (NET.conn && NET.conn.open) { c.close(); return } wire(c) });
-  NET.peer.on('error', e => { setStatus('No se pudo crear la sala: ' + esc(e.type) + '. Probá de nuevo.'); console.warn(e) });
-  NET.peer.on('disconnected', () => { try { NET.peer.reconnect() } catch (e) { } });
+  setStatus('Conectando con el servidor…'); useRelay(code);
+  setTimeout(() => { if (!Relay.up && G && !G.started) setStatus('No se pudo conectar con ningún servidor. Revisá tu conexión a internet (o probá desde otra red) y volvé a crear la sala.') }, 12000)
 }
 function joinRoom() {
-  const name = checkName(); if (!name) return; const code = $('#inCode').value.trim().toUpperCase(); if (code.length < 4) { toast('Escribí el código de la sala.'); return }
+  const name = checkName(); if (!name) return; NET.close(); const code = $('#inCode').value.trim().toUpperCase(); if (code.length < 4) { toast('Escribí el código de la sala.'); return }
   prepare(name, code, 'guest');
   if (LOCAL) { NET.bc = new BroadcastChannel('xv-' + code); NET.bc.onmessage = e => onMsg(e.data); onConnected(); return }
-  setStatus('Conectando…');
-  NET.peer = new Peer(PEER_OPTS);
-  NET.peer.on('open', () => wire(NET.peer.connect('xunniverse-' + code.toLowerCase(), { reliable: true })));
-  NET.peer.on('error', e => { setStatus(e.type === 'peer-unavailable' ? 'No existe una sala con ese código (o ya se cerró).' : 'Error de conexión: ' + esc(e.type)); console.warn(e) });
+  setStatus('Conectando con el servidor…'); useRelay(code);
+  let tries = 0;
+  NET.helloTimer = setInterval(() => {
+    if (Relay.peer || (G && G.started)) { clearInterval(NET.helloTimer); return }
+    if (Relay.up) { NET.send({ t: 'hello', name: G.P.name, saved: !!G.resumed }); tries++ }
+    if (tries >= 12) { clearInterval(NET.helloTimer); setStatus('No encontramos la sala. Revisá el código y que tu rival tenga la sala abierta (si recargó la página, que la vuelva a crear).') }
+  }, 2000)
 }
-function wire(c) { NET.conn = c; c.on('open', onConnected); c.on('data', onMsg); c.on('close', onDisconnected); c.on('error', e => console.warn(e)) }
 function onConnected() { NET.connected = true; $('#connDot').className = 'dot on'; NET.send({ t: 'hello', name: G.P.name, saved: !!G.resumed }) }
-function onDisconnected() { NET.connected = false; $('#connDot').className = 'dot off'; addLog('Se cortó la conexión con el rival. Si vuelve a entrar con el mismo código, la partida sigue donde quedó.', 'sys', false) }
 $('#btnCreate').onclick = createRoom;
 $('#btnJoin').onclick = joinRoom;
 $('#inCode').addEventListener('keydown', e => { if (e.key === 'Enter') joinRoom() });
@@ -215,6 +221,7 @@ function onMsg(m) {
 }
 async function handle(m) {
   switch (m.t) {
+    case 'full': if (!G.started) { clearInterval(NET.helloTimer); setStatus('Esa sala ya tiene dos jugadores.') } break;
     case 'hello':
       G.opName = m.name; $('#oName').textContent = m.name;
       if (NET.bc && !NET.connected) { NET.connected = true; $('#connDot').className = 'dot on'; NET.send({ t: 'hello', name: G.P.name, saved: !!G.resumed }) }
