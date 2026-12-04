@@ -1,0 +1,21 @@
+{
+  "_instrucciones": [
+    "spoilers: \"advertir\" (se publican ocultos detrás de un botón «Mostrar spoiler») u \"omitir\" (no se publican: ni siquiera quedan en el código de la página).",
+    "presentacion: párrafos de la portada del universo. destacados: claves de fichas para la portada.",
+    "novedades: la más nueva arriba."
+  ],
+  "spoilers": "advertir",
+  "presentacion": [
+    "Todas mis historias, un mismo universo. Cada obra se sostiene sola; juntas, esconden algo más grande.",
+    "Un juego de cartas para dos jugadores donde se cruzan los personajes y los mundos de todas mis historias."
+  ],
+  "destacados": [],
+  "novedades": [
+    {
+      "fecha": "Noviembre 2026",
+      "titulo": "Xunniverse ya se juega online",
+      "texto": "Creá una sala y jugá con un amigo o contra la IA.",
+      "href": "xunniverse/"
+    }
+  ]
+}

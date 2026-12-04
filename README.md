@@ -15,6 +15,7 @@ descubrimientos.js         Registros y reseñas de «Fuera de guion» (fuente or
 datos/                     ← CONTENIDO EDITABLE
   cortos.json              Cortometrajes: fichas, sinopsis, premios, créditos, fotogramas
   proyectos.json           Proyectos en desarrollo
+  universo/                Personajes, lugares, historias, cronología y spoilers de Xunniverse
   fuera-de-guion.json      Reseña destacada, favoritos, portadas de «Fuera de guion»
   portada.js               Showreel, fotogramas de fondo y novedades de la portada
 
@@ -46,7 +47,8 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
 img/                       Imágenes (ver «Imágenes» más abajo)
 
 obra/<corto>/              ┐
-proyectos/<proyecto>/      ├ PÁGINAS GENERADAS: no se editan a mano, se pisan al regenerar
+proyectos/<proyecto>/      │
+universo/…                 ├ PÁGINAS GENERADAS: no se editan a mano, se pisan al regenerar
 fuera-de-guion/…           ┘
 sitemap.xml, robots.txt    Para buscadores (sitemap.xml también es generado)
 
@@ -91,6 +93,17 @@ La dirección de cada reseña sale del título y el año (por ejemplo `fuera-de-
 - `fuera-de-guion/en-numeros/`, `fuera-de-guion/recomendame/` y `fuera-de-guion/resumen/<año>/` calculan todo en el navegador a partir de `descubrimientos.js` (código en `js/estadisticas.js`). Cuando agregás un registro, se actualizan solas, sin generar nada.
 - Reglas: un **registro** es cada entrada; una **obra única** junta los registros con la misma categoría y el mismo título (sin distinguir tildes ni mayúsculas, e ignorando «(revisión)»). Los promedios solo usan registros valorados. Los números de Notion no se usan para estadísticas. Los empates no se desempatan.
 - La página de resumen de un año nuevo (por ejemplo `resumen/2027/`) se crea la primera vez que ejecutás `generar_sitio.py` con registros de ese año. La comparación entre años aparece sola cuando hay datos de dos años.
+
+### Universo Xunniverse (`/universo/`)
+
+El portal del universo se arma con `datos/universo/` y las cartas del juego.
+
+- **Las cartas se leen del juego en modo solo lectura** (`xunniverse/data/cards.json` e `xunniverse/img/`). El catálogo de cartas las lee en vivo, así que siempre coincide con lo que se juega. Las fichas toman los datos de su carta al regenerar. Nada de `xunniverse/` se modifica.
+- `personajes.json` y `lugares.json` tienen una ficha por carta de Personaje y de Ubicación, creada solo con el nombre y la carta. Completá lo que quieras (alias, ilustración, biografía, afiliación, poderes, origen, primera aparición, historias, relaciones, cartas): lo vacío no se muestra. Las cartas nuevas del juego se suman solas como fichas vacías.
+- `historias.json`: las historias del universo (enlazan con `datos/proyectos.json`). `cronologia.json`: los acontecimientos, en orden.
+- `config.json`: presentación, destacados, novedades y el modo de spoilers.
+- **Spoilers:** un texto con spoiler se escribe `{"texto": "...", "spoiler": true, "historia": "el-portal"}`; una ficha entera, con `"spoiler": true`. Con `"spoilers": "advertir"` se publican tapados detrás de un botón; con `"spoilers": "omitir"` no se publican en ningún lado (ni en el código de la página). Lo que tiene spoiler nunca entra en el buscador ni en las descripciones para redes.
+- **El juego no es canon:** las conexiones punteadas del mapa son cartas que se nombran entre sí; las líneas llenas, las relaciones que escribís vos.
 
 ### Portadas, favoritos y reseña destacada (`datos/fuera-de-guion.json`)
 

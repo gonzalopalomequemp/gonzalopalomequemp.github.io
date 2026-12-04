@@ -1,0 +1,77 @@
+{
+  "_instrucciones": [
+    "Historias del universo. «proyecto» enlaza con su ficha de datos/proyectos.json (de ahí salen título, formato y logline).",
+    "Se sumaron los proyectos publicados en la web, porque la presentación de Xunniverse dice «Todas mis historias, un mismo universo».",
+    "Si alguna no corresponde, poné \"publicado\": false. Para una historia sin proyecto, completá titulo, formato y logline.",
+    "en_el_universo: textos sobre cómo se conecta con el universo (admite spoilers como en las fichas).",
+    "personajes / lugares: claves de las fichas."
+  ],
+  "fichas": {
+    "pienso-en-ti": {
+      "proyecto": "pienso-en-ti",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    },
+    "sombra-dimensional": {
+      "proyecto": "sombra-dimensional",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    },
+    "tormenta-de-arena": {
+      "proyecto": "tormenta-de-arena",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-portal": {
+      "proyecto": "el-portal",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    },
+    "cierre-de-circulo": {
+      "proyecto": "cierre-de-circulo",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    },
+    "antologia-de-terror": {
+      "proyecto": "antologia-de-terror",
+      "titulo": "",
+      "formato": "",
+      "logline": "",
+      "en_el_universo": [],
+      "personajes": [],
+      "lugares": [],
+      "spoiler": false,
+      "publicado": true
+    }
+  }
+}

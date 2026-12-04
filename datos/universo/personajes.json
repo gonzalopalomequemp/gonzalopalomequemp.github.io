@@ -1,0 +1,2211 @@
+{
+  "_instrucciones": [
+    "Fichas del universo. Se crearon a partir de las cartas del juego: SOLO tienen el nombre y la carta.",
+    "Completá lo que quieras; los campos vacíos no se muestran. Después ejecutá: python3 herramientas/generar_sitio.py",
+    "Textos con spoiler: en vez de \"texto\", escribí {\"texto\": \"...\", \"spoiler\": true, \"historia\": \"el-portal\"}.",
+    "Ficha entera con spoiler: \"spoiler\": true. Ficha que todavía no querés publicar: \"publicado\": false.",
+    "relaciones: [{\"con\": \"clave-de-otra-ficha\", \"tipo\": \"aliado\", \"nota\": \"\", \"spoiler\": false}]",
+    "  tipos sugeridos: aliado, enemigo, familia, pareja, mentor, aprendiz, creador, creación, rival, versión, miembro, líder, habitante, otro",
+    "historias / primera_aparicion: claves de datos/universo/historias.json. cartas: números de carta del juego.",
+    "ilustracion: ruta de una imagen propia (img/universo/...). Si queda vacía, se usa la ilustración de su carta.",
+    "categoria: personaje | entidad-primordial | grupo. Se sugirió según el texto de cada carta («primordial»; «Facción», «Clan», «Criaturas» o «Villanos»). Cambialo si no corresponde."
+  ],
+  "fichas": {
+    "cryssis-militar": {
+      "nombre": "Cryssis (militar)",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        1
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "julio-rosas": {
+      "nombre": "Julio Rosas",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        2
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "xeno": {
+      "nombre": "Xeno",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        3
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "puerta": {
+      "nombre": "Puerta",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        17
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "bright": {
+      "nombre": "Bright",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        18
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "clementina": {
+      "nombre": "Clementina",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        19
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "dum": {
+      "nombre": "Dum",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        20
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-errante": {
+      "nombre": "El Errante",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        21
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "fon": {
+      "nombre": "Fon",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        22
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "kilk": {
+      "nombre": "Kilk",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        23
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "kirl": {
+      "nombre": "Kirl",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        24
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "kotar": {
+      "nombre": "Kotar",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        25
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mem": {
+      "nombre": "Mem",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        27
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "noir": {
+      "nombre": "Noir",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        28
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "owe-fleyer": {
+      "nombre": "Owe Fleyer",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        29
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "rata": {
+      "nombre": "Rata",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        30
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "soll": {
+      "nombre": "Soll",
+      "categoria": "entidad-primordial",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        31
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "takeshi-nazomeita": {
+      "nombre": "Takeshi Nazomeita",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        32
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "wolfjak": {
+      "nombre": "WolfJak",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        36
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "artemis": {
+      "nombre": "Artemis",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        37
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "red-glove": {
+      "nombre": "Red Glove",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        38
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "bryan-jhonson": {
+      "nombre": "Bryan Jhonson",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        39
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "cryssis-futuro": {
+      "nombre": "Cryssis (futuro)",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        40
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "deathnoir": {
+      "nombre": "Deathnoir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        41
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "jakom-ile-sur": {
+      "nombre": "Jakom Ile Sur",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        42
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "jennifer": {
+      "nombre": "Jennifer",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        43
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "john-hammer": {
+      "nombre": "John Hammer",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        44
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "demonitor": {
+      "nombre": "Demonitor",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        45
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "meline": {
+      "nombre": "Meline",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        46
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "paradox": {
+      "nombre": "Paradox",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        47
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "rampage": {
+      "nombre": "Rampage",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        48
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ice-gladiator": {
+      "nombre": "Ice Gladiator",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        55
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "lowlos": {
+      "nombre": "Lowlos",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        56
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "maxwl-fleyer": {
+      "nombre": "Maxwl Fleyer",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        57
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "fireskrull": {
+      "nombre": "Fireskrull",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        58
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "sight": {
+      "nombre": "Sight",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        59
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "spartan": {
+      "nombre": "Spartan",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        60
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "titan": {
+      "nombre": "Titán",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        61
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "soldado-de-armada-nevada": {
+      "nombre": "Soldado de armada nevada",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        73
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "soldado-de-armada-mediaval": {
+      "nombre": "Soldado de armada Mediaval",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        74
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "brujo-del-danather": {
+      "nombre": "Brujo del Danather",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        75
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "caronte": {
+      "nombre": "Caronte",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        76
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "chaman-de-la-selva": {
+      "nombre": "Chamán de la selva",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        77
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "nomada-del-clan-del-mar-de-arena": {
+      "nombre": "Nomada del clan del Mar de Arena",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        78
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-sedhar": {
+      "nombre": "Guerrero Sedhar",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        79
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "cosechador": {
+      "nombre": "Cosechador",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        80
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "daregis": {
+      "nombre": "Daregis",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        81
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "edrian-thane": {
+      "nombre": "Edrian Thane",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        82
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-imparcial": {
+      "nombre": "El Imparcial",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        83
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "gilbert": {
+      "nombre": "Gilbert",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        84
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "grissar": {
+      "nombre": "Grissar",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        85
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-de-la-orden-imperial-protectora": {
+      "nombre": "Guerrero de la orden imperial protectora",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        86
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "hormen": {
+      "nombre": "Hormen",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        87
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "keront": {
+      "nombre": "Keront",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        88
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "knightfall": {
+      "nombre": "Knightfall",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        89
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guardia-knita": {
+      "nombre": "Guardia Knita",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        90
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-kolok": {
+      "nombre": "Guerrero Kolok",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        91
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "cohorte-del-silencio": {
+      "nombre": "Cohorte del Silencio",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        92
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "lanford": {
+      "nombre": "Lanford",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        93
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "lirfis": {
+      "nombre": "Lirfis",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        94
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "lordto": {
+      "nombre": "Lordto",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        95
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-marcado": {
+      "nombre": "Guerrero marcado",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        96
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "morna": {
+      "nombre": "Morna",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        97
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "raiza": {
+      "nombre": "Raiza",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        98
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "rasloc": {
+      "nombre": "Rasloc",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        99
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ruthur": {
+      "nombre": "Ruthur",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        100
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "sarik": {
+      "nombre": "Sarik",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        101
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "solobar": {
+      "nombre": "Solobar",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        102
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-de-la-tribu-de-la-cienaga": {
+      "nombre": "Guerrero de la tribu de la Ciénaga",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        103
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "valir": {
+      "nombre": "Valir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        104
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "bestia-colosal": {
+      "nombre": "Bestia colosal",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        144
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "caballero-de-abalir": {
+      "nombre": "Caballero de Abalir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        145
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "campeon-del-coliseo": {
+      "nombre": "Campeón del coliseo",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        146
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "soldado-de-borocir": {
+      "nombre": "Soldado de Borocir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        147
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "generala-vesna": {
+      "nombre": "Generala Vesna",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        148
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "gharum": {
+      "nombre": "Gharum",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        149
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ithar": {
+      "nombre": "Ithar",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        150
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "nixa": {
+      "nombre": "Nixa",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        151
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "policia-robot-de-pipolus": {
+      "nombre": "Policía robot de Pipolus",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        152
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "poseido": {
+      "nombre": "Poseído",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        153
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "rey-aldren": {
+      "nombre": "Rey Aldren",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        154
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "jazhir": {
+      "nombre": "Jazhir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        161
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "liza": {
+      "nombre": "Liza",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        162
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "notch": {
+      "nombre": "Notch",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        163
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "rey-astral": {
+      "nombre": "Rey astral",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        164
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "anciano-maestro-del-clan-dragon-rojo": {
+      "nombre": "Anciano maestro del Clan Dragón Rojo",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        166
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-clan-del-dragon-negro": {
+      "nombre": "Guerrero Clan del Dragón Negro",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        167
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "guerrero-clan-dragon-rojo": {
+      "nombre": "Guerrero Clan Dragón Rojo",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        168
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "deathman": {
+      "nombre": "Deathman",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        169
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "general-del-dragon-blanco": {
+      "nombre": "General del dragón blanco",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        170
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "hotako-mitsune": {
+      "nombre": "Hotako Mitsune",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        171
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "maestro-de-nobi": {
+      "nombre": "Maestro de Nobi",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        172
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "nobi": {
+      "nombre": "Nobi",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        173
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "hikuro-rizo": {
+      "nombre": "Hikuro Rizo",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        174
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "yugumi-kotako": {
+      "nombre": "Yugumi Kotako",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        175
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "baguera": {
+      "nombre": "Baguera",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        181
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "bestia-oscura-de-ordihazaz": {
+      "nombre": "Bestia oscura de Ordihazaz",
+      "categoria": "grupo",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        182
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "comandante": {
+      "nombre": "Comandante",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        183
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "eris": {
+      "nombre": "Eris",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        184
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ezis": {
+      "nombre": "Ezis",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        185
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "gaspar-lopez": {
+      "nombre": "Gaspar López",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        186
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "jahzir": {
+      "nombre": "Jahzir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        187
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ladron-de-ordihazaz": {
+      "nombre": "Ladrón de Ordihazaz",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        188
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "sorhem": {
+      "nombre": "Sorhem",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        189
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "visir": {
+      "nombre": "Visir",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        190
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "boitata": {
+      "nombre": "Boitatá",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        197
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "neco": {
+      "nombre": "Neco",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        198
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-familiar": {
+      "nombre": "El Familiar",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        199
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "kurupi": {
+      "nombre": "Kurupí",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        200
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "la-salamanca": {
+      "nombre": "La Salamanca",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        201
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "la-viuda": {
+      "nombre": "La Viuda",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        202
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "lobison": {
+      "nombre": "Lobisón",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        203
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "luz-mala": {
+      "nombre": "Luz mala",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        204
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mulanima": {
+      "nombre": "Mulánima",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        205
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "negrinho-do-pastoreio": {
+      "nombre": "Negrinho do Pastoreio",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        206
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "pombero": {
+      "nombre": "Pombero",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        207
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "yaguarete-aba": {
+      "nombre": "Yaguareté-abá",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        208
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "onirico": {
+      "nombre": "Onírico",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        216
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ramon-manso": {
+      "nombre": "Ramón Manso",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        218
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "demi": {
+      "nombre": "Demi",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        220
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "haniko": {
+      "nombre": "Haniko",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        221
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "kenn": {
+      "nombre": "Kenn",
+      "categoria": "personaje",
+      "alias": [],
+      "ilustracion": "",
+      "biografia": [],
+      "afiliacion": [],
+      "poderes": [],
+      "origen": "",
+      "primera_aparicion": "",
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        226
+      ],
+      "spoiler": false,
+      "publicado": true
+    }
+  }
+}

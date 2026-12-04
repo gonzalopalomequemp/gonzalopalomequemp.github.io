@@ -9,7 +9,8 @@ Hace, en orden:
   1. obra/          ← datos/cortos.json
   2. proyectos/     ← datos/proyectos.json
   3. fuera-de-guion/← descubrimientos.js + datos/fuera-de-guion.json
-  4. sitemap.xml y las versiones (?v=) de los CSS y JS que carga index.html
+  4. universo/      ← datos/universo/*.json + xunniverse/data/cards.json (solo lectura)
+  5. sitemap.xml y las versiones (?v=) de los CSS y JS que carga index.html
 
 No toca xunniverse/. Solo usa la biblioteca estándar de Python (Pillow es opcional:
 sirve para crear imágenes para compartir de proyectos nuevos).
@@ -22,10 +23,11 @@ import comun  # noqa: E402
 import generar_fuera_de_guion  # noqa: E402
 import generar_obras  # noqa: E402
 import generar_proyectos  # noqa: E402
+import generar_universo  # noqa: E402
 
 if __name__ == "__main__":
     for nombre, modulo in (("Obra", generar_obras), ("En desarrollo", generar_proyectos),
-                           ("Fuera de guion", generar_fuera_de_guion)):
+                           ("Fuera de guion", generar_fuera_de_guion), ("Universo Xunniverse", generar_universo)):
         print(f"\n== {nombre}")
         modulo.main()
     print("\n== Portada")

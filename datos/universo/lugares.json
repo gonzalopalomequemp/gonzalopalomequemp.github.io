@@ -1,0 +1,665 @@
+{
+  "_instrucciones": [
+    "Fichas del universo. Se crearon a partir de las cartas del juego: SOLO tienen el nombre y la carta.",
+    "Completá lo que quieras; los campos vacíos no se muestran. Después ejecutá: python3 herramientas/generar_sitio.py",
+    "Textos con spoiler: en vez de \"texto\", escribí {\"texto\": \"...\", \"spoiler\": true, \"historia\": \"el-portal\"}.",
+    "Ficha entera con spoiler: \"spoiler\": true. Ficha que todavía no querés publicar: \"publicado\": false.",
+    "relaciones: [{\"con\": \"clave-de-otra-ficha\", \"tipo\": \"aliado\", \"nota\": \"\", \"spoiler\": false}]",
+    "  tipos sugeridos: aliado, enemigo, familia, pareja, mentor, aprendiz, creador, creación, rival, versión, miembro, líder, habitante, otro",
+    "historias / primera_aparicion: claves de datos/universo/historias.json. cartas: números de carta del juego.",
+    "ilustracion: ruta de una imagen propia (img/universo/...). Si queda vacía, se usa la ilustración de su carta.",
+    "clase: dimension | plano | mundo | planeta | reino | region | ciudad | lugar. Se sugirió según la primera palabra del texto de la carta."
+  ],
+  "fichas": {
+    "mundo-abstracto": {
+      "nombre": "Mundo abstracto",
+      "clase": "plano",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        4
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mundo-de-los-aliens": {
+      "nombre": "Mundo de los aliens",
+      "clase": "mundo",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        5
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mundo-del-espacio": {
+      "nombre": "Mundo del espacio",
+      "clase": "mundo",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        6
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mundo-wimndorg": {
+      "nombre": "Mundo Wimndorg",
+      "clase": "mundo",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        7
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mundo-tot-sirum": {
+      "nombre": "Mundo Tot Sirum",
+      "clase": "mundo",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        8
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "reino-astral": {
+      "nombre": "Reino astral",
+      "clase": "dimension",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        9
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mansion-maldita": {
+      "nombre": "Mansión maldita",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        33
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "dimension-oscura": {
+      "nombre": "Dimensión oscura",
+      "clase": "plano",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        34
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "sendai": {
+      "nombre": "Sendai",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        35
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "palacio-de-los-minerales": {
+      "nombre": "Palacio de los minerales",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        62
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-cristal": {
+      "nombre": "Planeta cristal",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        63
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-horjun": {
+      "nombre": "Planeta Horjun",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        64
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-wirgom": {
+      "nombre": "Planeta Wirgom",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        65
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-morluks": {
+      "nombre": "Planeta Morluks",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        66
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-de-los-elfos": {
+      "nombre": "Planeta de los elfos",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        67
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "techno": {
+      "nombre": "Techno",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        68
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-liquo": {
+      "nombre": "Planeta Liquo",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        69
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "titanus": {
+      "nombre": "Titanus",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        70
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-doghon": {
+      "nombre": "Planeta Doghon",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        71
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "planeta-borwe": {
+      "nombre": "Planeta Borwe",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        72
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "arena-ritual": {
+      "nombre": "Arena ritual",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        105
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "coliseo-del-desierto": {
+      "nombre": "Coliseo del desierto",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        107
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-bosque-velado": {
+      "nombre": "El Bosque Velado",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        108
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-mar-de-arena": {
+      "nombre": "El Mar de Arena",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        109
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-norte-blanco": {
+      "nombre": "El Norte Blanco",
+      "clase": "reino",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        110
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "la-cicatriz": {
+      "nombre": "La Cicatriz",
+      "clase": "region",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        111
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "la-ciudad-del-sol": {
+      "nombre": "La Ciudad del Sol",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        112
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "la-cienaga": {
+      "nombre": "La Ciénaga",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        113
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "los-trigales": {
+      "nombre": "Los Trigales",
+      "clase": "reino",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        114
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "muralla-de-abalir": {
+      "nombre": "Muralla de Abalir",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        115
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "pipolus": {
+      "nombre": "Pipolus",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        116
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "romulios": {
+      "nombre": "Romulios",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        117
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "danather": {
+      "nombre": "Danather",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        118
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "puerto-cuervo": {
+      "nombre": "Puerto Cuervo",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        119
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "landirs": {
+      "nombre": "Landirs",
+      "clase": "reino",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        120
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "abalir": {
+      "nombre": "Abalir",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        155
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "el-ocaso": {
+      "nombre": "El Ocaso",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        156
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "fobbos": {
+      "nombre": "Fobbos",
+      "clase": "planeta",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        157
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "borocir": {
+      "nombre": "Borocir",
+      "clase": "region",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        158
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "base-del-dragon-blanco": {
+      "nombre": "Base del dragón blanco",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        176
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "dojo-del-clan-dragon-rojo": {
+      "nombre": "Dojo del Clan Dragón Rojo",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        177
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "ordihazaz": {
+      "nombre": "Ordihazaz",
+      "clase": "ciudad",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        191
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "inframundo": {
+      "nombre": "Inframundo",
+      "clase": "reino",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        192
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "reino-de-dum": {
+      "nombre": "Reino de Dum",
+      "clase": "reino",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        193
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "templo-maldito-de-ordihazaz": {
+      "nombre": "Templo maldito de Ordihazaz",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        194
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "campana-uruguaya-de-1876": {
+      "nombre": "Campaña uruguaya de 1876",
+      "clase": "region",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        209
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "salamanca-do-jarau": {
+      "nombre": "Salamanca do Jarau",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        210
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "laguna-de-brea": {
+      "nombre": "Laguna de Brea",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        211
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "mundo-onirico": {
+      "nombre": "Mundo onírico",
+      "clase": "dimension",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        217
+      ],
+      "spoiler": false,
+      "publicado": true
+    },
+    "dimension-astral": {
+      "nombre": "Dimensión astral",
+      "clase": "lugar",
+      "ilustracion": "",
+      "descripcion": [],
+      "historias": [],
+      "relaciones": [],
+      "cartas": [
+        222
+      ],
+      "spoiler": false,
+      "publicado": true
+    }
+  }
+}

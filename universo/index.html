@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xunniverse · El universo de Gonzalo Palomeque</title>
+<meta name="description" content="Xunniverse: el universo compartido de las historias de Gonzalo Palomeque y su juego de cartas. Personajes, entidades, mundos, historias y cartas.">
+<meta name="author" content="Gonzalo Palomeque">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/universo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Xunniverse · Gonzalo Palomeque">
+<meta property="og:title" content="Xunniverse · El universo de Gonzalo Palomeque">
+<meta property="og:description" content="Xunniverse: el universo compartido de las historias de Gonzalo Palomeque y su juego de cartas. Personajes, entidades, mundos, historias y cartas.">
+<meta property="og:url" content="https://gonzalopalomequemp.github.io/universo/">
+<meta property="og:image" content="https://gonzalopalomequemp.github.io/xunniverse/img/logo.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../css/variables.css?v=b1aef220">
+<link rel="stylesheet" href="../css/base.css?v=b1aef220">
+<link rel="stylesheet" href="../css/componentes.css?v=b1aef220">
+<link rel="stylesheet" href="../css/universo.css?v=b1aef220">
+<script src="datos.js?v=b1aef220"></script>
+<script src="../js/universo.js?v=b1aef220" defer></script>
+</head>
+<body class="universo">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="envoltura barra-in">
+    <a class="firma" href="../">Gonzalo <i>Palomeque</i></a>
+    <nav aria-label="Principal">
+      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+      <ul class="menu" id="menu">
+        <li><a href="../#obra">Obra</a></li>
+        <li><a href="../#desarrollo">En desarrollo</a></li>
+        <li><a href="../#juegos" aria-current="true">Xunniverse</a></li>
+        <li><a href="../#servicios">Servicios</a></li>
+        <li><a href="../#descubriendo">Fuera de guion</a></li>
+        <li><a href="../#sobre-mi">Sobre mí</a></li>
+        <li><a class="menu-cta" href="../#contacto">Contacto</a></li>
+        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<nav class="uni-sub" aria-label="Xunniverse"><div class="envoltura"><a class="uni-marca" href="../universo/"><img src="../xunniverse/img/logo.png" alt="" width="28" height="28">Xunniverse</a><ul><li><a href="../universo/" aria-current="page">Inicio</a></li><li><a href="../universo/personajes/">Personajes</a></li><li><a href="../universo/entidades/">Entidades</a></li><li><a href="../universo/mundos/">Mundos</a></li><li><a href="../universo/historias/">Historias</a></li><li><a href="../universo/cronologia/">Cronología</a></li><li><a href="../universo/cartas/">Cartas</a></li><li><a href="../universo/mapa/">Mapa</a></li><li><a class="uni-jugar" href="../xunniverse/">Jugar</a></li></ul></div></nav>
+<main id="contenido" tabindex="-1">
+<header class="uni-portada">
+  <div class="envoltura uni-portada-in">
+    <div class="uni-portada-txt">
+      <p class="uni-numero"><span>N.º 1</span> Enciclopedia del universo</p>
+      <h1 class="uni-logo"><img src="../xunniverse/img/logo.png" alt="" width="120" height="120"><span>Xunniverse</span></h1>
+      <div class="uni-presentacion"><p>Todas mis historias, un mismo universo. Cada obra se sostiene sola; juntas, esconden algo más grande.</p><p>Un juego de cartas para dos jugadores donde se cruzan los personajes y los mundos de todas mis historias.</p></div>
+      <div class="acciones"><a class="boton" href="personajes/">Explorar el universo</a><a class="boton linea" href="../xunniverse/">Jugar online</a></div>
+    </div>
+    <div class="uni-portada-cartas" aria-hidden="true"><img src="../xunniverse/img/ORG-002.jpg" alt="" width="478" height="668"><img src="../xunniverse/img/ORG-018.jpg" alt="" width="478" height="668"><img src="../xunniverse/img/ORG-025.jpg" alt="" width="478" height="668"></div>
+  </div>
+</header>
+
+<section class="envoltura uni-buscador" aria-labelledby="t-buscar">
+  <h2 class="uni-h" id="t-buscar">Buscar en el universo</h2>
+  <form id="buscador-uni" role="search" hidden><label class="sr" for="b-q">Buscar personajes, lugares e historias</label>
+    <input id="b-q" type="search" autocomplete="off" placeholder="Un nombre, un alias, un lugar…"></form>
+  <ul class="resultados-uni" id="resultados-uni" aria-live="polite"></ul>
+</section>
+
+<section class="envoltura uni-secciones" aria-label="Secciones"><ul class="paneles"><li><a href="personajes/"><span class="uni-rot">122 fichas</span><b>Personajes</b><span>Héroes, villanos, aliados y facciones.</span></a></li><li><a href="entidades/"><span class="uni-rot">8 entidades</span><b>Entidades primordiales</b><span>Las fuerzas que dieron origen a todo.</span></a></li><li><a href="mundos/"><span class="uni-rot">50 lugares</span><b>Mundos</b><span>Dimensiones, planetas, reinos y ciudades.</span></a></li><li><a href="historias/"><span class="uni-rot">6 historias</span><b>Historias</b><span>Las obras que forman el universo.</span></a></li><li><a href="cronologia/"><span class="uni-rot">por escribir</span><b>Cronología</b><span>El orden de los hechos.</span></a></li><li><a href="cartas/"><span class="uni-rot">220 cartas</span><b>Cartas</b><span>El catálogo completo del juego.</span></a></li><li><a href="mapa/"><span class="uni-rot">175 fichas conectadas</span><b>Mapa</b><span>Cómo se cruza todo.</span></a></li></ul></section>
+
+<section class="envoltura uni-indice" aria-labelledby="t-dest">
+  <div class="uni-h-fila"><h2 class="uni-h" id="t-dest">Las cartas más raras del juego</h2><a class="uni-ver" href="personajes/">Todos los personajes →</a></div>
+  <p class="uni-nota">Personajes con carta UltraRara. Para elegir otros, completá «destacados» en datos/universo/config.json.</p>
+  <ul class="cromos"><li class="cromo" data-buscar="Julio Rosas Héroe, guitarrista de Electrocardiogramas que viajó entre mundos huyendo con la Guitarra Dimensional." data-categoria="personaje" data-afinidad="Sin afinidad" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/julio-rosas/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-002.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">Julio Rosas</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Bright Ente primordial de la luz, que con Noir originó las entidades y cuya esencia habita en los minerales." data-categoria="entidad-primordial" data-afinidad="Blanco" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/bright/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-018.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Entidad primordial</span>
+    <b class="cromo-nombre">Bright</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Kotar Gran villano oscuro, la entidad de las emociones negativas: guerrero del año 520 que recibió la semilla de Noir y quedó encerrado en la Dimensión oscura." data-categoria="personaje" data-afinidad="Negro" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/kotar/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-025.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">Kotar</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Noir Ente primordial de la oscuridad, que con Bright originó las entidades y otorga poderes oscuros a cambio del alma." data-categoria="entidad-primordial" data-afinidad="Negro" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/noir/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-028.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Entidad primordial</span>
+    <b class="cromo-nombre">Noir</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Takeshi Nazomeita Héroe, uruguayo de 30 años que vive en Sendai y heredó por error el poder del Mago astral, el guardián de la realidad." data-categoria="personaje" data-afinidad="Blanco" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/takeshi-nazomeita/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-032.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">Takeshi Nazomeita</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="WolfJak Alex Whill. Héroe, descendiente de Jakom Ile Sur con capacidad de canalizar todas las energías y potenciarlas." data-categoria="personaje" data-afinidad="Rojo, Verde, Azul, Amarillo, Negro, Blanco" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/wolfjak/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-036.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">WolfJak</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Fireskrull Petra Ignis. Villano, hijo de Titán que controla el fuego, gobierna su planeta y crea un régimen espacial con un ejército de minerales." data-categoria="personaje" data-afinidad="Amarillo" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/fireskrull/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-058.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">Fireskrull</b>
+    
+  </a>
+</li><li class="cromo" data-buscar="Sight Héroe, robot biomecánico que manipula el mineral de energía azul; derrota a Petra y propone la democracia." data-categoria="personaje" data-afinidad="Azul" data-historias="" data-afiliacion="">
+  <a href="../universo/personajes/sight/">
+    <span class="cromo-img"><img src="../xunniverse/img/ORG-059.jpg" alt="" width="478" height="668" loading="lazy" decoding="async"></span>
+    <span class="cromo-et">Personaje</span>
+    <b class="cromo-nombre">Sight</b>
+    
+  </a>
+</li></ul>
+</section>
+
+<section class="envoltura uni-indice" aria-labelledby="t-nov">
+  <h2 class="uni-h" id="t-nov">Novedades</h2>
+  <ul class="novedades-uni"><li><span class="uni-rot">Noviembre 2026</span><b>Xunniverse ya se juega online</b><span>Creá una sala y jugá con un amigo o contra la IA.</span><a href="../xunniverse/">Ver</a></li></ul>
+</section>
+
+<section class="uni-jugar-banda" aria-labelledby="t-jugar"><div class="envoltura">
+  <h2 class="uni-h" id="t-jugar">El juego de cartas</h2>
+  <p>Salas online para jugar con un amigo, constructor de mazos y partidas contra la IA Kotar.</p>
+  <a class="boton" href="../xunniverse/">Entrar al juego</a>
+</div></section>
+</main>
+
+<footer class="pie">
+  <div class="envoltura">
+    <b>Fundido a negro.</b>
+    <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
+  </div>
+</footer>
+<script src="../js/comun.js?v=b1aef220" defer></script>
+</body>
+</html>
