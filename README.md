@@ -86,6 +86,12 @@ y se publica. Nunca hace falta editar a mano lo que está dentro de `obra/`, `pr
 
 La dirección de cada reseña sale del título y el año (por ejemplo `fuera-de-guion/resenas/god-of-war-ragnarok-2022/`). Si cambiás un título publicado, cambia su dirección.
 
+### Estadísticas, recomendaciones y resumen anual
+
+- `fuera-de-guion/en-numeros/`, `fuera-de-guion/recomendame/` y `fuera-de-guion/resumen/<año>/` calculan todo en el navegador a partir de `descubrimientos.js` (código en `js/estadisticas.js`). Cuando agregás un registro, se actualizan solas, sin generar nada.
+- Reglas: un **registro** es cada entrada; una **obra única** junta los registros con la misma categoría y el mismo título (sin distinguir tildes ni mayúsculas, e ignorando «(revisión)»). Los promedios solo usan registros valorados. Los números de Notion no se usan para estadísticas. Los empates no se desempatan.
+- La página de resumen de un año nuevo (por ejemplo `resumen/2027/`) se crea la primera vez que ejecutás `generar_sitio.py` con registros de ese año. La comparación entre años aparece sola cuando hay datos de dos años.
+
 ### Portadas, favoritos y reseña destacada (`datos/fuera-de-guion.json`)
 
 Cada obra se identifica por categoría y número: `cine-75`, `musica-56`, `juegos-3`, `comics-20`, `series-4`, `libros-2`.

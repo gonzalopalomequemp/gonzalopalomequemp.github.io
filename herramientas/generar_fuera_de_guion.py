@@ -179,13 +179,13 @@ def tarjeta(it, base, h="h3"):
 
 
 def submenu(base, activo, hay_favoritos):
-    items = [("", "Portada"), ("catalogo/", "Catálogo"), ("obras-maestras/", "Obras maestras")]
+    items = [("", "Portada"), ("catalogo/", "Catálogo"), ("obras-maestras/", "Obras maestras"),
+             ("en-numeros/", "En números"), ("recomendame/", "¿Qué me recomendás hoy?")]
     lis = "".join(
         f'<li><a href="{base}{CARPETA}/{r}"{" aria-current=\"page\"" if r == activo else ""}>{t}</a></li>'
         for r, t in items)
     if hay_favoritos:
         lis += f'<li><a href="{base}{CARPETA}/#favoritos">Favoritos</a></li>'
-    lis += f'<li><a href="{base}{CARPETA}/#al-azar">Al azar</a></li>'
     return (f'<nav class="fdg-sub" aria-label="{NOMBRE}"><div class="envoltura">'
             f'<a class="fdg-marca" href="{base}{CARPETA}/">{NOMBRE}</a><ul>{lis}</ul></div></nav>')
 
@@ -419,6 +419,7 @@ def pagina_portada(meses, items, por_id, conf, dest, ver, og):
         <label class="check"><input type="checkbox" id="azar-resena"> Solo con reseña</label>
         <button class="boton" type="submit">Recomendame algo</button>
       </form>
+      <p class="fdg-txt"><a href="recomendame/">Más filtros en «¿Qué me recomendás hoy?»</a> · <a href="en-numeros/">Fuera de guion en números</a></p>
       <noscript><p class="fdg-txt">Para la recomendación al azar hace falta JavaScript. Podés recorrer las <a href="obras-maestras/">obras maestras</a>.</p></noscript>
     </div>
     <div class="azar-resultado" id="azar-resultado" aria-live="polite"></div>
@@ -531,6 +532,146 @@ def pagina_maestras(items, conf, ver, og):
 """
 
 
+# ------------------------------------------------------------ en números, recomendador y resumen anual
+# Estas páginas calculan todo en el navegador a partir de descubrimientos.js (js/estadisticas.js):
+# cuando se agrega un registro, se actualizan solas. Acá solo se arma el esqueleto.
+def scripts_datos(base, ver):
+    return (f'<script src="{base}descubrimientos.js?v={version("descubrimientos.js")}"></script>\n'
+            f'<script src="{base}{CARPETA}/rutas.js?v={version(CARPETA + "/rutas.js")}"></script>\n'
+            f'<script src="{base}js/estadisticas.js?v={ver}"></script>')
+
+
+def pagina_numeros(meses, conf, ver, og):
+    base = "../../"
+    url = f"{SITIO}/{CARPETA}/en-numeros/"
+    return f"""{cabeza(f"En números · {NOMBRE} · {AUTOR}",
+                 "Estadísticas de lo que vi, leí, escuché y jugué: categorías, valoraciones, meses, autores y obras maestras.",
+                 url, og, base, ver).replace('fuera-de-guion.css?v=' + ver + '">', 'fuera-de-guion.css?v=' + ver + '">' + chr(10) + f'<link rel="stylesheet" href="{base}css/estadisticas.css?v={ver}">')}
+{submenu(base, "en-numeros/", bool(conf.get("favoritos")))}
+<main id="contenido" tabindex="-1">
+<header class="fdg-cabecera chica">
+  <div class="envoltura">
+    <p class="fdg-rot">{NOMBRE}</p>
+    <h1 class="fdg-nombre">En números</h1>
+    <p class="fdg-bajada">Todo lo registrado en el cuaderno, contado. Un <b>registro</b> es cada entrada (una revisión cuenta como registro); una <b>obra única</b> junta los registros de la misma obra.</p>
+    <p class="est-actualizado" id="actualizado"></p>
+  </div>
+</header>
+<div class="envoltura est-grilla" id="panel" aria-live="off">
+  <noscript><p class="fdg-txt">Las estadísticas se calculan en el navegador y necesitan JavaScript. Podés recorrer el <a href="../catalogo/">catálogo</a>.</p></noscript>
+</div>
+</main>
+{scripts_datos(base, ver)}
+{pie(base, ver)}
+</body>
+</html>
+"""
+
+
+def pagina_recomendador(conf, ver, og):
+    base = "../../"
+    url = f"{SITIO}/{CARPETA}/recomendame/"
+    vals = "".join(f'<option value="{k}">Solo {VALORES[k][0]} {VALORES[k][1]}</option>' for k in (5, 4))
+    return f"""{cabeza(f"¿Qué me recomendás hoy? · {NOMBRE} · {AUTOR}",
+                 "Una recomendación al azar entre las obras que valoré 🎖️ o 👍, con filtros por categoría, año y reseña.",
+                 url, og, base, ver).replace('fuera-de-guion.css?v=' + ver + '">', 'fuera-de-guion.css?v=' + ver + '">' + chr(10) + f'<link rel="stylesheet" href="{base}css/estadisticas.css?v={ver}">')}
+{submenu(base, "recomendame/", bool(conf.get("favoritos")))}
+<main id="contenido" tabindex="-1">
+<header class="fdg-cabecera chica">
+  <div class="envoltura">
+    <p class="fdg-rot">{NOMBRE}</p>
+    <h1 class="fdg-nombre">¿Qué me recomendás hoy?</h1>
+    <p class="fdg-bajada">Elijo al azar entre lo que valoré 🎖️ o 👍. Si hay otras opciones, no repito la última.</p>
+  </div>
+</header>
+<div class="envoltura reco">
+  <form class="reco-form" id="recomendador" hidden>
+    <div class="campo"><label for="r-categoria">Categoría</label><select id="r-categoria" name="categoria"><option value="">Todas</option></select></div>
+    <div class="campo"><label for="r-anio">Año de estreno</label><select id="r-anio" name="anio"><option value="">Cualquiera</option></select></div>
+    <div class="campo"><label for="r-valoracion">Valoración</label><select id="r-valoracion" name="valoracion"><option value="">🎖️ o 👍</option>{vals}</select></div>
+    <div class="campo"><label for="r-resena">Reseña</label><select id="r-resena" name="resena"><option value="">Con o sin reseña</option><option value="con">Solo con reseña</option><option value="sin">Solo sin reseña</option></select></div>
+    <p class="reco-opciones" id="opciones" role="status" aria-live="polite"></p>
+    <div class="botones"><button class="boton" type="submit">Recomendame algo</button><button class="boton linea chico" type="reset">Limpiar filtros</button></div>
+  </form>
+  <noscript><p class="fdg-txt">La recomendación al azar necesita JavaScript. Mientras tanto, podés ver las <a href="../obras-maestras/">obras maestras</a>.</p></noscript>
+  <div class="reco-salida" id="recomendacion" aria-live="polite"></div>
+</div>
+</main>
+{scripts_datos(base, ver)}
+{pie(base, ver)}
+</body>
+</html>
+"""
+
+
+def imagen_resumen(anio):
+    """img/fuera-de-guion/resumen-<año>.jpg para compartir (solo el título: los números se actualizan)."""
+    ruta = f"img/{CARPETA}/resumen-{anio}.jpg"
+    if (RAIZ / ruta).exists():
+        return ruta
+    try:
+        from PIL import Image, ImageDraw, ImageFont
+        f = RAIZ / "herramientas/fuentes"
+        grande = ImageFont.truetype(str(f / "Montserrat-Variable.ttf"), 300)
+        grande.set_variation_by_name("Black")
+        medio = ImageFont.truetype(str(f / "Montserrat-Variable.ttf"), 64)
+        medio.set_variation_by_name("Black")
+        guion = ImageFont.truetype(str(f / "CourierPrime-Bold.ttf"), 28)
+    except (ImportError, OSError):
+        return None
+    W, H = 1200, 630
+    img = Image.new("RGB", (W, H), (0, 0, 0))
+    d = ImageDraw.Draw(img)
+    rojo, hueso = (215, 40, 31), (241, 238, 232)
+    d.rectangle((0, 0, W, 14), fill=rojo)
+    d.text((72, 84), f"{NOMBRE.upper()} · RESUMEN ANUAL", font=guion, fill=(239, 91, 79))
+    d.text((52, 110), str(anio), font=grande, fill=rojo)
+    d.text((72, 440), "LO QUE VI, LEÍ,", font=medio, fill=hueso)
+    d.text((72, 510), "ESCUCHÉ Y JUGUÉ", font=medio, fill=hueso)
+    d.text((W - 72 - d.textlength("GONZALO PALOMEQUE", font=guion), 560), "GONZALO PALOMEQUE", font=guion, fill=(162, 157, 150))
+    (RAIZ / ruta).parent.mkdir(parents=True, exist_ok=True)
+    img.save(RAIZ / ruta, "JPEG", quality=86, optimize=True, progressive=True)
+    print("  creada", ruta)
+    return ruta
+
+
+def pagina_resumen(anio, conf, ver, og_general):
+    base = "../../../"
+    url = f"{SITIO}/{CARPETA}/resumen/{anio}/"
+    img = imagen_resumen(anio)
+    og = (img, 1200, 630, f"Resumen {anio} de {NOMBRE}") if img else og_general
+    return f"""{cabeza(f"{anio} en {NOMBRE} · Resumen anual · {AUTOR}",
+                 f"El año {anio} en {NOMBRE}: lo que vi, leí, escuché y jugué, las obras maestras y los números del año.",
+                 url, og, base, ver, "article").replace('fuera-de-guion.css?v=' + ver + '">', 'fuera-de-guion.css?v=' + ver + '">' + chr(10) + f'<link rel="stylesheet" href="{base}css/estadisticas.css?v={ver}">')}
+{submenu(base, None, bool(conf.get("favoritos")))}
+<main id="contenido" tabindex="-1">
+<article>
+<header class="ra-cabecera">
+  <div class="envoltura">
+    <p class="fdg-rot">{NOMBRE} · Resumen anual</p>
+    <h1><span class="ra-anio">{anio}</span><span class="ra-titulo">Lo que vi, leí, escuché y jugué</span></h1>
+  </div>
+</header>
+<div class="envoltura">
+  <div class="ra-cuerpo">
+    <div id="resumen-anual" data-anio="{anio}">
+      <noscript><p class="fdg-txt">El resumen se calcula con los datos del cuaderno y necesita JavaScript. Podés ver el <a href="../../catalogo/?q={anio}">catálogo</a>.</p></noscript>
+    </div>
+    <div class="ra-compartir">
+      <p>Por {AUTOR}. Los números se actualizan solos con cada registro nuevo.</p>
+      <div class="acciones">{compartir(url, f"{anio} en {NOMBRE}")}<a class="boton linea chico" href="../../en-numeros/">Todas las estadísticas</a></div>
+    </div>
+  </div>
+</div>
+</article>
+</main>
+{scripts_datos(base, ver)}
+{pie(base, ver)}
+</body>
+</html>
+"""
+
+
 def datos_js(items, meses, ver):
     salida = {
         "version": ver,
@@ -553,7 +694,8 @@ def main():
     meses, items, por_id, conf, dest = cargar()
     favoritos = conf.get("favoritos", [])
     ver = version("descubrimientos.js", "datos/fuera-de-guion.json", "css/variables.css", "css/base.css",
-                  "css/componentes.css", "css/fuera-de-guion.css", "js/comun.js", "js/fuera-de-guion.js")
+                  "css/componentes.css", "css/fuera-de-guion.css", "css/estadisticas.css", "js/comun.js",
+                  "js/fuera-de-guion.js", "js/estadisticas.js")
     og = imagen_og()
     raiz = RAIZ / CARPETA
     # Las reseñas se regeneran completas: se borran las viejas para no dejar páginas huérfanas.
@@ -567,13 +709,6 @@ def main():
         destino.parent.mkdir(parents=True, exist_ok=True)
         destino.write_text(pagina_resena(it, anterior, siguiente, ver, og, favoritos), encoding="utf-8")
     print(f"escritas {len(resenas)} reseñas en {CARPETA}/resenas/")
-    for ruta, html in (("index.html", pagina_portada(meses, items, por_id, conf, dest, ver, og)),
-                       ("catalogo/index.html", pagina_catalogo(meses, items, conf, ver, og)),
-                       ("obras-maestras/index.html", pagina_maestras(items, conf, ver, og))):
-        destino = raiz / ruta
-        destino.parent.mkdir(parents=True, exist_ok=True)
-        destino.write_text(html, encoding="utf-8")
-        print("escrito", f"{CARPETA}/{ruta}")
     (raiz / "datos.js").write_text(datos_js(items, meses, ver), encoding="utf-8")
     rutas = {x["id"]: x["slug"] for x in resenas}
     (raiz / "rutas.js").write_text(
@@ -581,6 +716,25 @@ def main():
         "window.FDG_RUTAS = " + json.dumps(rutas, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8")
     print(f"escritos {CARPETA}/datos.js y {CARPETA}/rutas.js ({len(items)} registros)")
+    for ruta, html in (("index.html", pagina_portada(meses, items, por_id, conf, dest, ver, og)),
+                       ("catalogo/index.html", pagina_catalogo(meses, items, conf, ver, og)),
+                       ("obras-maestras/index.html", pagina_maestras(items, conf, ver, og)),
+                       ("en-numeros/index.html", pagina_numeros(meses, conf, ver, og)),
+                       ("recomendame/index.html", pagina_recomendador(conf, ver, og))):
+        destino = raiz / ruta
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(html, encoding="utf-8")
+        print("escrito", f"{CARPETA}/{ruta}")
+    for anio in sorted({m["mes"].split()[-1] for m in meses}):
+        destino = raiz / "resumen" / anio / "index.html"
+        destino.parent.mkdir(parents=True, exist_ok=True)
+        destino.write_text(pagina_resumen(anio, conf, ver, og), encoding="utf-8")
+        print(f"escrito {CARPETA}/resumen/{anio}/index.html")
+    (raiz / "resumen" / "index.html").write_text(
+        f'''<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Resumen anual · {NOMBRE}</title>
+<meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={max(m["mes"].split()[-1] for m in meses)}/">
+</head><body><p><a href="{max(m["mes"].split()[-1] for m in meses)}/">Ir al último resumen anual</a></p></body></html>
+''', encoding="utf-8")
     escribir_sitemap()
     actualizar_versiones_portada()
 
