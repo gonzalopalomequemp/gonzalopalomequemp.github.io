@@ -61,6 +61,7 @@ const XR = (() => {
       case 'minColors': return new Set(P.mins.flatMap(x => B(x.id).mt)).size >= cond.n;
       case 'anyFallen': return P.field.some(x => x.fallen) || oppField.some(x => x.fallen);
       case 'eqOther': return P.field.some(x => x !== F && x.eq.some(o => inName(o.id, cond.names)));
+      case 'handMax': return P.hand.length <= cond.n;
       case 'ownEqUp': return P.field.some(x => !x.fallen && x.eq.some(o => inName(o.id, cond.names)));
       default: return false
     }
@@ -83,7 +84,7 @@ const XR = (() => {
       const c = B(F.id); st.set(F.u, { A: c.a || 0, D: c.d || 0, noAtk: false, rush: !!F.rush, twice: false, twiceOnce: false, direct: false, directOnce: null, noFx: false, noDestroy: false, noAttack: false, canAttack: false, noFallAtk: false });
       const s = st.get(F.u);
       for (const t of F.tmp) { s.A += t.a || 0; s.D += t.d || 0 }
-      if (F.res) for (const e of c.E) { if (e.kind === 'resStat') { s.A += e.b.a; s.D += e.b.d } if (e.kind === 'resRule' && e.rule === 'rush' && F.t === P.turn.n) s.rush = true }
+      if (F.res) for (const e of c.E) { if (e.kind === 'resStat' && (!e.fresh || F.t === P.turn.n)) { s.A += e.b.a; s.D += e.b.d } if (e.kind === 'resRule' && e.rule === 'rush' && F.t === P.turn.n) s.rush = true }
       if (F.prot != null && F.prot >= P.turn.n) s.noDestroy = true;
       if (F.shield != null && F.shield >= P.turn.n) s.noAtk = true;
       for (const o of F.eq) if (o.bonus) s.A += o.bonus;
@@ -95,6 +96,7 @@ const XR = (() => {
         if (isOpp && e.tgt.t !== 'all') return;
         let list = isOpp ? P.field : targetsOf(e.tgt, s, P);
         if (e.tgt.t === 'self' && s.src === 'eq') list = [];
+        if (e.fresh) list = list.filter(F => F.t === P.turn.n);
         let b = e.b;
         for (const sub of e.subs || []) if (s.F && inName(s.F.id, sub.names) && sub.b) b = sub.repl ? sub.b : { a: b.a + sub.b.a, d: b.d + sub.b.d };
         apply(list, b)
@@ -144,6 +146,7 @@ const XR = (() => {
   function minVal(P, x) {
     let v = B(x.id).m || 0;
     for (const s of sources(P)) if (s.e.kind === 'minBonus' && (!s.e.cond || condOk(s.e.cond, P, null, null)) && B(x.id).mt.includes(s.e.af)) v += s.e.n;
+    for (const e of B(x.id).E) if (e.kind === 'minSelf' && condOk(e.cond, P, null, null)) v += e.n;
     return v
   }
   function mineralLimit(P) { return 2 + (P.loc && B(P.loc.id).E.some(e => e.kind === 'extraMin') ? 1 : 0) }
@@ -170,6 +173,7 @@ const XR = (() => {
       tot += minVal(P, x);
       if (card.af.length && B(x.id).mt.some(c => card.af.includes(c))) { res = true; B(x.id).mt.forEach(c => card.af.includes(c) && colors.add(c)) }
       const w = B(x.id).E.find(e => e.kind === 'wildMin'); if (w && usedOk(P, 'wild:' + x.u, 'turn')) { tot += w.n; if (card.af.length) { res = true; card.af.forEach(c => colors.add(c)) } wildUsed = x.u }
+      const mp = B(x.id).E.find(e => e.kind === 'minPay' && e.bonus); if (mp && usedOk(P, 'mp:' + x.u, 'turn') && (!mp.af || (card.t === 'P' && card.af.includes(mp.af)))) tot += mp.bonus;
     }
     return { tot, res, wildUsed, colors: [...colors] }
   }
@@ -343,7 +347,7 @@ const XR = (() => {
           if (P.field.length >= 5) { env.note && env.note('El Campo de batalla está lleno.'); break }
           const it = await pickOne(env, o.op === 'payInvoke' ? 'Invocar pagando su coste' : 'Invocar sin coste', items); if (!it) break;
           const arr = zones[it.z]; const c = arr.splice(arr.findIndex(x => x.u === it.u), 1)[0]; if (it.z === 'deck') shuffle(P.deck);
-          if (o.op === 'payInvoke') { const k = B(c.id); const pay = bestPay(P, k, costOf(P, env.O, k, false)); pay.sel.forEach(x => x.tap = true) }
+          if (o.op === 'payInvoke') { const k = B(c.id); const pay = bestPay(P, k, costOf(P, env.O, k, false)); pay.sel.forEach(x => x.tap = true); await minPaid(env, pay.sel, k) }
           if (B(c.id).t === 'U') { placeLoc(env, c); env.log(`${NM(P)} pone en juego ${CN(c.id)} sin coste.`) }
           else { const F = placeField(P, c); env.log(`${NM(P)} Invoca ${CN(c.id)} ${o.op === 'payInvoke' ? 'pagando su coste' : 'sin coste'} desde ${it.z === 'hand' ? 'su mano' : it.z === 'deck' ? 'su mazo' : 'sus descartes'}.`); await onInvoked(env, F, false) }
           break
@@ -354,7 +358,7 @@ const XR = (() => {
           F.tmp.push({ a: b.a, d: b.d, until: P.turn.n + (o.two ? 2 : 0) }); env.log(`${CN(F.id)} gana ${b.a ? '+' + b.a + ' de Ataque' : ''}${b.a && b.d ? ' y ' : ''}${b.d ? '+' + b.d + ' de Defensa' : ''} hasta el final ${o.two ? 'del siguiente turno de ' + esc(P.name) : 'del turno'}.`); break
         }
         case 'tempOwn': {
-          const it = await pickOne(env, 'Elegí un Personaje propio', P.field.filter(F => !F.fallen).map(itemOwn)); if (!it) break;
+          const it = await pickOne(env, 'Elegí un Personaje propio', P.field.filter(F => !F.fallen && (!o.af || B(F.id).af.includes(o.af)) && (!o.max || (B(F.id).c || 0) <= o.max)).map(itemOwn)); if (!it) break;
           it.ref.tmp.push({ a: o.b.a, d: o.b.d, until: P.turn.n }); env.log(`${CN(it.id)} gana ${o.b.a ? '+' + o.b.a + ' de Ataque' : ''}${o.b.a && o.b.d ? ' y ' : ''}${o.b.d ? '+' + o.b.d + ' de Defensa' : ''} hasta el final del turno.`); break
         }
         case 'grantRush': {
@@ -362,6 +366,12 @@ const XR = (() => {
           if (it) { it.ref.rush = true; env.log(`${CN(it.id)} puede atacar este turno.`) } break
         }
         case 'rushSelf': if (self) { self.rush = true } break;
+        case 'discardSelf': {
+          if (!P.hand.length) break;
+          const r = await env.pick(`Descartá ${o.n} carta${o.n > 1 ? 's' : ''}`, P.hand.map(c => ({ id: c.id, u: c.u, label: B(c.id).n, score: -val(c.id) })), { min: Math.min(o.n, P.hand.length), max: o.n, optional: false });
+          for (const it of (r || P.hand.slice(0, o.n))) { const i = P.hand.findIndex(x => x.u === it.u); if (i >= 0) P.disc.push(P.hand.splice(i, 1)[0]); env.log(`${NM(P)} Descarta ${CN(it.id)}.`) }
+          break
+        }
         case 'oppSacrifice': env.req({ act: 'sacrifice' }); break;
         case 'destroyTarget': if (s && s.target) env.req({ act: 'destroy', u: s.target.u, src: 'effect', seal: !!(self && hasSeal(self)) }); break;
         case 'handReset': {
@@ -387,7 +397,7 @@ const XR = (() => {
         }
         case 'reviveSelf': {
           const e0 = s && s.entry; if (!e0 || !P.disc.includes(e0) || e0.sealed) break; if (P.field.length >= 5) { env.note && env.note('Tu Campo de batalla está lleno.'); break }
-          const k = B(e0.id); if (o.pay) { const pay = bestPay(P, k, costOf(P, env.O, k, false)); if (!pay) { env.note && env.note('No te alcanza el Mineral.'); break } pay.sel.forEach(x => x.tap = true) }
+          const k = B(e0.id); if (o.pay) { const pay = bestPay(P, k, costOf(P, env.O, k, false)); if (!pay) { env.note && env.note('No te alcanza el Mineral.'); break } pay.sel.forEach(x => x.tap = true); await minPaid(env, pay.sel, k) }
           P.disc.splice(P.disc.indexOf(e0), 1); const F = placeField(P, e0); env.log(`${NM(P)} Invoca ${CN(e0.id)} desde sus descartes${o.pay ? ' pagando su coste' : ' sin coste'}.`); await onInvoked(env, F, false); break
         }
         case 'targetToMins': if (s && s.target) env.req({ act: 'giveToMins', u: s.target.u }); break;
@@ -423,11 +433,11 @@ const XR = (() => {
         }
         case 'kennAxis': {
           if (!self) break;
-          const it = await pickOne(env, 'Activá un Eje de Kenn', [{ label: 'Fuerza: +4 de Ataque', k: 'f', score: 3 }, { label: 'Gravedad: +4 de Defensa', k: 'g', score: 2 }, { label: 'Movimiento: puede atacar el turno en que fue Invocado', k: 'm', score: self.t === P.turn.n ? 4 : 0 }, { label: 'Realidad: Recarga 1 Mineral', k: 'r', score: 1 }], false);
+          const it = await pickOne(env, 'Activá un Eje de Kenn', [{ label: 'Fuerza: +4 de Ataque', k: 'f', score: 3 }, { label: 'Gravedad: +4 de Defensa', k: 'g', score: 2 }, { label: 'Movimiento: puede atacar una vez más este turno', k: 'm', score: self.atks > 0 ? 4 : 0 }, { label: 'Realidad: Recarga 1 Mineral', k: 'r', score: 1 }], false);
           const k = it ? it.k : 'f';
           if (k === 'f') { self.tmp.push({ a: 4, d: 0, until: P.turn.n }); env.log(`${CN(self.id)} activa el Eje de la Fuerza: +4 de Ataque.`) }
           if (k === 'g') { self.tmp.push({ a: 0, d: 4, until: P.turn.n }); env.log(`${CN(self.id)} activa el Eje de la Gravedad: +4 de Defensa.`) }
-          if (k === 'm') { self.rush = true; env.log(`${CN(self.id)} activa el Eje del Movimiento: puede atacar este turno.`) }
+          if (k === 'm') { self.atks = Math.max(0, self.atks - 1); env.log(`${CN(self.id)} activa el Eje del Movimiento: puede atacar una vez más este turno.`) }
           if (k === 'r') { await runOps(env, [{ op: 'recharge', n: 1 }], s); env.log(`${CN(self.id)} activa el Eje de la Realidad.`) }
           break
         }
@@ -462,11 +472,24 @@ const XR = (() => {
     const P = env.P, k = B(c.id); const cost = costOf(P, env.O, k);
     const info = payInfo(P, sel, k); if (info.tot < cost) return false;
     sel.forEach(x => x.tap = true); if (info.wildUsed) markUsed(P, 'wild:' + info.wildUsed, 'turn');
+    await minPaid(env, sel, k);
     P.hand.splice(P.hand.indexOf(c), 1);
     if (k.t === 'U') { placeLoc(env, c); env.log(`${NM(P)} juega la Ubicación ${CN(c.id)} pagando ${info.tot} de Mineral.`); return true }
     const F = placeField(P, c); P.turn.inv++;
     env.log(`${NM(P)} Invoca ${CN(c.id)} pagando ${info.tot} de Mineral${cost !== (k.c || 0) ? ` (coste ${cost})` : ''}${info.res && k.af.length ? ' · <span class="res">resuena</span>' : ''}.`);
     env.sync(); await onInvoked(env, F, info.res && k.af.length > 0, info.colors); return true
+  }
+  // efectos de la Zona de minerales que se disparan al Agotar una carta para pagar
+  async function minPaid(env, sel, card) {
+    const P = env.P;
+    for (const x of sel) for (const e of B(x.id).E) {
+      if (e.kind !== 'minPay' || !usedOk(P, 'mp:' + x.u, 'turn')) continue;
+      if (e.af && !(card.t === 'P' && card.af.includes(e.af))) continue;
+      if (e.cond && !condOk(e.cond, P, env.O, null)) continue;
+      markUsed(P, 'mp:' + x.u, 'turn');
+      if (e.bonus) { env.log(`${CN(x.id)} aporta +${e.bonus} de Mineral (Zona de minerales).`); continue }
+      env.log(`Efecto de ${CN(x.id)} (Zona de minerales):`); await runOps(env, e.ops, { e, card: B(x.id), F: null, src: 'mins', entry: x })
+    }
   }
   async function equip(env, obj, F) {
     const P = env.P; P.hand.splice(P.hand.indexOf(obj), 1); F.eq.push({ u: obj.u, id: obj.id }); P.turn.eq++;
@@ -490,7 +513,7 @@ const XR = (() => {
         out.push({ s, key: k, auto: false, once: null, ok: true, why: '' })
       }
     };
-    for (const s of sources(P)) if (s.src !== 'mins') add(s);
+    for (const s of sources(P)) if (s.src !== 'mins' || (s.e.kind === 'act' && s.e.cost && s.e.cost.c === 'tapThis')) add(s);
     return out
   }
   function hasTargets(P, O, ops, s) {
@@ -505,7 +528,9 @@ const XR = (() => {
         case 'reanimate': return P.field.some(F => F.fallen && (!o.names || inName(F.id, o.names)));
         case 'recharge': return P.mins.some(x => x.tap);
         case 'destroyOppLoc': return !!(O && O.loc);
-        case 'shield': case 'tempOwn': case 'swap': return P.field.length > 0;
+        case 'tempOwn': return P.field.some(F => !F.fallen && (!o.af || B(F.id).af.includes(o.af)) && (!o.max || (B(F.id).c || 0) <= o.max));
+        case 'discardSelf': return true;
+        case 'shield': case 'swap': return P.field.length > 0;
         case 'freeInvoke': case 'payInvoke': return P.field.length < 5;
         default: return true
       }
@@ -521,6 +546,7 @@ const XR = (() => {
       case 'destroyOwn': return P.field.some(F => F !== s.F);
       case 'destroyOwnFallen': return P.field.some(F => F.fallen);
       case 'tapOwnAf': return P.mins.some(x => !x.tap && B(x.id).mt.includes(cost.af));
+      case 'tapThis': return !!(s && s.entry && !s.entry.tap);
     }
     return false
   }
@@ -541,6 +567,7 @@ const XR = (() => {
       }
       case 'destroyOwn': { const it = await pickOne(env, 'Elegí el Personaje propio que se Destruye', P.field.filter(F => F !== s.F).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; s.paidCost = B(it.id).c || 0; return await destroyOwn(env, it.ref, 'cost') }
       case 'destroyOwnFallen': { const it = await pickOne(env, 'Elegí el Personaje Caído que se Destruye', P.field.filter(F => F.fallen).map(F => Object.assign(itemOwn(F), { score: -val(F.id) }))); if (!it) return false; return await destroyOwn(env, it.ref, 'cost') }
+      case 'tapThis': { if (!s.entry || s.entry.tap) return false; s.entry.tap = true; env.log(`${NM(P)} Agota ${CN(s.entry.id)} en su Zona de minerales.`); return true }
       case 'tapOwnAf': { const x = P.mins.filter(x => !x.tap && B(x.id).mt.includes(cost.af)).sort((a, b) => minVal(P, a) - minVal(P, b))[0]; if (!x) return false; x.tap = true; env.log(`${NM(P)} Agota ${CN(x.id)} para pagar el efecto.`); return true }
     }
     return false
@@ -561,7 +588,9 @@ const XR = (() => {
       if (st.noAttack) return 'Este Personaje no puede atacar.';
       const max = st.twice ? 2 : (st.twiceOnce && usedOk(P, 'twice:' + F.u, 'game') ? 2 : 1);
       if (F.atks >= max) return 'Ya atacó este turno.';
-      if (F.t === P.turn.n && !st.rush && !F.stolenRush) return 'Entró este turno: no puede atacar todavía.';
+      // regla 0.5: se puede atacar el turno en que se Invoca, salvo en el primer turno de cada jugador
+      if (P.turn.n <= 2 && !st.rush && !F.stolenRush) return 'En tu primer turno de la partida no se puede atacar.';
+      if (F.stolen && F.t === P.turn.n && !st.rush && !F.stolenRush) return 'Lo controlás desde este turno: no puede atacar todavía.';
       return null
     })();
     const opp = (O && O.field) || []; const up = opp.filter(f => !f.fallen);

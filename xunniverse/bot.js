@@ -104,6 +104,7 @@ const XBot = (() => {
       const P = this.P, O = this.O || { field: [] }; const e = u.s.e; const c = e.cost; const ups = O.field.filter(f => !f.fallen), downs = O.field.filter(f => f.fallen);
       if (c) {
         if (c.c === 'discard' && P.hand.length < 4) return false;
+        if (c.c === 'tapThis' && phase !== 'combat') return false;
         if (c.c === 'life' && P.life <= 25) return false;
         if (c.c === 'fallOwn' || c.c === 'destroyOwn') { const cheap = P.field.filter(F => F !== u.s.F).sort((a, b) => XR.val(a.id) - XR.val(b.id))[0]; if (!cheap || XR.val(cheap.id) > 22) return false; return e.ops.some(o => o.op === 'oppLife' && o.n <= -6) || e.ops.some(o => o.op === 'fallOpp' && ups.length) || e.ops.some(o => o.op === 'destroyOpp' && O.field.some(f => (B(f.id).c || 0) <= (B(cheap.id).c || 0) && XR.val(f.id) > XR.val(cheap.id))) }
         if (c.c === 'destroyThis' && !e.ops.some(o => o.op === 'oppLife' || o.op === 'destroyOpp' || (o.op === 'myLife' && P.life < 30) || (o.op === 'recharge' && P.mins.filter(x => x.tap).length >= 3))) return false;
@@ -126,6 +127,8 @@ const XBot = (() => {
           case 'swap': return false;
           case 'shield': return phase === 'combat';
           case 'kennAxis': return phase === 'combat';
+          case 'discardSelf': return P.hand.length >= 2;
+          case 'tapOpp': return O.mins ? O.mins.some(x => !x.tap) : true;
           case 'reviveSelf': return P.field.length < 5;
           default: return true
         }

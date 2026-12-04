@@ -468,6 +468,8 @@ $('#game').addEventListener('click', e => {
     menu(e, k.n, [[`⚔ Atacar`, () => startAttack(F), opt.why ? 'off' : '', opt.why], ...(fx.length ? ['-'] : []), ...effectItems(fx)]);
   } else if (z === 'loc') {
     const fx = effectsOf(x => x.s.src === 'loc'); menu(e, k.n, fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]);
+  } else if (z === 'mins') {
+    const fx = effectsOf(x => x.s.src === 'mins' && x.s.entry.u === u); menu(e, k.n, fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]);
   } else if (z === 'disc') viewPile('Tus descartes', P.disc.map(c => c.id).reverse(), effectsOf(x => x.s.src === 'disc'));
   else if (z === 'odisc') viewPile(`Descartes de ${G.opName}`, [...G.O.disc].reverse(), []);
   else if (z === 'deck') toast(`Tu mazo tiene ${P.deck.length} cartas. Solo se Roba al empezar el turno o por un efecto.`);
@@ -488,8 +490,8 @@ $('#btnLeave').onclick = () => modal(`<h3>¿Salir de la partida?</h3><p class="h
 });
 $('#lnkRules').onclick = e => { e.preventDefault(); modal(`<h3>Cómo se juega en la mesa</h3>
 <p><b>Reglas estrictas:</b> el juego solo deja hacer lo que permite el reglamento. Las cartas que podés jugar se ven resaltadas en tu mano.</p><br>
-<p><b>Tu turno:</b> al empezar se Reaniman tus Caídos, se Recargan tus Minerales y robás 1. En la fase de <b>Minerales e Invocación</b> bajás hasta 2 cartas a Minerales, Invocás pagando el Coste (el juego elige los Minerales y te avisa si resuena) y Equipás 1 Objeto. Después, en <b>Combate</b>, cada Personaje ataca 1 vez (no el turno en que entra, salvo un efecto). Al terminar, mano máxima 6.</p><br>
-<p><b>Efectos:</b> todos los efectos de las 220 cartas se aplican solos. Los de «Al Invocar», inicio de turno, Resonancia, «cuando ataca» o «cuando deja Caído», los bonos y las protecciones funcionan sin que hagas nada (si son opcionales, el juego te pregunta). Los de «Una vez por turno» o «Una vez por partida» se usan desde el menú de la carta o el botón <b>Efectos</b>, y el juego controla que no los repitas.</p><br>
+<p><b>Tu turno:</b> al empezar se Reaniman tus Caídos, se Recargan tus Minerales y robás 1. En la fase de <b>Minerales e Invocación</b> bajás hasta 2 cartas a Minerales, Invocás pagando el Coste (el juego elige los Minerales y te avisa si resuena) y Equipás 1 Objeto. Después, en <b>Combate</b>, cada Personaje ataca 1 vez, incluso el turno en que lo Invocás (en el primer turno de cada jugador nadie ataca). Al terminar, mano máxima 6.</p><br>
+<p><b>Efectos:</b> todos los efectos de las 220 cartas se aplican solos. Los de «Al Invocar», inicio de turno, Resonancia, «cuando ataca» o «cuando deja Caído», los bonos y las protecciones funcionan sin que hagas nada (si son opcionales, el juego te pregunta). Los de «Una vez por turno» o «Una vez por partida» se usan desde el menú de la carta o el botón <b>Efectos</b>, y el juego controla que no los repitas. Algunas cartas tienen efectos en la <b>Zona de minerales</b>: tocalas ahí para usarlos (se Agotan, así que ese Mineral ya no paga ese turno).</p><br>
 <p><b>Combate:</b> Ataque contra Defensa (con todos los bonos). El que pierde queda Caído; empate, los dos. Atacar a un Caído lo Destruye. Si el rival no tiene Personajes En pie, atacás su Vida o su Ubicación.</p>
 <div class="acts"><button class="main" onclick="closeModal()">Entendido</button></div>`) };
 
@@ -506,7 +508,7 @@ function playAI() {
 $('#btnAI').onclick = playAI;
 
 /* ---------------- arranque ---------------- */
-fetch('data/cards.json').then(r => r.json()).then(data => {
+fetch('data/cards.json?v=46').then(r => r.json()).then(data => {
   CARDS = data; CARDS.forEach(c => BY[c.id] = c); XE.init(CARDS);
   $('#inName').value = LS.get('xv_name', '');
   const q = new URLSearchParams(location.search).get('sala'); if (q) $('#inCode').value = q.toUpperCase();

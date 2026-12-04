@@ -76,7 +76,8 @@ const XE = (() => {
 
   // efecto pasivo de estadísticas
   function parseStatic(body, card, zone) {
-    let cond = null, s = body.trim().replace(/\.$/, ''), m;
+    let cond = null, s = body.trim().replace(/\.$/, ''), m; let fresh = false;
+    if (/ el turno en que (?:es|son) Invocad[oa]s?$/i.test(s)) { fresh = true; s = s.replace(/ el turno en que (?:es|son) Invocad[oa]s?$/i, '') }
     if (/hasta el final|por cada|cuando|Al Invocar|Una vez|puedes|si lo haces/i.test(s) && !/^Mientras|^Si/i.test(s)) return null;
     if (/hasta el final|cuando ataca|cuando atacan|mientras atacan|que atacan/i.test(s)) return null;
     // «; si es X, gana +8 de Ataque en su lugar» / «(+5 si es Solobar)»
@@ -91,7 +92,7 @@ const XE = (() => {
     const tgt = m[1] ? parseTarget(m[1], card) : { t: card.t === 'O' ? 'holder' : 'self' };
     if (!tgt) return null;
     if (cond && cond.t === 'unknown') return null;
-    return { kind: 'stat', zone, cond, tgt, b, subs, extra: /no puede ser Destruid/i.test(m[2]) ? 'noDestroy' : null }
+    return { kind: 'stat', zone, cond, tgt, b, subs, fresh, extra: /no puede ser Destruid/i.test(m[2]) ? 'noDestroy' : null }
   }
 
   // reglas sobre atacar
@@ -138,7 +139,7 @@ const XE = (() => {
     const parts = s.split(/;\s*si lo haces,\s*|\s+y\s+(?=tu oponente|ganas|Roba)/i);
     for (let p of parts) {
       p = p.trim().replace(/^puedes\s+/i, '').replace(/^además\s+/i, '');
-      if ((m = p.match(/^Buscar en tu mazo (.+?)(?: y (?:ponerl[oa]|añadirl[oa]|añádel[oa]) (?:en|a) tu mano)?$/i)) || (m = p.match(/^Buscar (.+?) en tu mazo y añádel[oa] a tu mano$/i))) {
+      if ((m = p.match(/^Busca(?:r)? en tu mazo (.+?)(?: y (?:ponerl[oa]|ponl[oa]|añadirl[oa]|añádel[oa]) (?:en|a) tu mano)?$/i)) || (m = p.match(/^Buscar (.+?) en tu mazo y añádel[oa] a tu mano$/i))) {
         let spec = m[1], inv = false; const mi = spec.match(/^(.+?) e Invocarlo sin coste$/i); if (mi) { spec = mi[1]; inv = true }
         const sp = parseSearchSpec(spec); if (!sp) return null; ops.push({ op: 'search', spec: sp, invoke: inv }); continue
       }
@@ -146,6 +147,7 @@ const XE = (() => {
       if ((m = p.match(/^(?:para )?ganar? (\d+) de Vida(?: más.*)?$/i)) || (m = p.match(/^ganas (\d+) de Vida(?: más.*)?$/i))) { ops.push({ op: 'myLife', n: num(m[1]) }); continue }
       if ((m = p.match(/^pierdes (\d+) de Vida$/i))) { ops.push({ op: 'myLife', n: -num(m[1]) }); continue }
       if ((m = p.match(/^tu oponente (?:además )?Descarta (\d+) cartas? de su mano(?: al azar)?$/i))) { ops.push({ op: 'oppDiscard', n: num(m[1]) }); continue }
+      if ((m = p.match(/^Robas (\d+) cartas? y después Descartas (\d+)$/i))) { ops.push({ op: 'draw', n: num(m[1]) }, { op: 'discardSelf', n: num(m[2]) }); continue }
       if ((m = p.match(/^(?:Robar?|Robas) (\d+) cartas?$/i))) { ops.push({ op: 'draw', n: num(m[1]) }); continue }
       if (/^cada jugador Roba 1 carta$/i.test(p)) { ops.push({ op: 'draw', n: 1 }, { op: 'oppDraw', n: 1 }); continue }
       if ((m = p.match(/^Destruir? la Ubicaci[oó]n de tu oponente$/i))) { ops.push({ op: 'destroyOppLoc' }); continue }
@@ -157,7 +159,7 @@ const XE = (() => {
       if (/^Recarga(?:r)? todas las cartas de tu Zona de minerales$|^Recargar todos tus Minerales$/i.test(p)) { ops.push({ op: 'recharge', n: 99 }); continue }
       if ((m = p.match(/^Recarga(?:r)? (\d+) (?:de tus Minerales|cartas? (?:de afinidad (\w+) )?de tu Zona de minerales|Minerale?s? propios?(?: de afinidad (\w+)(?: o (\w+))?)?)$/i))) { const afs = [m[2], m[3], m[4]].filter(Boolean).map(x => COLW[norm(x)]); ops.push({ op: 'recharge', n: num(m[1]), af: afs.length ? afs : null }); continue }
       if ((m = p.match(/^Agota(?:r)? (\d+) (?:cartas? de la Zona de minerales de tu oponente|Minerale?s? de tu oponente)$/i))) { ops.push({ op: 'tapOpp', n: num(m[1]) }); continue }
-      if ((m = p.match(/^Reanimar a (?:uno de tus Personajes Ca[ií]dos|un Personaje propio Ca[ií]do)$/i)) || (m = p.match(/^Reanimar un Personaje propio Ca[ií]do$/i))) { ops.push({ op: 'reanimate' }); continue }
+      if ((m = p.match(/^Reanimar a (?:uno de tus Personajes Ca[ií]dos|un Personaje propio Ca[ií]do)$/i)) || (m = p.match(/^Reanima(?:r)? un Personaje propio Ca[ií]do$/i))) { ops.push({ op: 'reanimate' }); continue }
       if (/^Reanimar a todos tus Personajes Ca[ií]dos$/i.test(p)) { ops.push({ op: 'reanimate', all: true }); continue }
       if ((m = p.match(/^Reanimar a (.+)$/i)) && CARDS.some(c => nameIs(c.n, m[1]))) { ops.push({ op: 'reanimate', names: splitNames(m[1]) }); continue }
       if ((m = p.match(/^devolver a la mano de su dueño un Personaje(?: (rival En pie|Ca[ií]do|de tu oponente))? con coste (\d+) o menos$/i))) { ops.push({ op: 'bounce', who: m[1] ? (/ca/i.test(m[1]) ? 'fallen' : 'opp') : 'opp', up: m[1] && /pie/i.test(m[1]), max: num(m[2]) }); continue }
@@ -175,7 +177,9 @@ const XE = (() => {
       if ((m = p.match(/^(.+?) (?:gana|tiene) (.+?) hasta el final (?:del turno|de tu siguiente turno)$/i))) {
         if (/\+\d+ \w+ o \+\d+/.test(m[2])) { const mm = m[2].match(/\+(\d+) (\w+) o \+(\d+) (\w+)/); ops.push({ op: 'tempChoice', opts: [{ a: /ataque/i.test(mm[2]) ? num(mm[1]) : 0, d: /defensa/i.test(mm[2]) ? num(mm[1]) : 0 }, { a: /ataque/i.test(mm[4]) ? num(mm[3]) : 0, d: /defensa/i.test(mm[4]) ? num(mm[3]) : 0 }] }); continue }
         const b = parseBonus(m[2]); if (!b) return null; const two = /siguiente/i.test(p);
-        if (/^un Personaje propio$/i.test(m[1])) ops.push({ op: 'tempOwn', b, two }); else ops.push({ op: 'tempSelf', b, two }); continue
+        let mm;
+        if ((mm = m[1].match(/^un Personaje propio(?: de afinidad (\w+))?$/i))) ops.push({ op: 'tempOwn', b, two, af: mm[1] ? COLW[norm(mm[1])] : null });
+        else if ((mm = m[1].match(/^uno de tus Personajes (?:con|de) coste (\d+) o menos$/i))) ops.push({ op: 'tempOwn', b, two, max: num(mm[1]) }); else ops.push({ op: 'tempSelf', b, two }); continue
       }
       if ((m = p.match(/^gana (.+?) hasta el final de tu siguiente turno$/i))) { const b = parseBonus(m[1]); if (!b) return null; ops.push({ op: 'tempSelf', b, two: true }); continue }
       if ((m = p.match(/^uno de tus Personajes con coste (\d+) o menos puede atacar el turno en que se Invoca$/i))) { ops.push({ op: 'grantRush', max: num(m[1]) }); continue }
@@ -196,6 +200,7 @@ const XE = (() => {
     if (/^Destruir (?:este Objeto|esta Ubicaci[oó]n)(?: \(.+\))?$/i.test(s)) return { c: 'destroyThis' };
     if (/^Destruir (?:uno de tus otros Personajes|otro Personaje propio)$/i.test(s)) return { c: 'destroyOwn', other: true };
     if (/^Destruir un Personaje propio Ca[ií]do$/i.test(s)) return { c: 'destroyOwnFallen' };
+    if (/^Agotar a .+$/i.test(s)) return { c: 'tapThis' };
     if ((m = s.match(/^Agotar (?:una|1) carta de afinidad (\w+) de tu Zona de minerales$/i))) return { c: 'tapOwnAf', af: COLW[norm(m[1])] };
     return null
   }
@@ -237,7 +242,7 @@ const XE = (() => {
     if (/^Su efecto al Invocar solo te hace Robar a vos$/i.test(s)) return { kind: 'resMod', mod: { noOppDraw: true } };
     if (/^El Personaje que Buscas al Invocarla puede ser de cualquier coste$/i.test(s)) return { kind: 'resMod', mod: { anyCost: true } };
     if (/puede atacar el turno en que es Invocado/i.test(s)) return { kind: 'resRule', rule: 'rush' };
-    if ((m = s.match(/^Este Personaje gana (.+)$/i))) { const b = parseBonus(m[1]); if (b) return { kind: 'resStat', b } }
+    if ((m = s.match(/^(?:Este Personaje|\S+) gana (.+?)( el turno en que es Invocad[oa])?$/i))) { const b = parseBonus(m[1]); if (b) return { kind: 'resStat', b, fresh: !!m[2] } }
     if ((m = s.match(/^Al Invocar(?:lo| a .+?), (.+)$/i))) { const ops = parseOps(m[1], card); if (ops) return { kind: 'invoke', res: true, ops, optional: /^puedes/i.test(m[1]) } }
     return { kind: 'manual', res: true, note: true }
   }
@@ -292,6 +297,13 @@ const XE = (() => {
     if ((m = s.match(/^Las cartas de afinidad (\w+) de tu Zona de minerales aportan \+(\d+) Mineral$/i))) return { kind: 'minBonus', af: COLW[norm(m[1])], n: num(m[2]) };
     if ((m = s.match(/^Si (.+?), cada carta de afinidad (\w+) en ella aporta \+(\d+) Mineral$/i))) { const c = parseCond(m[1], card); return { kind: 'minBonus', cond: c, af: COLW[norm(m[2])], n: num(m[3]) } }
     if (/^Una vez por turno, cuando Agotes a .+? para pagar, cuenta como una carta de cualquier afinidad y aporta \+(\d+) de Mineral$/i.test(s)) return { kind: 'wildMin', n: num(s.match(/\+(\d+)/)[1]) };
+    if ((m = s.match(/^Una vez por turno, cuando Agotes a .+? para pagar(?: un Personaje de afinidad (\w+))?, (.+)$/i))) {
+      const af = m[1] ? COLW[norm(m[1])] : null; let rest = m[2], cond = null, mm;
+      if ((mm = rest.match(/^aporta \+(\d+) de Mineral$/i))) return { kind: 'minPay', af, bonus: num(mm[1]), once: 'turn' };
+      if ((mm = rest.match(/^si tienes (\d+) cartas o menos en la mano, (.+)$/i))) { cond = { t: 'handMax', n: num(mm[1]) }; rest = mm[2] }
+      const ops = parseOps(rest, card); if (ops) return { kind: 'minPay', af, cond, ops, once: 'turn' }
+    }
+    if ((m = s.match(/^Aporta \+(\d+) de Mineral si (.+)$/i))) { const c = parseCond(m[2], card); if (c.t !== 'unknown') return { kind: 'minSelf', n: num(m[1]), cond: c } }
     if ((m = s.match(/^Una vez por turno, puedes bajar 1 carta adicional a tu Zona de minerales$/i))) return { kind: 'extraMin' };
     if ((m = s.match(/^Tus Personajes Jennifer.+?ganan (.+)$/i))) { const names = s.replace(/^Tus Personajes\s+/i, '').replace(/\s+ganan.*$/i, ''); return { kind: 'stat', cond: null, tgt: { t: 'named', names: splitNames(names) }, b: parseBonus(m[1]), subs: [] } }
     if ((m = s.match(/^(.+?) gana (\+\d+) (?:de )?Ataque y (\+\d+) de Defensa por cada afinidad distinta entre las cartas de tu Zona de minerales$/i))) return { kind: 'statPerColor', a: num(m[2]), d: num(m[3]) };
@@ -314,6 +326,7 @@ const XE = (() => {
     21: { 0: { kind: 'start', once: 'game', cond: { t: 'ownUp' }, optional: true, ops: [{ op: 'reviveSelf' }] } },
     23: { 2: { kind: 'invoke', res: true, ops: [{ op: 'shieldOthers' }] } },
     28: { 1: { kind: 'act', once: 'turn', cost: { c: 'destroyOwn', other: true }, ops: [{ op: 'fallOpp' }] } },
+    30: { 1: { kind: 'rule', rule: 'noAtk', cond: null, tgt: { t: 'named', names: ['Takeshi Nazomeita'] } } },
     31: { 2: { kind: 'resMod', mod: { freeLoc: true } } },
     36: { 1: { kind: 'auto' } },
     38: { 1: { kind: 'stat', cond: { t: 'inField', names: ['WolfJak'], side: 'opp' }, tgt: { t: 'self' }, b: { a: 5, d: 0 }, subs: [] }, 2: { kind: 'invoke', res: true, ops: [{ op: 'steal', cl: 'Sin efecto', max: 6 }] } },
