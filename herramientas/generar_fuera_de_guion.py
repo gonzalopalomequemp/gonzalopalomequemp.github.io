@@ -25,7 +25,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (AUTOR, OG_POR_DEFECTO, RAIZ, SITIO, cabecera, cabeza_comun,  # noqa: E402
+from comun import (actualizar_versiones_portada, AUTOR, OG_POR_DEFECTO, RAIZ, SITIO, cabecera, cabeza_comun,  # noqa: E402
                    compartir, e, escribir_sitemap, medidas_jpg, pie, version)
 from leer_descubrimientos import leer  # noqa: E402
 
@@ -158,7 +158,7 @@ def tapa(it, base, decorativa=True, extra=""):
     if it.get("portada"):
         alt = "" if decorativa else e(it["portada"]["alt"])
         img = (f'<img src="{e(src_img(it["portada"]["src"], base))}" alt="{alt}" loading="lazy" decoding="async" '
-               f'referrerpolicy="no-referrer" onerror="this.remove()">')
+               f'referrerpolicy="no-referrer">')
     oculto = ' aria-hidden="true"' if decorativa or not img else ""
     return (f'<div class="tapa cat-{it["cat"]}{extra}"{oculto}><span class="tapa-cat">{e(it["tipo"])}</span>'
             f'<span class="tapa-tit">{e(it["titulo"])}</span>'
@@ -214,7 +214,7 @@ def cabeza(titulo, desc, url, og, base, ver, tipo="website", extra=""):
 <meta property="og:image" content="{e(og_url)}">
 {dims}<meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
-{cabeza_comun(base, ["paginas.css", "fuera-de-guion.css"], ver)}
+{cabeza_comun(base, ["fuera-de-guion.css"], ver)}
 {extra}</head>
 <body>
 {cabecera(base, "descubriendo")}"""
@@ -552,8 +552,8 @@ def datos_js(items, meses, ver):
 def main():
     meses, items, por_id, conf, dest = cargar()
     favoritos = conf.get("favoritos", [])
-    ver = version("descubrimientos.js", "datos/fuera-de-guion.json", "css/paginas.css",
-                  "css/fuera-de-guion.css", "js/paginas.js", "js/fuera-de-guion.js")
+    ver = version("descubrimientos.js", "datos/fuera-de-guion.json", "css/variables.css", "css/base.css",
+                  "css/componentes.css", "css/fuera-de-guion.css", "js/comun.js", "js/fuera-de-guion.js")
     og = imagen_og()
     raiz = RAIZ / CARPETA
     # Las reseñas se regeneran completas: se borran las viejas para no dejar páginas huérfanas.
@@ -581,14 +581,8 @@ def main():
         "window.FDG_RUTAS = " + json.dumps(rutas, ensure_ascii=False, separators=(",", ":")) + ";\n",
         encoding="utf-8")
     print(f"escritos {CARPETA}/datos.js y {CARPETA}/rutas.js ({len(items)} registros)")
-    # La portada del sitio carga rutas.js: se actualiza su versión para que el navegador no use una vieja.
-    indice = RAIZ / "index.html"
-    html = indice.read_text(encoding="utf-8")
-    nuevo = re.sub(r'(fuera-de-guion/rutas\.js\?v=)[^"]*', lambda m: m.group(1) + version(f"{CARPETA}/rutas.js"), html)
-    if nuevo != html:
-        indice.write_text(nuevo, encoding="utf-8")
-        print("actualizada la versión de rutas.js en index.html")
     escribir_sitemap()
+    actualizar_versiones_portada()
 
 
 if __name__ == "__main__":

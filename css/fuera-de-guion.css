@@ -1,6 +1,6 @@
 /* =========================================================
    Fuera de guion: revista cultural + catálogo + biblioteca.
-   Se carga después de paginas.css.
+   Requiere variables.css, base.css y componentes.css.
    ========================================================= */
 
 /* Submenú de la plataforma */
@@ -8,7 +8,7 @@
 .fdg-sub .envoltura{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:52px;padding-top:6px;padding-bottom:6px}
 .fdg-marca{font:700 15px var(--guion);text-transform:uppercase;text-decoration:none;color:var(--rojo-texto);letter-spacing:.02em}
 .fdg-sub ul{display:flex;flex-wrap:wrap;gap:2px 4px;list-style:none}
-.fdg-sub a:not(.fdg-marca){display:block;padding:10px 10px;font-weight:600;font-size:14px;text-decoration:none;color:#D8D4CC;border-bottom:2px solid transparent}
+.fdg-sub a:not(.fdg-marca){display:block;padding:10px 10px;font-weight:600;font-size:14px;text-decoration:none;color:var(--texto-suave);border-bottom:2px solid transparent}
 .fdg-sub a:not(.fdg-marca):hover{color:var(--hueso);border-bottom-color:var(--rojo)}
 .fdg-sub a[aria-current="page"]{color:var(--hueso);border-bottom-color:var(--rojo)}
 
@@ -17,9 +17,9 @@
 .fdg-rot{font:700 14px var(--guion);color:var(--rojo-texto);text-transform:uppercase}
 .fdg-nombre{font-weight:900;text-transform:uppercase;font-size:clamp(52px,12.5vw,196px);line-height:.84;letter-spacing:-.05em;margin:14px 0 18px;border-top:3px solid var(--hueso);padding-top:18px}
 .fdg-cabecera.chica .fdg-nombre{font-size:clamp(44px,8vw,112px)}
-.fdg-bajada{font-size:clamp(17px,1.7vw,21px);max-width:58ch;color:var(--suave)}
-.fdg-edicion{margin-top:22px;padding:10px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);font:400 14px var(--guion);color:var(--suave)}
-.fdg-txt{color:var(--suave);max-width:58ch}
+.fdg-bajada{font-size:clamp(17px,1.7vw,21px);max-width:58ch;color:var(--texto-suave)}
+.fdg-edicion{margin-top:22px;padding:10px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);font:400 14px var(--guion);color:var(--texto-suave)}
+.fdg-txt{color:var(--texto-suave);max-width:58ch}
 .fdg-txt a{color:var(--hueso)}
 
 .fdg-bloque{padding:64px 0;border-bottom:1px solid var(--linea)}
@@ -67,7 +67,7 @@
 .obra-pie{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;margin-top:6px}
 .val{font-size:20px;line-height:1}
 .val.grande{font-size:44px}
-.val.sin{font:700 12px var(--guion);color:var(--suave);border:1px dashed #6A665F;padding:3px 6px;text-transform:uppercase}
+.val.sin{font:700 12px var(--guion);color:var(--texto-suave);border:1px dashed var(--borde-fuerte);padding:3px 6px;text-transform:uppercase}
 .obra-mes{font:400 12px var(--guion);color:var(--gris)}
 .con-resena{font:700 11px var(--guion);text-transform:uppercase;color:var(--rojo-texto);border:1px solid currentColor;padding:2px 5px}
 
@@ -101,22 +101,18 @@
 /* ---------- Al azar ---------- */
 .azar-grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
 .azar-form{display:grid;gap:10px;max-width:360px;margin-top:20px}
-.azar-form label:not(.check),.campo label{font:700 12px var(--guion);text-transform:uppercase;color:var(--suave)}
+.azar-form label:not(.check){font:700 12px var(--guion);text-transform:uppercase;color:var(--texto-suave)}
 .azar-form .boton{justify-self:start;margin-top:8px}
-select,input[type="search"]{width:100%;min-height:46px;background:#000;color:var(--hueso);border:1px solid #6A665F;font:500 15px var(--sans);padding:0 12px}
-select:hover,input[type="search"]:hover{border-color:var(--hueso)}
-.check{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;min-height:44px;cursor:pointer}
-.check input{width:20px;height:20px;accent-color:var(--rojo)}
 .azar-resultado:empty{display:none}
 .azar-resultado .obra-fdg{display:grid;grid-template-columns:150px minmax(0,1fr);gap:22px;align-items:start;border:2px solid var(--hueso);padding:18px}
 .azar-resultado .obra-tit{font-size:24px;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1}
-.azar-resultado .extracto{color:var(--suave);font-size:15px;margin-top:10px}
+.azar-resultado .extracto{color:var(--texto-suave);font-size:15px;margin-top:10px}
 @media (max-width:760px){.azar-grilla{grid-template-columns:minmax(0,1fr)}.azar-resultado .obra-fdg{grid-template-columns:96px minmax(0,1fr);gap:14px}}
 
 /* ---------- Guía e índices ---------- */
 .indice-grilla{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .guia-fdg,.indice{list-style:none;border-top:1px solid var(--linea)}
-.guia-fdg li{display:grid;grid-template-columns:36px 1fr;column-gap:10px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px;color:var(--suave)}
+.guia-fdg li{display:grid;grid-template-columns:36px 1fr;column-gap:10px;padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px;color:var(--texto-suave)}
 .guia-fdg .emo{grid-row:span 2;font-size:24px;line-height:1.1}
 .guia-fdg .emo.sin{font-weight:900;color:var(--gris)}
 .guia-fdg b{color:var(--hueso);font-weight:800}
@@ -129,20 +125,18 @@ select:hover,input[type="search"]:hover{border-color:var(--hueso)}
 /* ---------- Catálogo ---------- */
 .catalogo{padding-top:36px;padding-bottom:72px}
 .controles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px 14px;align-items:end;padding-bottom:22px;border-bottom:1px solid var(--linea)}
-.campo{display:grid;gap:6px;min-width:0}
 .campo.buscar{grid-column:span 2}
 .campo-check{grid-column:span 2}
 .campo.orden{grid-column:span 2}
 @media (max-width:1080px){.controles{grid-template-columns:repeat(3,minmax(0,1fr))}.campo.buscar{grid-column:1/-1}.campo.orden{grid-column:span 1}}
 @media (max-width:560px){.controles{grid-template-columns:1fr 1fr}.campo-check,.campo.orden{grid-column:1/-1}}
 .barra-res{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 0 26px}
-.cuenta-res{font:700 14px var(--guion);color:var(--suave);margin-right:auto}
+.cuenta-res{font:700 14px var(--guion);color:var(--texto-suave);margin-right:auto}
 .vista{display:flex}
-.vista button{min-height:44px;padding:0 14px;background:#000;color:var(--hueso);border:1px solid #6A665F;font:700 14px var(--sans);cursor:pointer}
+.vista button{min-height:44px;padding:0 14px;background:#000;color:var(--hueso);border:1px solid var(--borde-fuerte);font:700 14px var(--sans);cursor:pointer}
 .vista button+button{border-left:0}
 .vista button[aria-pressed="true"]{background:var(--hueso);color:#000;border-color:var(--hueso)}
-.boton.chico{min-height:44px;padding:8px 14px;font-size:14px}
-.sin-res{border:2px dashed var(--linea);padding:28px;font-family:var(--guion);color:var(--suave)}
+.sin-res{border:2px dashed var(--linea);padding:28px;font-family:var(--guion);color:var(--texto-suave)}
 .mas{text-align:center;margin-top:40px}
 
 /* ---------- Página de reseña ---------- */
@@ -154,17 +148,17 @@ select:hover,input[type="search"]:hover{border-color:var(--hueso)}
 .res-kicker a:hover{text-decoration:underline}
 .res-kicker span{color:var(--hueso)}
 .res-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,104px);line-height:.88;letter-spacing:-.045em;margin:14px 0 12px;overflow-wrap:break-word}
-.res-meta{font-size:18px;color:var(--suave)}
+.res-meta{font-size:18px;color:var(--texto-suave)}
 .res-val{display:flex;align-items:center;gap:16px;margin:24px 0 8px;padding:14px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
 .res-val b{display:block;font-weight:800;font-size:18px;text-transform:uppercase}
-.res-val span:not(.val){color:var(--suave);font-size:15px}
+.res-val span:not(.val){color:var(--texto-suave);font-size:15px}
 .res-fav{font:700 13px var(--guion);color:var(--rojo-texto);text-transform:uppercase;margin-top:10px}
 .res-texto{margin-top:28px}
 .res-texto p{font-size:clamp(17px,1.6vw,19px);line-height:1.75;max-width:64ch;overflow-wrap:break-word}
 .res-texto p+p{margin-top:18px}
 .res-texto p:first-child::first-letter{float:left;font-weight:900;font-size:4.1em;line-height:.8;margin:6px 10px 0 0;color:var(--rojo-texto)}
 .res-firma{margin-top:26px;font:700 14px var(--guion);color:var(--gris);text-transform:uppercase}
-.res-mas{margin-top:26px;font-size:15px;color:var(--suave)}
+.res-mas{margin-top:26px;font-size:15px;color:var(--texto-suave)}
 .res-mas a{color:var(--hueso)}
 .res-vecinas{display:grid;grid-template-columns:1fr 1fr;gap:0}
 .res-vecinas a{display:block;padding:28px 24px 30px 0;text-decoration:none;border-bottom:1px solid var(--linea)}

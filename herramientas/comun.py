@@ -4,6 +4,7 @@ Solo usa la biblioteca estándar de Python 3.
 """
 import hashlib
 import json
+import re
 import struct
 from html import escape
 from pathlib import Path
@@ -56,8 +57,12 @@ def version(*rutas):
     return h.hexdigest()[:8]
 
 
+HOJAS_COMUNES = ["variables.css", "base.css", "componentes.css"]
+
+
 def cabeza_comun(base, hojas, ver):
-    enlaces = "\n".join(f'<link rel="stylesheet" href="{base}css/{h}?v={ver}">' for h in hojas)
+    """<link> a las fuentes, a las hojas comunes y a las propias de la página."""
+    enlaces = "\n".join(f'<link rel="stylesheet" href="{base}css/{h}?v={ver}">' for h in HOJAS_COMUNES + hojas)
     return f"""<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{FUENTES}" rel="stylesheet">
@@ -106,11 +111,11 @@ def pie(base, ver):
     <span>© 2026 {AUTOR}. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="{base}js/paginas.js?v={ver}" defer></script>"""
+<script src="{base}js/comun.js?v={ver}" defer></script>"""
 
 
 def galeria(fotos, base, prefijo):
-    """Miniaturas que abren el visor accesible (js/paginas.js)."""
+    """Miniaturas que abren el visor accesible (js/comun.js)."""
     items = []
     for n, f in enumerate(fotos, 1):
         an, al = medidas_jpg(f["src"])
@@ -140,8 +145,11 @@ def compartir(url, titulo):
 def escribir_sitemap():
     """Sitemap con la portada y todas las páginas generadas (sin las de redirección)."""
     urls = [f"{SITIO}/"]
-    for carpeta in ("obra", "proyectos", "fuera-de-guion"):
-        for pagina in sorted((RAIZ / carpeta).glob("**/index.html")):
+    excluidas = {"xunniverse", "herramientas", "datos", "css", "js", "img", ".git"}
+    for pagina in sorted(RAIZ.glob("*/**/index.html")):
+        if pagina.relative_to(RAIZ).parts[0] in excluidas:
+            continue
+        if True:
             if 'name="robots" content="noindex"' in pagina.read_text(encoding="utf-8"):
                 continue
             ruta = pagina.parent.relative_to(RAIZ).as_posix()
@@ -153,3 +161,21 @@ def escribir_sitemap():
     mapa.append("</urlset>\n")
     (RAIZ / "sitemap.xml").write_text("\n".join(mapa), encoding="utf-8")
     print(f"escrito sitemap.xml ({len(urls)} direcciones)")
+
+
+def actualizar_versiones_portada():
+    """Pone en index.html la huella de cada CSS/JS/datos que carga (?v=...),
+    para que el navegador baje la versión nueva cuando un archivo cambia."""
+    indice = RAIZ / "index.html"
+    html = indice.read_text(encoding="utf-8")
+
+    def huella(m):
+        ruta = m.group(2)
+        if not (RAIZ / ruta).is_file():
+            return m.group(0)
+        return f'{m.group(1)}="{ruta}?v={version(ruta)}"'
+
+    nuevo = re.sub(r'(href|src)="((?:css|js|datos|fuera-de-guion)/[^"?]+\.(?:css|js)|descubrimientos\.js)\?v=[^"]*"', huella, html)
+    if nuevo != html:
+        indice.write_text(nuevo, encoding="utf-8")
+        print("actualizadas las versiones de CSS y JS en index.html")

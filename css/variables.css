@@ -1,0 +1,50 @@
+/* =========================================================
+   Variables del sitio: el único lugar donde se definen colores,
+   tipografías, márgenes y tamaños. Cambiar un valor acá lo cambia
+   en todas las páginas.
+   ========================================================= */
+:root{
+  /* ---- Paleta: negro, carbón, rojo y blanco hueso ---- */
+  --negro:#000;
+  --carbon:#141414;          /* superficies sobre negro */
+  --linea:#2A2A2A;           /* filetes y bordes finos */
+  --rojo:#D7281F;            /* el rojo del afiche de Hojeos (fondos y botones) */
+  --rojo-osc:#8E1712;        /* rojo sobre papel claro */
+  --rojo-texto:#EF5B4F;      /* el mismo rojo, más luminoso para texto chico (contraste AA) */
+  --rojo-claro:#FFD9D5;      /* texto chico sobre fondo rojo */
+  --hueso:#F1EEE8;           /* texto principal y hoja de guion */
+
+  /* Textos secundarios sobre negro, de más a menos claro */
+  --texto-alto:#DDD9D2;
+  --texto-suave:#D3CFC8;
+  --texto-medio:#CFCBC4;
+  --texto-bajo:#BDB8B0;
+  --gris:#9A9690;            /* datos, fechas y notas */
+  --gris-oscuro:#5F5B56;     /* subrayados y contadores apagados */
+  --borde-fuerte:#6A665F;    /* bordes de campos y botones secundarios */
+
+  /* Tinta sobre la hoja de guion (fondo hueso) */
+  --tinta:#151515;
+  --tinta-suave:#444;
+  --tinta-gris:#5F5F5F;
+
+  /* ---- Tipografías ---- */
+  --sans:"Montserrat","Helvetica Neue",Arial,sans-serif;
+  --guion:"Courier Prime","Courier New",monospace;
+  --fs-base:17px;
+  --fs-medio:15px;
+  --fs-chico:14px;
+  --fs-mini:13px;
+
+  /* ---- Medidas ---- */
+  --ancho:1200px;            /* ancho máximo del contenido */
+  --margen:28px;             /* margen lateral del contenido */
+  --barra:64px;              /* alto de la barra de navegación */
+  --seccion:104px;           /* aire vertical de las secciones de la portada */
+  --bloque:72px;             /* aire vertical de los bloques de las páginas internas */
+  --toque:44px;              /* tamaño mínimo de botones y controles (WCAG 2.2) */
+  --sombra-hoja:10px 10px 0 var(--rojo);
+}
+@media (max-width:560px){
+  :root{--margen:20px;--sombra-hoja:7px 7px 0 var(--rojo)}
+}

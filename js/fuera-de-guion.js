@@ -27,7 +27,7 @@
     let img = '';
     if (it.portada) {
       const src = /^https:\/\//.test(it.portada.src) ? it.portada.src : RAIZ + it.portada.src;
-      img = `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">`;
+      img = `<img src="${esc(src)}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
     }
     return `<div class="tapa cat-${it.cat}" aria-hidden="true"><span class="tapa-cat">${esc(it.tipo)}</span>` +
       `<span class="tapa-tit">${esc(it.titulo)}</span><span class="tapa-pie">${esc(it.anio || it.autor)}</span>${img}</div>`;

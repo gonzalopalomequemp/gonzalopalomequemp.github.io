@@ -1,0 +1,180 @@
+# Web de Gonzalo Palomeque
+
+Sitio personal publicado con GitHub Pages en <https://gonzalopalomequemp.github.io/>.
+
+Es HTML, CSS y JavaScript sin frameworks, sin dependencias y sin un paso de compilación obligatorio: lo que está en el repositorio es exactamente lo que se publica. Algunas páginas (obras, proyectos y reseñas) se arman con unos scripts de Python a partir de los archivos de datos, y el resultado queda guardado en el repositorio como HTML común.
+
+---
+
+## Estructura
+
+```
+index.html                 Portada (una sola página con secciones y anclas: #obra, #desarrollo, #juegos…)
+descubrimientos.js         Registros y reseñas de «Fuera de guion» (fuente original; se edita a mano)
+
+datos/                     ← CONTENIDO EDITABLE
+  cortos.json              Cortometrajes: fichas, sinopsis, premios, créditos, fotogramas
+  proyectos.json           Proyectos en desarrollo
+  fuera-de-guion.json      Reseña destacada, favoritos, portadas de «Fuera de guion»
+  portada.js               Showreel, fotogramas de fondo y novedades de la portada
+
+css/                       ← ESTILOS
+  variables.css            Colores, tipografías, márgenes y tamaños (único lugar donde se definen)
+  base.css                 Reinicio, texto general y utilidades
+  componentes.css          Piezas reutilizables: menú, botones, encabezados, galería, visor, pie…
+  portada.css              Secciones propias de la portada
+  obra.css                 Páginas de cortometraje
+  proyecto.css             Páginas de proyectos en desarrollo
+  fuera-de-guion.css       Revista, catálogo y reseñas
+
+js/                        ← COMPORTAMIENTO
+  comun.js                 Menú móvil, visor de imágenes, compartir enlace (todas las páginas)
+  portada.js               Lógica de la portada (sección activa, escena, novedades, filtros…)
+  portada-foto.js          Fotograma de fondo al azar
+  fuera-de-guion.js        Buscador, filtros y recomendación al azar del catálogo
+
+herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo biblioteca estándar)
+  generar_sitio.py         Regenera todo en un paso (es el que hay que usar)
+  generar_obras.py         obra/ ← datos/cortos.json
+  generar_proyectos.py     proyectos/ ← datos/proyectos.json
+  generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
+  nueva_pagina.py          Crea una página nueva con el diseño del sitio
+  comun.py                 Cabecera, menú, pie y sitemap compartidos
+  leer_descubrimientos.py  Lee descubrimientos.js sin modificarlo
+  fuentes/                 Montserrat y Courier Prime (licencia OFL) para las imágenes para compartir
+
+img/                       Imágenes (ver «Imágenes» más abajo)
+
+obra/<corto>/              ┐
+proyectos/<proyecto>/      ├ PÁGINAS GENERADAS: no se editan a mano, se pisan al regenerar
+fuera-de-guion/…           ┘
+sitemap.xml, robots.txt    Para buscadores (sitemap.xml también es generado)
+
+xunniverse/                El juego online. Es independiente: no se toca desde acá.
+```
+
+**Regla de oro:** el contenido se cambia en `datos/` o en `descubrimientos.js`; después se ejecuta
+
+```
+python3 herramientas/generar_sitio.py
+```
+
+y se publica. Nunca hace falta editar a mano lo que está dentro de `obra/`, `proyectos/` o `fuera-de-guion/`.
+
+> En Windows, si `python3` no funciona, probá `py herramientas/generar_sitio.py`. Python se descarga de <https://www.python.org/>.
+
+---
+
+## Cómo actualizar
+
+### Reseñas y registros de «Fuera de guion»
+
+1. Abrí `descubrimientos.js`. Cada mes es un bloque `{ mes: 'Diciembre 2026', items: [ … ] }`; el mes más nuevo va **arriba**.
+2. Cada registro tiene este formato:
+   ```js
+   { tipo: 'Cine', n: 76, titulo: 'Título', autor: 'Director', anio: '1999', nota: 4, texto: [
+       'Primer párrafo de la reseña.',
+       'Segundo párrafo.'
+   ] },
+   ```
+   - `tipo`: `Cine`, `Series`, `Música`, `Juegos`, `Cómics` o `Libros`.
+   - `n`: número correlativo dentro de la categoría (el de Notion). No se puede repetir dentro de la misma categoría.
+   - `nota`: `5` 🎖️ Obra maestra · `4` 👍 Está buena · `3` 😅 Meh · `2` 👎 Mala · `1` 💀 Pésima · `null` Sin valorar (nunca `0`).
+   - `texto: []` si todavía no hay reseña escrita. Con texto, la obra tiene su propia página.
+   - Un registro repetido (una revisión) es válido: se conserva como registro aparte.
+3. Ejecutá `python3 herramientas/generar_sitio.py`.
+
+La dirección de cada reseña sale del título y el año (por ejemplo `fuera-de-guion/resenas/god-of-war-ragnarok-2022/`). Si cambiás un título publicado, cambia su dirección.
+
+### Portadas, favoritos y reseña destacada (`datos/fuera-de-guion.json`)
+
+Cada obra se identifica por categoría y número: `cine-75`, `musica-56`, `juegos-3`, `comics-20`, `series-4`, `libros-2`.
+
+```json
+"destacada": "cine-71",
+"favoritos": ["cine-71", "juegos-3"],
+"dominios_autorizados": ["upload.wikimedia.org"],
+"portadas": {
+  "cine-75": { "src": "img/fuera-de-guion/cine-75.jpg", "alt": "Afiche de Chinatown" }
+}
+```
+
+- Sin `destacada`, se muestra la reseña más reciente. Sin `favoritos`, la sección no aparece.
+- Una portada puede ser un archivo del repositorio o una dirección `https` de un sitio incluido en `dominios_autorizados`. Si falta o no carga, se ve un marcador tipográfico.
+
+### Cortometrajes (`datos/cortos.json`)
+
+Cada corto tiene título, año, género, participación, afiche, sinopsis, premios, fotogramas y créditos. Los campos opcionales (`trailer`, `completo`, `anecdotas`, `detras`, `descargables`) no aparecen mientras estén vacíos. `orden` define el orden del catálogo, y `destacado: true` marca el que va primero en la portada.
+
+### Proyectos en desarrollo (`datos/proyectos.json`)
+
+- Para sumar uno: copiá un bloque de `proyectos`, cambiale la clave (será su dirección: `proyectos/<clave>/`) y agregá la clave en `orden`.
+- `formato` define el filtro: `largometraje`, `cortometraje`, `serie`, `novela`, `comic` u `otros`.
+- `tamano` (`grande`, `media`, `chica`) y `estilo` (`''`, `roja`, `trama`) definen la viñeta en la portada.
+- Todo campo vacío (`""` o `[]`) se oculta. Las instrucciones completas están al principio del archivo.
+- La imagen para compartir en redes de un proyecto nuevo se crea sola si está instalado Pillow (`pip install pillow`). Sin Pillow, se usa la imagen general.
+
+### Portada: showreel, fotogramas y novedades (`datos/portada.js`)
+
+- `showreel`: pegá una dirección de YouTube o la ruta de un `.mp4`. Mientras esté vacío, no aparece ni el botón ni el reproductor.
+- `fotos`: los fotogramas de fondo que rotan al azar.
+- `novedades`: las novedades fijas (lo nuevo va arriba). Lo último de «Fuera de guion» se suma solo.
+
+Este archivo no necesita regenerar nada: alcanza con guardarlo y publicar. Si querés que los visitantes vean el cambio enseguida, ejecutá igual `generar_sitio.py`, que actualiza el `?v=` del archivo en `index.html`.
+
+### Imágenes
+
+| Qué | Carpeta | Formato recomendado |
+| --- | --- | --- |
+| Afiches de cortos | `img/<corto>-poster.jpg` | JPG vertical, unos 1000 × 1400 px |
+| Fotogramas de cortos | `img/<corto>-1.jpg` … `-4.jpg` | JPG horizontal, 1400 px de ancho |
+| Fondo de portada | `img/portada/<id>-800/-1280/-1920` | Las tres medidas, en `.jpg` y `.webp` |
+| Portadas de «Fuera de guion» | `img/fuera-de-guion/` | JPG vertical (2:3) |
+| Imágenes de proyectos | `img/proyectos/` | JPG |
+
+Toda imagen lleva un texto alternativo (`alt`) que describa lo que se ve. Antes de subir una foto, conviene achicarla (menos de 300 KB es ideal).
+
+### Una página nueva
+
+```
+python3 herramientas/nueva_pagina.py prensa "Prensa" --seccion sobre-mi
+```
+
+Crea `prensa/index.html` con la cabecera, el menú, los estilos y el pie del sitio, y la suma al sitemap. Escribís el contenido dentro de `<main>`, usando los componentes de `css/componentes.css` (`.boton`, `.bloque`, `.bloque-t`, `.titulo`, `.intro`, `.galeria`…). Si necesita estilos propios, creá `css/prensa.css` y pasalo con `--css prensa.css`.
+
+### Colores, tipografías y medidas
+
+Están todos en `css/variables.css` (por ejemplo `--rojo`, `--hueso`, `--sans`, `--margen`). Cambiar una variable la cambia en todo el sitio; no hace falta tocar los demás CSS.
+
+---
+
+## Probar antes de publicar
+
+Desde la raíz del repositorio:
+
+```
+python3 -m http.server 8000
+```
+
+y abrí <http://localhost:8000/>. Así se ve igual que en GitHub Pages, incluidas las direcciones de las páginas internas.
+
+## Publicar
+
+GitHub Pages publica la rama `main` tal cual (no hay compilación en GitHub).
+
+**Con GitHub Desktop:**
+1. Ejecutá `python3 herramientas/generar_sitio.py` si cambiaste datos.
+2. En GitHub Desktop, revisá los cambios, escribí un resumen y tocá **Commit to main**.
+3. Tocá **Push origin**. En uno o dos minutos la web se actualiza.
+
+**Rediseño (rama `redesign-v2`):** mientras el rediseño no esté aprobado, se trabaja en esa rama y `main` no se toca. Para publicarlo, una vez autorizado: en GitHub, abrí un *pull request* de `redesign-v2` hacia `main` y fusionalo (o, en GitHub Desktop, cambiá a `main`, **Branch → Merge into current branch → redesign-v2** y **Push origin**). La configuración de GitHub Pages no se cambia.
+
+**Para volver atrás:** existe la etiqueta `v1.0-pre-redesign` y la rama `backup-original-2026-11-29` con la versión anterior al rediseño.
+
+---
+
+## Qué no tocar
+
+- `xunniverse/`: el juego tiene su propio código y sus propias dependencias.
+- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `sitemap.xml`): se pisan al regenerar.
+- No guardes claves ni contraseñas en el repositorio: todo lo que está acá es público.

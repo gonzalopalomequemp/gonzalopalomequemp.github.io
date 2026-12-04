@@ -1,28 +1,39 @@
-/* Páginas de obra: menú móvil, visor accesible de fotogramas y botón para compartir. */
+/* =========================================================
+   Comportamiento común a todas las páginas del sitio:
+   menú móvil, visor accesible de imágenes, botón «Compartir enlace»
+   y marcador de reemplazo cuando una portada no carga.
+   No depende de ninguna biblioteca.
+   ========================================================= */
 (function () {
   'use strict';
   document.documentElement.classList.add('js');
 
-  // ===== Menú móvil (mismo comportamiento que la portada) =====
+  // ===== Menú móvil =====
   const botonMenu = document.getElementById('boton-menu');
   const menu = document.getElementById('menu');
   const textoMenu = document.getElementById('boton-menu-txt');
   function abrirMenu(abrir) {
-    if (!botonMenu || !menu) return;
     menu.classList.toggle('abierto', abrir);
     botonMenu.setAttribute('aria-expanded', abrir);
     textoMenu.textContent = abrir ? 'Cerrar' : 'Menú';
     document.body.classList.toggle('menu-abierto', abrir);
+    // Mientras el menú está abierto, el resto de la página no recibe foco.
     [document.getElementById('contenido'), document.querySelector('.pie')].forEach(el => el && (el.inert = abrir));
+    if (abrir) { const a = menu.querySelector('a'); if (a) a.focus(); }
   }
   if (botonMenu && menu) {
     botonMenu.addEventListener('click', () => abrirMenu(botonMenu.getAttribute('aria-expanded') !== 'true'));
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => abrirMenu(false)));
+    menu.addEventListener('click', e => { if (e.target.closest('a') && menu.classList.contains('abierto')) abrirMenu(false); });
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); }
     });
-    window.addEventListener('resize', () => { if (window.innerWidth > 1080 && menu.classList.contains('abierto')) abrirMenu(false); });
+    window.matchMedia('(min-width:1081px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('abierto')) abrirMenu(false); });
   }
+
+  // ===== Portadas: si una imagen no carga, queda el marcador tipográfico =====
+  const sinImagen = img => { if (img.closest('.tapa')) img.remove(); };
+  document.addEventListener('error', e => { if (e.target.tagName === 'IMG') sinImagen(e.target); }, true);
+  document.querySelectorAll('.tapa img').forEach(img => { if (img.complete && !img.naturalWidth) sinImagen(img); });
 
   // ===== Visor de fotogramas =====
   const visor = document.getElementById('visor');

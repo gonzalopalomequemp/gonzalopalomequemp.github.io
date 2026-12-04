@@ -1,0 +1,151 @@
+/* =========================================================
+   Componentes reutilizables. Los usan la portada y todas las
+   páginas internas. Requiere variables.css y base.css.
+
+   Índice:
+   1. Barra de navegación y menú móvil
+   2. Botones
+   3. Encabezados de sección (rótulo de escena, título, intro)
+   4. Acciones, compartir y «volver»
+   5. Bloques de página interna
+   6. Galería y visor de imágenes
+   7. Video, textos y descargables
+   8. Navegación entre páginas
+   9. Formularios
+   10. Pie
+   ========================================================= */
+
+/* ---------- 1. Barra de navegación ---------- */
+.barra{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid var(--linea)}
+.barra-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--barra)}
+.firma{font-weight:900;font-size:19px;text-decoration:none;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+.firma i{font-style:normal;color:var(--rojo-texto)}
+.menu{display:flex;align-items:center;gap:4px;list-style:none;font-size:var(--fs-chico);font-weight:600}
+.menu a{display:block;text-decoration:none;padding:10px 12px;position:relative;color:var(--texto-suave)}
+.menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.menu a:hover{color:var(--hueso)}
+.menu a:hover::after,.menu a[aria-current]::after{transform:scaleX(1)}
+.menu a[aria-current]{color:var(--hueso)}
+.menu .menu-cta{border:1px solid var(--hueso);margin-left:10px;padding:9px 16px;color:var(--hueso)}
+.menu .menu-cta::after{display:none}
+.menu .menu-cta:hover,.menu .menu-cta[aria-current]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.boton-menu{display:none;align-items:center;gap:10px;background:none;color:var(--hueso);border:1px solid var(--hueso);font:700 var(--fs-chico) var(--sans);padding:0 14px;min-height:var(--toque);cursor:pointer}
+.hamb{position:relative;width:18px;height:2px;background:currentColor;transition:background .2s}
+.hamb::before,.hamb::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .2s}
+.hamb::before{top:-6px}.hamb::after{top:6px}
+.boton-menu[aria-expanded="true"] .hamb{background:transparent}
+.boton-menu[aria-expanded="true"] .hamb::before{transform:translateY(6px) rotate(45deg)}
+.boton-menu[aria-expanded="true"] .hamb::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-pie{display:none}
+@media (max-width:1080px){
+  .boton-menu{display:inline-flex}
+  .menu{display:none;position:fixed;top:var(--barra);left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;gap:0;background:#000;padding:12px 20px 28px;overflow-y:auto;font-size:clamp(26px,7.5vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
+  .menu.abierto{display:flex}
+  .menu li{border-bottom:1px solid var(--linea)}
+  .menu a{padding:14px 0;color:var(--hueso);line-height:1.1}
+  .menu a::after{left:0;right:auto;width:48px;bottom:8px}
+  .menu .menu-cta{border:0;margin:0;padding:14px 0;color:var(--rojo-texto)}
+  .menu .menu-cta:hover{background:none;color:var(--hueso)}
+  .menu-pie{display:block;border:0!important;margin-top:auto;padding-top:28px;font:400 var(--fs-chico)/1.5 var(--guion);text-transform:none;letter-spacing:0;color:var(--gris)}
+  body.menu-abierto{overflow:hidden}
+}
+@media (max-width:400px){.firma{font-size:15px}.boton-menu{padding:0 11px;gap:8px}.barra-in{gap:10px}}
+
+/* ---------- 2. Botones ---------- */
+/* .boton (rojo), .boton.linea (contorno), .boton.chico (controles de catálogo) */
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:700 var(--fs-medio) var(--sans);background:var(--rojo);color:#fff;border:2px solid var(--rojo);padding:13px 24px;text-decoration:none;cursor:pointer}
+.boton:hover{background:transparent;color:var(--hueso)}
+.boton.linea{background:transparent;color:var(--hueso);border-color:var(--hueso)}
+.boton.linea:hover{background:var(--hueso);color:var(--negro)}
+.boton.chico{min-height:var(--toque);padding:8px 14px;font-size:var(--fs-chico)}
+
+/* ---------- 3. Encabezados de sección ---------- */
+/* El rótulo con la línea del encabezado de escena: .slug (portada), .bloque-t y .cartelera-t */
+.slug,.bloque-t,.cartelera-t{display:flex;align-items:center;gap:14px;font-family:var(--guion);font-weight:700;font-size:var(--fs-chico);color:var(--rojo-texto)}
+.slug::after,.bloque-t::after,.cartelera-t::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;opacity:.6;transform-origin:left}
+.slug{margin-bottom:12px}
+.bloque-t,.cartelera-t{line-height:normal;text-transform:uppercase}
+.bloque-t{margin-bottom:28px}
+.cartelera-t{margin:8px 0 24px}
+/* En la portada la línea se traza una vez al entrar la sección (js/portada.js) */
+.js .seccion .slug::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .seccion.en-escena .slug::after{transform:scaleX(1)}
+.seccion{padding:var(--seccion) 0}
+.titulo{font-weight:900;text-transform:uppercase;font-size:clamp(30px,min(9vw,6.4vw + 18px),84px);overflow-wrap:break-word;hyphens:manual;line-height:.92;letter-spacing:-.03em;margin-bottom:20px}
+.intro{max-width:56ch;margin-bottom:52px;color:var(--texto-medio)}
+.intro.junta{margin-bottom:32px}
+/* Rótulo chico en mayúsculas (FADE IN:, «En desarrollo · Novela», etc.) */
+.rotulo{font:700 var(--fs-chico) var(--guion);color:var(--rojo-texto);margin-bottom:14px;text-transform:uppercase}
+
+/* ---------- 4. Acciones, compartir y «volver» ---------- */
+.acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.estado{font:400 var(--fs-chico) var(--guion);color:var(--texto-suave);min-height:1em}
+.volver{padding-top:22px}
+.volver a{font:700 var(--fs-chico) var(--guion);color:var(--texto-suave);text-decoration:none;border-bottom:1px solid var(--gris-oscuro);padding-bottom:2px}
+.volver a:hover{color:var(--hueso);border-bottom-color:var(--rojo)}
+@media (max-width:560px){.acciones .boton{flex:1 1 auto;justify-content:center}}
+
+/* ---------- 5. Bloques de página interna ---------- */
+.bloque{padding:var(--bloque) 0;border-bottom:1px solid var(--linea)}
+.bloque.carbon{background:var(--carbon)}
+
+/* ---------- 6. Galería y visor de imágenes (js/comun.js) ---------- */
+.galeria{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.galeria button{display:block;width:100%;padding:0;border:0;background:#000;cursor:zoom-in;position:relative;aspect-ratio:16/9;overflow:hidden}
+.galeria img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease,opacity .3s}
+.galeria button:hover img,.galeria button:focus-visible img{transform:scale(1.03)}
+.galeria .n{position:absolute;left:10px;bottom:8px;font:700 12px var(--guion);color:#fff;background:rgba(0,0,0,.7);padding:2px 7px}
+@media (max-width:560px){.galeria{grid-template-columns:1fr}}
+.visor{border:0;padding:0;background:transparent;color:var(--hueso);width:100vw;max-width:100vw;height:100vh;max-height:100vh;margin:0}
+.visor::backdrop{background:rgba(0,0,0,.94)}
+.visor[open]{display:grid;grid-template-rows:auto 1fr auto}
+.visor-cab{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+.visor-cont{font:700 var(--fs-chico) var(--guion);color:var(--texto-suave)}
+.visor figure{margin:0;display:grid;place-items:center;min-height:0;padding:0 64px}
+.visor figure img{max-width:100%;max-height:calc(100vh - 170px);object-fit:contain}
+.visor figcaption{padding:12px 20px 18px;text-align:center;color:var(--texto-suave);font-size:var(--fs-medio);max-width:70ch;margin:0 auto}
+.visor-btn{background:#000;border:1px solid var(--hueso);color:var(--hueso);font:700 var(--fs-chico) var(--sans);min-height:var(--toque);min-width:var(--toque);padding:0 14px;cursor:pointer}
+.visor-btn:hover{background:var(--rojo);border-color:var(--rojo)}
+.visor-ant,.visor-sig{position:fixed;top:50%;transform:translateY(-50%)}
+.visor-ant{left:12px}.visor-sig{right:12px}
+@media (max-width:560px){.visor figure{padding:0 8px}.visor-ant,.visor-sig{top:auto;bottom:64px;transform:none}}
+
+/* ---------- 7. Video, textos y descargables ---------- */
+.video{aspect-ratio:16/9;background:#000;border:1px solid var(--linea);display:grid;place-items:center}
+.video iframe,.video video{width:100%;height:100%;border:0}
+.texto p{max-width:66ch;color:var(--texto-suave)}
+.texto p+p{margin-top:14px}
+.descargas{list-style:none;border-top:1px solid var(--linea)}
+.descargas a{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--linea);text-decoration:none;font-weight:700}
+.descargas a:hover{color:var(--rojo-texto)}
+.descargas small{font:400 var(--fs-mini) var(--guion);color:var(--gris)}
+
+/* ---------- 8. Navegación entre páginas (anterior / siguiente) ---------- */
+.entre{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--linea)}
+.entre a{display:flex;align-items:center;gap:18px;padding:28px 0;text-decoration:none;min-width:0}
+.entre a+a{justify-content:flex-end;text-align:right;border-left:1px solid var(--linea);padding-left:24px}
+.entre img{width:64px;height:auto;aspect-ratio:2/3;object-fit:cover;object-position:var(--foco,center);border:1px solid var(--linea);flex:none}
+.entre small{display:block;font:700 var(--fs-mini) var(--guion);color:var(--rojo-texto);text-transform:uppercase}
+.entre b{display:block;font-weight:900;font-size:clamp(20px,3vw,30px);text-transform:uppercase;line-height:1;letter-spacing:-.02em;overflow-wrap:anywhere}
+.entre a:hover b{color:var(--rojo-texto)}
+.entre a>span{min-width:0}
+.al-catalogo{text-align:center;padding:8px 0 64px}
+@media (max-width:560px){.entre{grid-template-columns:1fr}.entre a+a{border-left:0;border-top:1px solid var(--linea);padding-left:0}.entre img{width:52px}}
+
+/* ---------- 9. Formularios ---------- */
+select,input[type="search"]{width:100%;min-height:46px;background:#000;color:var(--hueso);border:1px solid var(--borde-fuerte);font:500 var(--fs-medio) var(--sans);padding:0 12px}
+select:hover,input[type="search"]:hover{border-color:var(--hueso)}
+.campo{display:grid;gap:6px;min-width:0}
+.campo label{font:700 12px var(--guion);text-transform:uppercase;color:var(--texto-suave)}
+.check{display:flex;align-items:center;gap:10px;font-weight:600;font-size:var(--fs-medio);min-height:var(--toque);cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--rojo)}
+
+/* ---------- 10. Pie ---------- */
+.pie{background:#000;color:var(--gris);font-size:var(--fs-chico);padding:28px 0;border-top:1px solid var(--linea)}
+.pie .envoltura{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.pie b{font-family:var(--guion);color:var(--hueso);text-transform:uppercase}
+
+@media (prefers-reduced-motion:reduce){
+  .js .seccion .slug::after{transform:none;transition:none}
+  .menu a::after,.hamb,.hamb::before,.hamb::after,.galeria img{transition:none}
+}

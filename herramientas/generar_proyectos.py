@@ -21,7 +21,7 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (AUTOR, OG_POR_DEFECTO, RAIZ, SITIO, cabecera, cabeza_comun,  # noqa: E402
+from comun import (actualizar_versiones_portada, AUTOR, OG_POR_DEFECTO, RAIZ, SITIO, cabecera, cabeza_comun,  # noqa: E402
                    compartir, descargas, e, escribir_sitemap, fecha_larga, galeria,
                    medidas_jpg, pie, version, visor)
 
@@ -238,7 +238,7 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
 <meta property="og:image:alt" content="{e(og_alt)}">
 {f'<meta property="article:modified_time" content="{e(p["actualizado"])}">' if p.get("actualizado") else ""}
 <meta name="twitter:card" content="summary_large_image">
-{cabeza_comun(base, ["paginas.css", "proyecto.css"], ver)}
+{cabeza_comun(base, ["proyecto.css"], ver)}
 <script type="application/ld+json">
 {ld_json}
 </script>
@@ -347,7 +347,7 @@ def main():
         for r in todos[s].get("relacionados", []):
             if r not in todos:
                 raise SystemExit(f"{s}: el proyecto relacionado '{r}' no existe.")
-    ver = version("datos/proyectos.json", "css/paginas.css", "css/proyecto.css", "js/paginas.js")
+    ver = version("datos/proyectos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/proyecto.css", "js/comun.js")
 
     for i, slug in enumerate(orden):
         destino = RAIZ / "proyectos" / slug / "index.html"
@@ -382,6 +382,7 @@ def main():
     indice.write_text(patron.sub(lambda m: catalogo(orden, todos), texto), encoding="utf-8")
     print("actualizado index.html (En desarrollo)")
     escribir_sitemap()
+    actualizar_versiones_portada()
 
 
 if __name__ == "__main__":

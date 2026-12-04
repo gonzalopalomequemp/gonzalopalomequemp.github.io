@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import (AUTOR, RAIZ, SITIO, cabecera, cabeza_comun, compartir, descargas,  # noqa: E402
+from comun import (actualizar_versiones_portada, AUTOR, RAIZ, SITIO, cabecera, cabeza_comun, compartir, descargas,  # noqa: E402
                    e, escribir_sitemap, galeria, medidas_jpg, pie, version, visor)
 
 
@@ -80,7 +80,7 @@ def miniatura_afiche(c, clase=""):
     s = c["portada_sin_afiche"]
     ancho, alto = medidas_jpg(s["src"])
     return (f'<img src="{{base}}{e(s["src"])}" alt="" width="{ancho}" height="{alto}" '
-            f'style="object-position:{e(s["foco"])}"{clase}>')
+            f'style="--foco:{e(s["foco"])}"{clase}>')
 
 
 # ---------------------------------------------------------------- página de obra
@@ -204,7 +204,7 @@ def pagina(slug, c, anterior, siguiente, datos):
 <meta property="og:image:alt" content="{e(foto_og['alt'])}">
 <meta property="video:release_date" content="{e(c['anio'])}">
 <meta name="twitter:card" content="summary_large_image">
-{cabeza_comun(base, ["paginas.css"], datos["_version"])}
+{cabeza_comun(base, ["obra.css"], datos["_version"])}
 <script type="application/ld+json">
 {ld_json}
 </script>
@@ -300,7 +300,7 @@ def catalogo(orden, cortos):
 def main():
     fuente = json.loads((RAIZ / "datos/cortos.json").read_text(encoding="utf-8"))
     orden, cortos = fuente["orden"], fuente["cortos"]
-    ver = version("datos/cortos.json", "css/paginas.css", "js/paginas.js")
+    ver = version("datos/cortos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/obra.css", "js/comun.js")
     datos = dict(cortos, _version=ver)
 
     for i, slug in enumerate(orden):
@@ -337,6 +337,7 @@ def main():
     print("actualizado index.html (catálogo)")
 
     escribir_sitemap()
+    actualizar_versiones_portada()
 
 if __name__ == "__main__":
     main()

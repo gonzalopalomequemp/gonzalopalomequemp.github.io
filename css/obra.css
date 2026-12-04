@@ -1,0 +1,43 @@
+/* =========================================================
+   Páginas de cortometraje (obra/<corto>/).
+   Requiere variables.css, base.css y componentes.css.
+   ========================================================= */
+
+/* Cabecera: afiche + ficha */
+.obra-cab{padding:36px 0 var(--bloque);border-bottom:1px solid var(--linea)}
+.obra-cab .envoltura{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px;align-items:start}
+.obra-cab .acciones{margin-top:32px}
+.afiche{position:relative;background:var(--carbon);border:1px solid var(--linea);aspect-ratio:2/3;overflow:hidden}
+.afiche img{width:100%;height:100%;object-fit:cover}
+.afiche.sin{display:flex;align-items:flex-end}
+.afiche.sin img{position:absolute;inset:0;object-position:var(--foco,center)}
+.afiche.sin::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.88))}
+.afiche.sin span{position:relative;z-index:1;padding:22px;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:.95;letter-spacing:-.03em}
+.obra-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,112px);line-height:.88;letter-spacing:-.04em;overflow-wrap:break-word}
+.distincion{display:inline-block;margin-top:18px;font:700 var(--fs-mini) var(--guion);color:#fff;background:var(--rojo);padding:4px 10px}
+.ficha-tecnica{display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:28px 0 0;border-top:1px solid var(--linea)}
+.ficha-tecnica dt,.ficha-tecnica dd{padding:11px 0;border-bottom:1px solid var(--linea)}
+.ficha-tecnica dt{font:400 var(--fs-mini)/1.9 var(--guion);color:var(--gris);text-transform:uppercase}
+.ficha-tecnica dd{font-weight:600}
+.sinopsis{margin-top:28px;font-size:clamp(18px,1.8vw,21px);line-height:1.6;max-width:60ch}
+@media (max-width:860px){
+  .obra-cab .envoltura{grid-template-columns:1fr;gap:32px}
+  .afiche{max-width:360px}
+}
+@media (max-width:560px){
+  .ficha-tecnica{grid-template-columns:1fr;gap:0}
+  .ficha-tecnica dt{border-bottom:0;padding-bottom:0}
+  .ficha-tecnica dd{padding-top:2px}
+}
+
+/* Reconocimientos */
+.premios{list-style:none;border-top:2px solid var(--rojo)}
+.premios li{display:grid;grid-template-columns:72px 1fr;gap:18px;padding:18px 0;border-bottom:1px solid var(--linea)}
+.premios .anio{font-weight:900;font-size:22px;color:var(--rojo-texto);line-height:1.2}
+.premios b{display:block;font-weight:800;font-size:20px;line-height:1.3}
+.premios span.fest{color:var(--texto-suave);font-size:var(--fs-medio)}
+
+/* Créditos: como el final de una película */
+.creditos{list-style:none;text-align:center;display:grid;gap:22px;padding:8px 0}
+.creditos .rol{display:block;font:400 var(--fs-mini) var(--guion);color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
+.creditos .nombre{display:block;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.01em}

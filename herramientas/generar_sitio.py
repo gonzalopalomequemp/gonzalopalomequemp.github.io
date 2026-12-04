@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Regenera todo el sitio en un paso. Es lo único que hace falta ejecutar después de
+editar cualquier dato (cortos, proyectos, descubrimientos, Fuera de guion) o cualquier CSS/JS.
+
+Uso (desde la raíz del repositorio):
+    python3 herramientas/generar_sitio.py
+
+Hace, en orden:
+  1. obra/          ← datos/cortos.json
+  2. proyectos/     ← datos/proyectos.json
+  3. fuera-de-guion/← descubrimientos.js + datos/fuera-de-guion.json
+  4. sitemap.xml y las versiones (?v=) de los CSS y JS que carga index.html
+
+No toca xunniverse/. Solo usa la biblioteca estándar de Python (Pillow es opcional:
+sirve para crear imágenes para compartir de proyectos nuevos).
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import comun  # noqa: E402
+import generar_fuera_de_guion  # noqa: E402
+import generar_obras  # noqa: E402
+import generar_proyectos  # noqa: E402
+
+if __name__ == "__main__":
+    for nombre, modulo in (("Obra", generar_obras), ("En desarrollo", generar_proyectos),
+                           ("Fuera de guion", generar_fuera_de_guion)):
+        print(f"\n== {nombre}")
+        modulo.main()
+    print("\n== Portada")
+    comun.actualizar_versiones_portada()
+    comun.escribir_sitemap()
+    print("\nListo. Revisá los cambios y publicalos con commit y push.")
