@@ -3,8 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Gonzalo Palomeque · Guionista y realizador</title>
-<meta name="description" content="Gonzalo Palomeque, guionista y realizador audiovisual de Montevideo. Cine, cómic, novela y juegos.">
+<title>Gonzalo Palomeque · Guionista, realizador y creador de historias</title>
+<meta name="description" content="Distintos mundos. Una misma pasión: contar historias. Gonzalo Palomeque, guionista y realizador audiovisual de Montevideo: cine, cómic, novela y juegos.">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Gonzalo Palomeque">
+<meta property="og:title" content="Gonzalo Palomeque · Guionista, realizador y creador de historias">
+<meta property="og:description" content="Distintos mundos. Una misma pasión: contar historias.">
+<meta property="og:url" content="https://gonzalopalomequemp.github.io/">
+<meta property="og:image" content="https://gonzalopalomequemp.github.io/img/portada/hojeos-3-1280.jpg">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="720">
+<meta property="og:image:alt" content="Fotograma de Hojeos: un ojo dibujado con lápiz rojo">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
@@ -15,6 +28,8 @@
     --linea:#2A2A2A;
     --rojo:#D7281F;       /* el rojo del póster de Hojeos */
     --rojo-osc:#8E1712;
+    --rojo-texto:#EF5B4F; /* el mismo rojo, un punto más luminoso para texto chico (AA) */
+    --barra:64px;
     --hueso:#F1EEE8;      /* texto y hoja de guion */
     --gris:#9A9690;
     --sans:"Montserrat", "Helvetica Neue", Arial, sans-serif;
@@ -22,7 +37,8 @@
     --ancho:1200px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
+  [hidden]{display:none!important}
+  html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 8px)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{background:var(--negro);color:var(--hueso);font-family:var(--sans);font-size:17px;line-height:1.65;font-weight:400}
   a{color:inherit}
@@ -30,32 +46,71 @@
   img{max-width:100%;display:block}
   .envoltura{max-width:var(--ancho);margin:0 auto;padding:0 28px}
 
+  /* ---------- Saltar al contenido ---------- */
+  .saltar{position:absolute;left:12px;top:-60px;z-index:100;background:var(--hueso);color:#000;font:700 15px var(--sans);padding:12px 18px;text-decoration:none}
+  .saltar:focus{top:12px}
+
   /* ---------- Navegación ---------- */
-  .barra{position:sticky;top:0;z-index:30;background:rgba(0,0,0,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--linea)}
-  .barra .envoltura{display:flex;align-items:center;justify-content:space-between;gap:20px;height:64px}
-  .firma{font-weight:900;font-size:20px;text-decoration:none;letter-spacing:-.3px}
-  .firma i{font-style:normal;color:var(--rojo)}
-  .menu{display:flex;gap:26px;list-style:none;font-size:14px;font-weight:500}
-  .menu a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
-  .menu a:hover{border-bottom-color:var(--rojo)}
-  .boton-menu{display:none;background:none;color:var(--hueso);border:1px solid var(--hueso);font:600 14px var(--sans);padding:6px 14px;cursor:pointer}
-  @media (max-width:880px){
-    .boton-menu{display:block}
-    .menu{display:none;position:absolute;top:64px;left:0;right:0;flex-direction:column;gap:0;background:var(--negro);border-bottom:1px solid var(--linea)}
+  .barra{position:sticky;top:0;z-index:40;background:#000;border-bottom:1px solid var(--linea)}
+  .barra-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:var(--barra)}
+  .firma{font-weight:900;font-size:19px;text-decoration:none;letter-spacing:-.02em;text-transform:uppercase;white-space:nowrap}
+  .firma i{font-style:normal;color:var(--rojo-texto)}
+  .menu{display:flex;align-items:center;gap:4px;list-style:none;font-size:14px;font-weight:600}
+  .menu a{display:block;text-decoration:none;padding:10px 12px;position:relative;color:#D8D4CC}
+  .menu a::after{content:"";position:absolute;left:12px;right:12px;bottom:4px;height:2px;background:var(--rojo);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+  .menu a:hover{color:var(--hueso)}
+  .menu a:hover::after,.menu a[aria-current="true"]::after{transform:scaleX(1)}
+  .menu a[aria-current="true"]{color:var(--hueso)}
+  .menu .menu-cta{border:1px solid var(--hueso);margin-left:10px;padding:9px 16px;color:var(--hueso)}
+  .menu .menu-cta::after{display:none}
+  .menu .menu-cta:hover,.menu .menu-cta[aria-current="true"]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+  .boton-menu{display:none;align-items:center;gap:10px;background:none;color:var(--hueso);border:1px solid var(--hueso);font:700 14px var(--sans);padding:0 14px;min-height:44px;cursor:pointer}
+  .hamb{position:relative;width:18px;height:2px;background:currentColor;transition:background .2s}
+  .hamb::before,.hamb::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;transition:transform .2s}
+  .hamb::before{top:-6px}.hamb::after{top:6px}
+  .boton-menu[aria-expanded="true"] .hamb{background:transparent}
+  .boton-menu[aria-expanded="true"] .hamb::before{transform:translateY(6px) rotate(45deg)}
+  .boton-menu[aria-expanded="true"] .hamb::after{transform:translateY(-6px) rotate(-45deg)}
+  .menu-pie{display:none}
+  @media (max-width:400px){.firma{font-size:15px}.boton-menu{padding:0 11px;gap:8px}.barra-in{gap:10px}}
+  .juegos{overflow-x:clip}
+  @media (max-width:1080px){
+    .boton-menu{display:inline-flex}
+    .menu{display:none;position:fixed;top:var(--barra);left:0;right:0;bottom:0;flex-direction:column;align-items:stretch;gap:0;background:#000;padding:12px 20px 28px;overflow-y:auto;font-size:clamp(26px,7.5vw,40px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em}
     .menu.abierto{display:flex}
-    .menu a{display:block;padding:15px 28px;border-bottom:1px solid var(--linea)}
+    .menu li{border-bottom:1px solid var(--linea)}
+    .menu a{padding:14px 0;color:var(--hueso);line-height:1.1}
+    .menu a::after{left:0;right:auto;width:48px;bottom:8px}
+    .menu .menu-cta{border:0;margin:0;padding:14px 0;color:var(--rojo-texto)}
+    .menu .menu-cta:hover{background:none;color:var(--hueso)}
+    .menu-pie{display:block;border:0!important;margin-top:auto;padding-top:28px;font:400 14px/1.5 var(--guion);text-transform:none;letter-spacing:0;color:var(--gris)}
+    body.menu-abierto{overflow:hidden}
   }
 
   /* ---------- Portada ---------- */
-  .portada{padding:80px 0 96px;position:relative;overflow:hidden}
-  .portada .envoltura{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:44px 64px;align-items:start}
-  .nombre{grid-column:1 / -1;font-weight:900;text-transform:uppercase;line-height:.86;font-size:clamp(54px,10.4vw,150px);letter-spacing:-.04em}
+  .portada{position:relative;isolation:isolate;background:#000;min-height:calc(100svh - var(--barra));display:flex;align-items:flex-end;padding:clamp(72px,11vh,150px) 0 0}
+  .portada-foto{position:absolute;inset:0;z-index:-1;margin:0;overflow:hidden;background:#000}
+  .portada-foto img{width:100%;height:100%;object-fit:cover;object-position:var(--foco,60% 40%)}
+  .portada-foto::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 34%,rgba(0,0,0,.12) 64%,rgba(0,0,0,0) 100%),linear-gradient(0deg,#000 0%,rgba(0,0,0,.55) 20%,rgba(0,0,0,0) 46%),linear-gradient(180deg,rgba(0,0,0,.45) 0%,rgba(0,0,0,0) 18%)}
+  .credito{position:absolute;right:20px;top:18px;z-index:1;font:400 12px/1.3 var(--guion);color:#D8D4CC;background:rgba(0,0,0,.7);padding:5px 9px;max-width:calc(100% - 40px)}
+  .credito i{font-style:italic}
+  .portada-in{width:100%;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr);gap:40px 56px;align-items:end}
+  .rotulo{font:700 14px var(--guion);color:var(--rojo-texto);margin-bottom:18px}
+  .nombre{font-weight:900;text-transform:uppercase;line-height:.82;font-size:clamp(38px,min(12.4vw,17vh),190px);letter-spacing:-.045em;margin-left:-.04em}
   .nombre span{display:block}
   .nombre span:last-child{color:var(--rojo)}
-  .bajada{font-size:20px;font-weight:500;max-width:30ch;line-height:1.5}
-  .bajada-sec{margin-top:18px;color:var(--gris);font-size:16px;max-width:38ch}
-  .pagina{background:var(--hueso);color:#151515;font-family:var(--guion);font-size:16px;line-height:1.55;padding:40px 44px 44px;position:relative;box-shadow:10px 10px 0 var(--rojo)}
-  .pagina .num{position:absolute;top:16px;right:22px;color:#777;font-size:14px}
+  .lema{margin-top:clamp(22px,3vw,34px);font-weight:700;font-size:clamp(21px,2.5vw,31px);line-height:1.2;letter-spacing:-.015em;max-width:24ch}
+  .presentacion{margin-top:14px;font-size:17px;line-height:1.6;color:#DAD6CF;max-width:44ch}
+  .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+  .acciones .boton{min-height:48px;display:inline-flex;align-items:center}
+  .laureles{margin-top:30px;display:flex;gap:14px;align-items:flex-start;max-width:52ch;font:400 13px/1.55 var(--guion);color:#CFCBC4}
+  .laureles::before{content:"";flex:none;width:28px;height:1px;background:var(--rojo);margin-top:.75em}
+  .laureles a{color:inherit;text-decoration:none;border-bottom:1px solid #5A5752}
+  .laureles a:hover{color:var(--hueso);border-bottom-color:var(--rojo)}
+  .laureles b{color:var(--hueso);font-weight:700}
+  .portada .pagina{margin-bottom:-72px;z-index:2;align-self:end}
+  .pagina{background:var(--hueso);color:#151515;font-family:var(--guion);font-size:15.5px;line-height:1.55;padding:36px 40px 40px;position:relative;box-shadow:10px 10px 0 var(--rojo)}
+  .pagina .num{position:absolute;top:14px;right:20px;color:#5F5F5F;font-size:14px}
   .escena{font-weight:700;text-transform:uppercase}
   .escena mark{background:var(--rojo);color:#fff;padding:1px 6px}
   .accion{margin:16px 0}
@@ -63,19 +118,68 @@
   .acotacion{margin-left:28%;font-style:italic;color:#444}
   .dialogo{margin:0 12% 0 22%}
   .transicion{text-align:right;text-transform:uppercase;margin-top:22px}
-  .cursor{display:inline-block;width:.6em;background:#151515;animation:titila 1s steps(1) infinite}
+  .pagina .espera{opacity:0;transition:opacity .35s ease}
+  .pagina .espera.visto{opacity:1}
+  .cursor{display:inline-block;width:.55em;height:1.1em;vertical-align:-.15em;background:#151515;animation:titila 1s steps(1) infinite}
   @keyframes titila{50%{opacity:0}}
-  @media (prefers-reduced-motion:reduce){.cursor{display:none}}
-  @media (max-width:880px){
-    .portada .envoltura{grid-template-columns:1fr}
-    .pagina{padding:30px 24px 34px;font-size:15px;box-shadow:7px 7px 0 var(--rojo)}
-    .personaje{margin-left:30%}.acotacion{margin-left:18%}.dialogo{margin:0 4% 0 12%}
+  @media (max-width:1080px){
+    .portada{display:block;min-height:0;padding:0 0 64px}
+    .portada-foto{inset:0 0 auto 0;height:min(82svh,760px)}
+    .nombre{font-size:clamp(38px,12.4vw,120px)}
+    .portada-foto::after{background:linear-gradient(0deg,#000 0%,rgba(0,0,0,.82) 30%,rgba(0,0,0,.25) 70%,rgba(0,0,0,.45) 100%)}
+    .portada-in{grid-template-columns:1fr;padding-top:max(50svh,280px)}
+    .portada .pagina{margin:16px 0 0}
+  }
+  @media (max-width:560px){
+    .envoltura{padding-left:20px;padding-right:20px}
+    .credito{right:12px;top:12px;font-size:11px}
+    .pagina{padding:30px 22px 32px;font-size:14.5px;box-shadow:7px 7px 0 var(--rojo)}
+    .personaje{margin-left:30%}.acotacion{margin-left:16%}.dialogo{margin:0 2% 0 10%}
+    .acciones .boton{flex:1 1 auto;justify-content:center}
+  }
+
+  /* ---------- Últimas novedades ---------- */
+  .novedades{background:#000;padding:136px 0 76px;border-bottom:1px solid var(--linea)}
+  .novedades[hidden]{display:none}
+  .nov-titulo{display:flex;align-items:center;gap:16px;font:700 14px var(--guion);text-transform:uppercase;color:var(--rojo-texto);margin-bottom:8px}
+  .nov-titulo::after{content:"";flex:1;height:1px;background:var(--linea)}
+  .nov-lista{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+  .nov-lista li{border-left:1px solid var(--linea);min-width:0}
+  .nov-lista li:first-child{border-left:0}
+  .nov-lista a{display:flex;flex-direction:column;gap:6px;height:100%;padding:22px 24px 24px;text-decoration:none;color:inherit}
+  .nov-lista li:first-child a{padding-left:0}
+  .nov-lista a:hover h3{color:var(--rojo-texto)}
+  .nov-k{font:400 13px var(--guion);color:var(--gris)}
+  .nov-k b{font-weight:700;color:var(--rojo-texto);margin-right:10px}
+  .nov-lista h3{font-weight:800;font-size:20px;line-height:1.2;letter-spacing:-.01em;transition:color .2s}
+  .nov-m{font-size:14px;color:#BDB8B0}
+  .nov-n{font-size:22px;line-height:1;margin-top:auto;padding-top:8px}
+  @media (max-width:1080px){.novedades{padding:56px 0 60px}.nov-lista{grid-template-columns:repeat(2,minmax(0,1fr))}.nov-lista li:nth-child(3){border-left:0}.nov-lista li:nth-child(3) a{padding-left:0}.nov-lista li:nth-child(n+3){border-top:1px solid var(--linea)}}
+  @media (max-width:560px){.nov-lista{grid-template-columns:1fr}.nov-lista li{border-left:0;border-top:1px solid var(--linea)}.nov-lista li:first-child{border-top:0}.nov-lista a{padding:18px 0}}
+
+  /* ---------- Showreel (solo aparece cuando hay video) ---------- */
+  .showreel{border:0;padding:0;background:#000;color:var(--hueso);width:min(1100px,94vw);max-height:94vh}
+  .showreel::backdrop{background:rgba(0,0,0,.9)}
+  .showreel .marco-video{aspect-ratio:16/9;background:#000}
+  .showreel iframe,.showreel video{width:100%;height:100%;border:0;display:block}
+  .showreel .cerrar-sr{display:block;margin-left:auto;background:none;border:1px solid var(--hueso);color:var(--hueso);font:600 14px var(--sans);padding:10px 16px;min-height:44px;cursor:pointer}
+
+  /* ---------- Corte entre secciones: la línea del encabezado de escena ---------- */
+  .slug{display:flex;align-items:center;gap:14px}
+  .slug::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;opacity:.6;transform-origin:left}
+  .js .seccion .slug::after{transform:scaleX(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .seccion.en-escena .slug::after{transform:scaleX(1)}
+
+  @media (prefers-reduced-motion:reduce){
+    .cursor{display:none}
+    .js .seccion .slug::after{transform:none;transition:none}
+    .menu a::after,.hamb,.hamb::before,.hamb::after,.pagina .espera{transition:none}
   }
 
   /* ---------- Secciones ---------- */
   .seccion{padding:104px 0}
-  .slug{font-family:var(--guion);font-weight:700;font-size:14px;color:var(--rojo);margin-bottom:12px}
-  .titulo{font-weight:900;text-transform:uppercase;font-size:clamp(42px,6.4vw,84px);line-height:.92;letter-spacing:-.03em;margin-bottom:20px}
+  .slug{font-family:var(--guion);font-weight:700;font-size:14px;color:var(--rojo-texto);margin-bottom:12px}
+  .titulo{font-weight:900;text-transform:uppercase;font-size:clamp(30px,min(9vw,6.4vw + 18px),84px);overflow-wrap:break-word;hyphens:manual;line-height:.92;letter-spacing:-.03em;margin-bottom:20px}
   .intro{max-width:56ch;margin-bottom:52px;color:#CFCBC4}
 
   /* ---------- Obra: carteles ---------- */
@@ -89,7 +193,7 @@
   .cartel .sin-afiche b{font-weight:800;font-size:24px;line-height:1}
   .cartel h3{font-weight:800;font-size:19px;text-transform:uppercase;margin-top:14px;letter-spacing:-.01em}
   .cartel p{font-size:14px;color:var(--gris)}
-  .cartel .ver{color:var(--rojo);font-weight:600}
+  .cartel .ver{color:var(--rojo-texto);font-weight:600}
   @media (max-width:980px){.carteles{grid-template-columns:repeat(3,minmax(0,1fr))}}
   @media (max-width:560px){.carteles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
 
@@ -122,7 +226,7 @@
   .vineta.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
   .vineta.roja{background:var(--rojo);border-color:var(--rojo)}
   .genero{font-size:13px;font-weight:600;color:var(--gris)}
-  .vineta.roja .genero{color:#FFD9D5}
+  .vineta.roja .genero{color:#fff}
   .vineta h3{font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.4vw,46px);line-height:.95;letter-spacing:-.03em;margin:8px 0 18px;overflow-wrap:anywhere}
   .vineta.chica h3{font-size:clamp(26px,2.5vw,34px)}
   .pista{font-family:var(--guion);font-size:15px;line-height:1.5;align-self:flex-start;background:var(--negro);border:2px solid var(--hueso);border-radius:20px;padding:10px 16px;max-width:52ch}
@@ -170,12 +274,13 @@
   .guia li{border:1px solid var(--linea);padding:14px 16px;font-size:14px;line-height:1.4;color:#CFCBC4}
   .guia .emo{display:block;font-size:26px;margin-bottom:6px}
   .guia b{display:block;color:var(--hueso);font-weight:800;font-size:15px}
-  @media (max-width:880px){.guia{grid-template-columns:1fr 1fr}}
+  .guia li{min-width:0;overflow-wrap:anywhere}
+  @media (max-width:880px){.guia{grid-template-columns:repeat(2,minmax(0,1fr))}}
   .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
   .filtros button{font:600 14px var(--sans);background:transparent;color:var(--hueso);border:1px solid #555;padding:8px 16px;cursor:pointer}
   .filtros button[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo);color:#fff}
   .meses{display:flex;gap:4px;overflow-x:auto;border-bottom:2px solid var(--rojo);margin-bottom:22px;scrollbar-width:thin}
-  .meses button{flex:0 0 auto;font:800 15px var(--sans);text-transform:uppercase;letter-spacing:-.01em;background:transparent;color:var(--gris);border:none;padding:12px 16px;cursor:pointer}
+  .meses button{position:relative;flex:0 0 auto;font:800 15px var(--sans);text-transform:uppercase;letter-spacing:-.01em;background:transparent;color:var(--gris);border:none;padding:12px 16px;cursor:pointer}
   .meses button:hover{color:var(--hueso)}
   .meses button[aria-selected="true"]{background:var(--rojo);color:#fff}
   .mes{font-weight:900;text-transform:uppercase;font-size:28px;letter-spacing:-.02em;margin:36px 0 6px;padding-bottom:10px;border-bottom:2px solid var(--rojo)}
@@ -184,16 +289,16 @@
   .item{display:grid;grid-template-columns:52px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--linea)}
   .item .nota{font-size:32px;line-height:1}
   .item .nota.sin{font:600 12px var(--sans);color:var(--gris);border:1px dashed #555;width:44px;height:44px;display:grid;place-items:center;text-align:center;line-height:1.1}
-  .item .tipo{font-size:13px;font-weight:600;color:var(--rojo)}
+  .item .tipo{font-size:13px;font-weight:600;color:var(--rojo-texto)}
   .item h3{font-weight:800;font-size:21px;line-height:1.25}
   .item h3 small{font-weight:500;font-size:15px;color:var(--gris)}
   .item p{font-size:15px;color:#CFCBC4;margin-top:4px;max-width:66ch}
   .vacio{color:var(--gris);padding:20px 0}
-  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .sr{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
   .item .num-item{color:var(--gris);font-weight:500}
   .item .meta{font-size:14px;color:var(--gris);margin-top:2px}
   .item details{margin-top:10px}
-  .item summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--rojo);list-style:none;display:inline-block;border-bottom:1px solid var(--rojo)}
+  .item summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--rojo-texto);list-style:none;display:inline-block;border-bottom:1px solid var(--rojo-texto)}
   .item summary::-webkit-details-marker{display:none}
   .item details[open] summary{margin-bottom:6px}
   .item details p{font-size:16px;line-height:1.7;margin-top:12px;max-width:68ch;color:#DDD9D2}
@@ -209,14 +314,14 @@
   .premios{list-style:none;border-top:2px solid var(--rojo)}
   .premios li{padding:12px 0;border-bottom:1px solid var(--linea);color:#DDD9D2;max-width:62ch;font-size:15px}
   .lista-premios li{display:grid;grid-template-columns:52px 1fr;gap:14px}
-  .lista-premios .anio{font-weight:800;color:var(--rojo)}
+  .lista-premios .anio{font-weight:800;color:var(--rojo-texto)}
   .premios a{color:var(--hueso);font-weight:600}
   .sobre .envoltura{align-items:start}
   @media (max-width:880px){.sobre .envoltura{grid-template-columns:1fr;gap:40px}}
 
   /* ---------- Contacto ---------- */
   .contacto{background:var(--rojo);color:#fff}
-  .contacto .slug{color:#000}
+  .contacto .slug{color:#fff}
   .contacto .intro{color:#fff}
   .mail{font-weight:800;font-size:clamp(22px,4.4vw,54px);word-break:break-all;line-height:1.1;margin:-24px 0 28px;letter-spacing:-.02em}
   .contacto .boton{background:#000;border-color:#000}
@@ -232,39 +337,71 @@
 </head>
 <body>
 
-<header class="barra">
-  <div class="envoltura">
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra" id="barra">
+  <div class="envoltura barra-in">
     <a class="firma" href="#inicio">Gonzalo <i>Palomeque</i></a>
-    <button class="boton-menu" aria-expanded="false" aria-controls="menu">Menú</button>
-    <ul class="menu" id="menu">
-      <li><a href="#obra">Obra</a></li>
-      <li><a href="#desarrollo">En desarrollo</a></li>
-      <li><a href="#juegos">Juegos</a></li>
-      <li><a href="#servicios">Servicios</a></li>
-      <li><a href="#descubriendo">Descubriendo</a></li>
-      <li><a href="#sobre-mi">Sobre mí</a></li>
-      <li><a href="#contacto">Contacto</a></li>
-    </ul>
+    <nav aria-label="Principal">
+      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+      <ul class="menu" id="menu">
+        <li><a href="#obra">Obra</a></li>
+        <li><a href="#desarrollo">En desarrollo</a></li>
+        <li><a href="#juegos">Xunniverse</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#descubriendo">Descubriendo</a></li>
+        <li><a href="#sobre-mi">Sobre mí</a></li>
+        <li><a class="menu-cta" href="#contacto">Contacto</a></li>
+        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+      </ul>
+    </nav>
   </div>
 </header>
 
-<main>
+<main id="contenido" tabindex="-1">
 <!-- PORTADA -->
-<section class="portada" id="inicio">
-  <div class="envoltura">
-    <h1 class="nombre"><span>Gonzalo</span><span>Palomeque</span></h1>
-    <div>
-      <p class="bajada">Guionista y realizador audiovisual en Montevideo.</p>
-      <p class="bajada-sec">Escribo cine, cómic, novela y juegos. También escribo por encargo.</p>
-      <p style="margin-top:32px;display:flex;gap:14px;flex-wrap:wrap">
-        <a class="boton" href="#obra">Ver mi obra</a>
-        <a class="boton linea" href="#contacto">Contactame</a>
-      </p>
+<section class="portada" id="inicio" aria-labelledby="nombre">
+  <figure class="portada-foto" id="portada-foto">
+    <picture>
+      <source type="image/webp" srcset="img/portada/gracias-luna-1-800.webp 800w, img/portada/gracias-luna-1-1280.webp 1280w, img/portada/gracias-luna-1-1920.webp 1920w" sizes="100vw">
+      <img src="img/portada/gracias-luna-1-1280.jpg" srcset="img/portada/gracias-luna-1-800.jpg 800w, img/portada/gracias-luna-1-1280.jpg 1280w, img/portada/gracias-luna-1-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Fotograma de Gracias, Luna: un grupo de chicos y un adulto sentados en el piso de un escenario a oscuras" fetchpriority="high" decoding="async">
+    </picture>
+    <figcaption class="credito">Fotograma de <i>Gracias, Luna</i> (2023)</figcaption>
+  </figure>
+  <script>
+    /* Un fotograma distinto en cada visita. Todos son de cortos propios. */
+    (function(){
+      var F=[
+        {id:'gracias-luna-1',obra:'Gracias, Luna',anio:'2023',foco:'60% 40%',alt:'Fotograma de Gracias, Luna: un grupo de chicos y un adulto sentados en el piso de un escenario a oscuras'},
+        {id:'hojeos-3',obra:'Hojeos',anio:'2021',foco:'62% 50%',alt:'Fotograma de Hojeos: un ojo dibujado con lápiz rojo'},
+        {id:'pulseada-2',obra:'Pulseada',anio:'2020',foco:'78% 40%',alt:'Fotograma de Pulseada: una joven de perfil frente a un televisor apagado, en penumbra'},
+        {id:'gracias-luna-2',obra:'Gracias, Luna',anio:'2023',foco:'55% 60%',alt:'Fotograma de Gracias, Luna: dos chicos sentados en el piso de madera de un escenario, bajo una luz cálida'}
+      ];
+      var f=F[Math.floor(Math.random()*F.length)], fig=document.getElementById('portada-foto');
+      if(f.id==='gracias-luna-1')return;
+      var b='img/portada/'+f.id+'-', set=function(e){return b+'800.'+e+' 800w, '+b+'1280.'+e+' 1280w, '+b+'1920.'+e+' 1920w'};
+      fig.querySelector('source').srcset=set('webp');
+      var im=fig.querySelector('img'); im.srcset=set('jpg'); im.src=b+'1280.jpg'; im.alt=f.alt;
+      fig.style.setProperty('--foco',f.foco);
+      fig.querySelector('figcaption').innerHTML='Fotograma de <i>'+f.obra+'</i> ('+f.anio+')';
+    })();
+  </script>
+  <div class="envoltura portada-in">
+    <div class="portada-texto">
+      <p class="rotulo" aria-hidden="true">FADE IN:</p>
+      <h1 class="nombre" id="nombre"><span>Gonzalo</span><span>Palomeque</span></h1>
+      <p class="lema">Distintos mundos. Una misma pasión: contar historias.</p>
+      <p class="presentacion">Guionista, realizador audiovisual y creador de universos narrativos. Escribo cine, cómic, novela y juegos desde Montevideo.</p>
+      <div class="acciones">
+        <a class="boton" href="#obra">Explorar mi obra</a>
+        <a class="boton linea" href="#contacto">Trabajemos juntos</a>
+        <button class="boton linea" type="button" id="ver-showreel" hidden>Ver showreel</button>
+      </div>
+      <p class="laureles"><span><b>Hojeos</b> (2021), guion y dirección de sonido: Fenacies de Oro y mejor ficción universitaria nacional. Premiado en Ponte los Cortos, Puerto Rico. <a href="#obra" data-abrir="hojeos">Ver la ficha</a></span></p>
     </div>
-    <div class="pagina" aria-label="Escena de presentación">
-      <span class="num">1.</span>
+    <div class="pagina" role="group" aria-label="Escena de presentación, en formato de guion">
+      <span class="num" aria-hidden="true">1.</span>
       <p class="escena"><mark>EXT. RAMBLA DE MONTEVIDEO – ATARDECER</mark></p>
-      <p class="accion" id="maquina">Un hombre camina frente al mar con un cuaderno abierto. Anota algo, lo tacha, lo vuelve a escribir.</p>
+      <p class="accion"><span class="sr">Un hombre camina frente al mar con un cuaderno abierto. Anota algo, lo tacha, lo vuelve a escribir.</span><span id="maquina" aria-hidden="true">Un hombre camina frente al mar con un cuaderno abierto. Anota algo, lo tacha, lo vuelve a escribir.</span></p>
       <p class="personaje">Gonzalo</p>
       <p class="acotacion">(sin levantar la vista)</p>
       <p class="dialogo">Tengo una historia. Bueno, tengo varias.</p>
@@ -272,6 +409,20 @@
     </div>
   </div>
 </section>
+
+<!-- ÚLTIMAS NOVEDADES (se arma con datos reales: descubrimientos.js y la lista NOVEDADES del script) -->
+<section class="novedades" id="novedades" aria-labelledby="novedades-t" hidden>
+  <div class="envoltura">
+    <h2 class="nov-titulo" id="novedades-t">Últimas novedades</h2>
+    <ul class="nov-lista" id="nov-lista"></ul>
+  </div>
+</section>
+
+<!-- SHOWREEL: se activa solo cuando se carga la dirección del video en el script (constante SHOWREEL) -->
+<dialog class="showreel" id="showreel" aria-label="Showreel">
+  <button class="cerrar-sr" type="button" id="cerrar-showreel">Cerrar</button>
+  <div class="marco-video" id="marco-video"></div>
+</dialog>
 
 <!-- OBRA REALIZADA -->
 <section class="seccion obra" id="obra">
@@ -470,29 +621,66 @@
 
 <script src="descubrimientos.js?v=202611271420"></script>
 <script>
-  // Menú en móvil
-  const botonMenu = document.querySelector('.boton-menu'), menu = document.getElementById('menu');
-  botonMenu.addEventListener('click', () => {
-    const abierto = menu.classList.toggle('abierto');
-    botonMenu.setAttribute('aria-expanded', abierto);
-  });
-  menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.remove('abierto'); botonMenu.setAttribute('aria-expanded', false); } });
-
-  // Máquina de escribir en la portada (una sola vez)
+  document.documentElement.classList.add('js');
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const p = document.getElementById('maquina');
-  if (!reducir && p) {
-    const texto = p.textContent; p.textContent = '';
-    const cursor = document.createElement('span'); cursor.className = 'cursor'; cursor.innerHTML = '&nbsp;';
-    p.after(cursor);
-    const resto = [...document.querySelectorAll('.pagina .personaje, .pagina .acotacion, .pagina .dialogo, .pagina .transicion')];
-    resto.forEach(el => el.style.visibility = 'hidden');
-    let i = 0;
-    const escribir = () => {
-      if (i <= texto.length) { p.textContent = texto.slice(0, i++); setTimeout(escribir, 26); }
-      else { cursor.remove(); resto.forEach((el, n) => setTimeout(() => el.style.visibility = 'visible', 260 * (n + 1))); }
+
+  // ===== Showreel =====
+  // Cuando tengas el video, pegá acá la dirección de YouTube o la ruta de un .mp4 (ej.: 'video/showreel.mp4').
+  // Mientras esté vacía, el botón y el reproductor no aparecen.
+  const SHOWREEL = '';
+
+  // ===== Navegación: menú móvil =====
+  const botonMenu = document.getElementById('boton-menu'), menu = document.getElementById('menu'), textoMenu = document.getElementById('boton-menu-txt');
+  const fuera = () => [document.getElementById('contenido'), document.querySelector('.pie')];
+  function abrirMenu(abrir) {
+    menu.classList.toggle('abierto', abrir);
+    botonMenu.setAttribute('aria-expanded', abrir);
+    textoMenu.textContent = abrir ? 'Cerrar' : 'Menú';
+    document.body.classList.toggle('menu-abierto', abrir);
+    fuera().forEach(el => el && (el.inert = abrir));
+    if (abrir) menu.querySelector('a').focus();
+  }
+  botonMenu.addEventListener('click', () => abrirMenu(botonMenu.getAttribute('aria-expanded') !== 'true'));
+  menu.addEventListener('click', e => { if (e.target.closest('a') && menu.classList.contains('abierto')) abrirMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); } });
+  window.matchMedia('(min-width:1081px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('abierto')) abrirMenu(false); });
+
+  // ===== Navegación: sección activa =====
+  const enlaces = [...menu.querySelectorAll('a[href^="#"]')];
+  const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window) {
+    const vistas = new Map();
+    const marcar = () => {
+      let activa = null;
+      secciones.forEach(s => { if (vistas.get(s)) activa = activa || s; });
+      enlaces.forEach(a => a.getAttribute('href') === '#' + (activa && activa.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
     };
-    setTimeout(escribir, 500);
+    const obs = new IntersectionObserver(es => { es.forEach(e => vistas.set(e.target, e.isIntersecting)); marcar(); }, { rootMargin: '-45% 0px -50% 0px' });
+    secciones.forEach(s => obs.observe(s));
+
+    // Corte entre secciones: la línea del encabezado de escena se traza una vez al entrar
+    const escenas = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('en-escena'); escenas.unobserve(e.target); } }), { rootMargin: '0px 0px -15% 0px' });
+    document.querySelectorAll('.seccion').forEach(s => escenas.observe(s));
+  } else {
+    document.querySelectorAll('.seccion').forEach(s => s.classList.add('en-escena'));
+  }
+
+  // ===== Escena de la portada: escritura breve y accesible =====
+  // El texto completo está siempre disponible para lectores de pantalla (span .sr); lo animado está oculto para ellos.
+  const maquina = document.getElementById('maquina');
+  if (!reducir && maquina) {
+    const texto = maquina.textContent; maquina.textContent = '';
+    const cursor = document.createElement('span'); cursor.className = 'cursor'; cursor.setAttribute('aria-hidden', 'true');
+    maquina.after(cursor);
+    const resto = [...document.querySelectorAll('.pagina .personaje, .pagina .acotacion, .pagina .dialogo, .pagina .transicion')];
+    resto.forEach(el => el.classList.add('espera'));
+    let i = 0;
+    const paso = Math.max(10, Math.round(1500 / texto.length));   // dura cerca de 1,5 segundos
+    const escribir = () => {
+      if (i <= texto.length) { maquina.textContent = texto.slice(0, i); i += 1; setTimeout(escribir, paso); }
+      else { cursor.remove(); resto.forEach((el, n) => setTimeout(() => el.classList.add('visto'), 180 * (n + 1))); }
+    };
+    setTimeout(escribir, 450);
   }
 
   // Fichas de los cortos
@@ -576,6 +764,61 @@
     pintar(b.dataset.filtro);
   }));
   pintar('todo');
+
+  // ===== Últimas novedades (solo datos reales) =====
+  // Novedades fijas: agregá arriba lo nuevo con el mismo formato. Las del cuaderno de "Qué estuve descubriendo" se suman solas.
+  const NOVEDADES = [
+    { etiqueta: 'Juego', fecha: 'Noviembre 2026', titulo: 'Xunniverse ya se juega online', texto: 'Creá una sala y jugá con un amigo o contra la IA.', href: 'xunniverse/' }
+  ];
+  (function () {
+    const ul = document.getElementById('nov-lista'), sec = document.getElementById('novedades');
+    if (!ul || !sec) return;
+    const items = NOVEDADES.map(n => ({ k: n.etiqueta, f: n.fecha, t: n.titulo, m: n.texto, href: n.href }));
+    const ultimo = descubrimientos[0];
+    if (ultimo) {
+      ultimo.items.slice(-2).reverse().forEach(i => items.push({ k: i.tipo, f: ultimo.mes, t: i.titulo, m: [i.autor, i.anio].filter(Boolean).join(', '), nota: i.nota, mes: 0 }));
+    }
+    for (let k = 0; k < descubrimientos.length && items.length < 4; k++) {
+      const r = [...descubrimientos[k].items].reverse().find(i => i.texto && i.texto.length);
+      if (r) { items.push({ k: 'Última reseña', f: descubrimientos[k].mes, t: r.titulo, m: [r.autor, r.anio].filter(Boolean).join(', '), nota: r.nota, mes: k }); break; }
+    }
+    if (!items.length) return;
+    ul.innerHTML = items.slice(0, 4).map(n => {
+      const e = emojis[n.nota];
+      const href = n.href || '#descubriendo';
+      return `<li><a href="${esc(href)}"${n.mes != null ? ` data-mes="${n.mes}"` : ''}><span class="nov-k"><b>${esc(n.k)}</b>${esc(n.f || '')}</span><h3>${esc(n.t)}</h3>${n.m ? `<span class="nov-m">${esc(n.m)}</span>` : ''}${e ? `<span class="nov-n" role="img" aria-label="Valoración: ${e[1]}">${e[0]}</span>` : ''}</a></li>`;
+    }).join('');
+    sec.hidden = false;
+    ul.addEventListener('click', e => {
+      const a = e.target.closest('a[data-mes]'); if (!a) return;
+      const b = barraMeses.querySelector(`[data-mes="${a.dataset.mes}"]`); if (b) b.click();
+    });
+  })();
+
+  // ===== Botón "Ver la ficha" de Hojeos en la portada =====
+  document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => {
+    const c = document.querySelector(`.cartel[data-corto="${a.dataset.abrir}"]`);
+    if (c) { e.preventDefault(); c.click(); }
+  }));
+
+  // ===== Showreel: solo si hay video cargado =====
+  (function () {
+    if (!SHOWREEL) return;
+    const btn = document.getElementById('ver-showreel'), dlg = document.getElementById('showreel'), marco = document.getElementById('marco-video');
+    if (!btn || !dlg || typeof dlg.showModal !== 'function') return;
+    const yt = SHOWREEL.match(/(?:youtu\.be\/|v=|embed\/|shorts\/)([\w-]{11})/);
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      marco.innerHTML = yt
+        ? `<iframe src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0" title="Showreel de Gonzalo Palomeque" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+        : `<video src="${esc(SHOWREEL)}" controls autoplay playsinline></video>`;
+      dlg.showModal();
+    });
+    const cerrar = () => { dlg.close(); };
+    document.getElementById('cerrar-showreel').addEventListener('click', cerrar);
+    dlg.addEventListener('close', () => { marco.innerHTML = ''; btn.focus(); });
+    dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+  })();
 
   // Copiar mail
   document.getElementById('copiar').addEventListener('click', async () => {
