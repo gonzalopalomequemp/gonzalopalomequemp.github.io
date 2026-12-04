@@ -12,40 +12,14 @@ Escribe:
 
 No necesita dependencias externas: solo la biblioteca estándar de Python 3.
 """
-import hashlib
 import json
 import re
-import struct
-from html import escape
+import sys
 from pathlib import Path
 
-RAIZ = Path(__file__).resolve().parent.parent
-SITIO = "https://gonzalopalomequemp.github.io"
-AUTOR = "Gonzalo Palomeque"
-FUENTES = ("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;"
-           "0,800;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap")
-
-
-def e(t):
-    return escape(str(t), quote=True)
-
-
-def medidas_jpg(ruta):
-    """Ancho y alto de un JPG sin dependencias externas."""
-    with open(RAIZ / ruta, "rb") as f:
-        datos = f.read()
-    i = 2
-    while i < len(datos):
-        if datos[i] != 0xFF:
-            i += 1
-            continue
-        marca = datos[i + 1]
-        if marca in (0xC0, 0xC1, 0xC2):
-            alto, ancho = struct.unpack(">HH", datos[i + 5:i + 9])
-            return ancho, alto
-        largo = struct.unpack(">H", datos[i + 2:i + 4])[0]
-        i += 2 + largo
-    return None, None
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import (AUTOR, RAIZ, SITIO, cabecera, cabeza_comun, compartir, descargas,  # noqa: E402
+                   e, escribir_sitemap, galeria, medidas_jpg, pie, version, visor)
 
 
 def video_embed(url, titulo):
@@ -178,24 +152,13 @@ def pagina(slug, c, anterior, siguiente, datos):
             f'<span class="fest">{e(p["festival"])}</span></div></li>' for p in c["premios"])
         bloques.append(("", "Reconocimientos", "reconocimientos", f'<ul class="premios">{items}</ul>'))
 
-    def galeria(fotos, prefijo):
-        items = []
-        for n, f in enumerate(fotos, 1):
-            an, al = medidas_jpg(f["src"])
-            items.append(
-                f'<li><button type="button" data-grande="{base}{e(f["src"])}" data-alt="{e(f["alt"])}" '
-                f'aria-label="Ampliar {prefijo.lower()} {n}: {e(f["alt"])}">'
-                f'<img src="{base}{e(f["src"])}" alt="" width="{an}" height="{al}" loading="lazy" decoding="async">'
-                f'<span class="n" aria-hidden="true">{n:02d}</span></button></li>')
-        return f'<ul class="galeria">{"".join(items)}</ul>'
-
-    bloques.append(("carbon", "Fotogramas", "fotogramas", galeria(c["fotogramas"], "Fotograma")))
+    bloques.append(("carbon", "Fotogramas", "fotogramas", galeria(c["fotogramas"], base, "Fotograma")))
 
     if c.get("completo"):
         bloques.append(("", "Ver el cortometraje", "completo", video_embed(c["completo"], c["titulo"])))
 
     if c.get("detras"):
-        bloques.append(("", "Detrás de escena", "detras", galeria(c["detras"], "Foto de rodaje")))
+        bloques.append(("", "Detrás de escena", "detras", galeria(c["detras"], base, "Foto de rodaje")))
 
     if c.get("anecdotas"):
         parrafos = "".join(f"<p>{e(p)}</p>" for p in c["anecdotas"])
@@ -207,10 +170,7 @@ def pagina(slug, c, anterior, siguiente, datos):
     bloques.append(("carbon", "Créditos", "creditos", f'<ul class="creditos">{creditos}</ul>'))
 
     if c.get("descargables"):
-        items = "".join(
-            f'<li><a href="{base}{e(d["href"])}" download>{e(d["titulo"])}'
-            f'<small>{e(d.get("detalle", ""))}</small></a></li>' for d in c["descargables"])
-        bloques.append(("", "Descargables", "descargables", f'<ul class="descargas">{items}</ul>'))
+        bloques.append(("", "Descargables", "descargables", descargas(c["descargables"], base)))
 
     html_bloques = "\n".join(
         f'<section class="bloque {cl}" aria-labelledby="t-{ide}"><div class="envoltura">'
@@ -244,34 +204,13 @@ def pagina(slug, c, anterior, siguiente, datos):
 <meta property="og:image:alt" content="{e(foto_og['alt'])}">
 <meta property="video:release_date" content="{e(c['anio'])}">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{FUENTES}" rel="stylesheet">
-<link rel="stylesheet" href="{base}css/obra.css?v={datos['_version']}">
+{cabeza_comun(base, ["paginas.css"], datos["_version"])}
 <script type="application/ld+json">
 {ld_json}
 </script>
 </head>
 <body>
-<a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="barra">
-  <div class="envoltura barra-in">
-    <a class="firma" href="{base}">Gonzalo <i>Palomeque</i></a>
-    <nav aria-label="Principal">
-      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
-      <ul class="menu" id="menu">
-        <li><a href="{base}#obra" aria-current="true">Obra</a></li>
-        <li><a href="{base}#desarrollo">En desarrollo</a></li>
-        <li><a href="{base}#juegos">Xunniverse</a></li>
-        <li><a href="{base}#servicios">Servicios</a></li>
-        <li><a href="{base}#descubriendo">Descubriendo</a></li>
-        <li><a href="{base}#sobre-mi">Sobre mí</a></li>
-        <li><a class="menu-cta" href="{base}#contacto">Contacto</a></li>
-        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
-      </ul>
-    </nav>
-  </div>
-</header>
+{cabecera(base, "obra")}
 
 <main id="contenido" tabindex="-1">
 <div class="envoltura volver"><a href="{base}#obra">← Volver al catálogo</a></div>
@@ -287,9 +226,7 @@ def pagina(slug, c, anterior, siguiente, datos):
       <dl class="ficha-tecnica">{ficha}</dl>
       <p class="sinopsis">{e(c['sinopsis'])}</p>
       <div class="acciones">
-        <button class="boton linea" type="button" id="compartir" data-url="{url}" data-titulo="{e(c['titulo'])} · {AUTOR}">Compartir enlace</button>
-        <input class="campo-enlace" id="enlace-obra" type="text" value="{url}" readonly aria-label="Enlace de esta página" hidden>
-        <span class="estado" id="estado-compartir" role="status" aria-live="polite"></span>
+        {compartir(url, c["titulo"] + " · " + AUTOR)}
       </div>
     </div>
   </div>
@@ -307,23 +244,9 @@ def pagina(slug, c, anterior, siguiente, datos):
 </nav>
 </main>
 
-<dialog class="visor" id="visor" aria-label="Visor de imágenes de {e(c['titulo'])}">
-  <div class="visor-cab">
-    <span class="visor-cont" id="visor-cont" aria-live="polite"></span>
-    <button class="visor-btn" type="button" id="visor-cerrar">Cerrar <span aria-hidden="true">✕</span></button>
-  </div>
-  <figure><img id="visor-img" alt=""><figcaption id="visor-pie"></figcaption></figure>
-  <button class="visor-btn visor-ant" type="button" id="visor-ant" aria-label="Imagen anterior">←</button>
-  <button class="visor-btn visor-sig" type="button" id="visor-sig" aria-label="Imagen siguiente">→</button>
-</dialog>
+{visor(c["titulo"])}
 
-<footer class="pie">
-  <div class="envoltura">
-    <b>Fundido a negro.</b>
-    <span>© 2026 {AUTOR}. Montevideo, Uruguay.</span>
-  </div>
-</footer>
-<script src="{base}js/obra.js?v={datos['_version']}" defer></script>
+{pie(base, datos["_version"])}
 </body>
 </html>
 """
@@ -377,12 +300,8 @@ def catalogo(orden, cortos):
 def main():
     fuente = json.loads((RAIZ / "datos/cortos.json").read_text(encoding="utf-8"))
     orden, cortos = fuente["orden"], fuente["cortos"]
-    # Versión estable: depende del contenido de los datos, del CSS y del JS.
-    h = hashlib.sha1()
-    for p in ("datos/cortos.json", "css/obra.css", "js/obra.js"):
-        h.update((RAIZ / p).read_bytes())
-    version = h.hexdigest()[:8]
-    datos = dict(cortos, _version=version)
+    ver = version("datos/cortos.json", "css/paginas.css", "js/paginas.js")
+    datos = dict(cortos, _version=ver)
 
     for i, slug in enumerate(orden):
         anterior = orden[i - 1]
@@ -417,14 +336,7 @@ def main():
     indice.write_text(texto, encoding="utf-8")
     print("actualizado index.html (catálogo)")
 
-    urls = [f"{SITIO}/"] + [f"{SITIO}/obra/{s}/" for s in orden] + [f"{SITIO}/xunniverse/"]
-    mapa = ['<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    mapa += [f"  <url><loc>{u}</loc></url>" for u in urls]
-    mapa.append("</urlset>\n")
-    (RAIZ / "sitemap.xml").write_text("\n".join(mapa), encoding="utf-8")
-    print("escrito sitemap.xml")
-
+    escribir_sitemap()
 
 if __name__ == "__main__":
     main()

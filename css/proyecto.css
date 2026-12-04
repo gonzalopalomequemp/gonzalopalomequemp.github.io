@@ -1,0 +1,78 @@
+/* =========================================================
+   Páginas de proyectos en desarrollo (proyectos/<slug>/).
+   Se carga después de paginas.css. Viñeta de cómic + rótulos de guion.
+   ========================================================= */
+
+/* Cabecera: una gran viñeta */
+.proy-cab{padding:28px 0 64px;border-bottom:1px solid var(--linea)}
+.panel{border:2px solid var(--hueso);padding:clamp(24px,4vw,48px);position:relative;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
+.panel.con-portada{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:start}
+.panel.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
+.panel.roja{background:var(--rojo);border-color:var(--rojo)}
+.panel.roja .rotulo{color:#fff}
+.panel.roja .proy-genero{color:#fff}
+.panel .rotulo{margin-bottom:10px}
+.panel.trama .proy-titulo{line-height:1.02}
+.panel.trama .rotulo{display:inline-block;background:#000;padding:2px 6px}
+.proy-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(44px,9vw,128px);line-height:.86;letter-spacing:-.045em;overflow-wrap:break-word;max-width:14ch}
+.proy-genero{font-weight:600;font-size:clamp(16px,1.6vw,19px);color:var(--suave);margin-top:16px}
+.panel .trama-txt{background:#000;display:inline;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.metas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}
+.metas li{font:700 13px/1 var(--guion);text-transform:uppercase;border:1px solid currentColor;padding:8px 10px;background:#000;color:var(--hueso)}
+.metas .estado-proy{background:var(--hueso);color:#000;border-color:var(--hueso)}
+.portada-proy{border:2px solid var(--hueso);background:#000}
+.portada-proy img{width:100%;height:auto}
+
+/* Logline: globo de diálogo, como en el catálogo */
+.globo{position:relative;margin-top:34px;max-width:62ch;background:var(--hueso);color:#151515;border-radius:24px;padding:20px 24px 22px;font:400 clamp(17px,1.7vw,20px)/1.55 var(--guion)}
+.globo::before{content:"";position:absolute;left:36px;top:-14px;border:14px solid transparent;border-top:0;border-bottom-color:var(--hueso)}
+.globo b{display:block;font:700 12px var(--guion);text-transform:uppercase;letter-spacing:.06em;color:#8E1712;margin-bottom:6px}
+.panel.roja .globo{box-shadow:6px 6px 0 #000}
+
+/* Sinopsis */
+.texto.largo p{color:var(--hueso);font-size:clamp(17px,1.6vw,19px);line-height:1.7;max-width:66ch}
+
+/* Referencias artísticas */
+.referencias{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.referencias li{border:2px solid var(--hueso);padding:18px 18px 20px}
+.referencias b{display:block;font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
+.referencias .autor{display:block;font:400 14px var(--guion);color:var(--gris);margin-top:4px}
+.referencias p{color:var(--suave);font-size:15px;margin-top:10px}
+
+/* Proyectos relacionados */
+.relacionados{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
+.relacionados a{display:block;border:2px solid var(--hueso);padding:18px;text-decoration:none;height:100%}
+.relacionados a:hover{border-color:var(--rojo);background:var(--rojo)}
+.relacionados small{display:block;font:700 12px var(--guion);text-transform:uppercase;color:var(--gris)}
+.relacionados a:hover small{color:#fff}
+.relacionados b{display:block;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px}
+
+/* Contacto contextual */
+.colabora{background:var(--rojo);color:#fff;padding:64px 0}
+.colabora .envoltura{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
+.colabora .bloque-t{color:#fff}
+.colabora h2.grande{font-weight:900;text-transform:uppercase;font-size:clamp(32px,5vw,64px);line-height:.92;letter-spacing:-.035em}
+.colabora p.disp{margin-top:16px;font-size:18px;max-width:52ch}
+.colabora .acciones{margin-top:0;justify-content:flex-start}
+.colabora .boton{background:#000;border-color:#000;color:#fff}
+.colabora .boton:hover{background:transparent;border-color:#fff}
+.colabora .boton.linea{background:transparent;border-color:#fff}
+.colabora .boton.linea:hover{background:#fff;color:#000}
+.colabora .mail-txt{display:block;width:100%;font:400 14px var(--guion);margin-top:4px;overflow-wrap:anywhere}
+.colabora .estado{color:#fff}
+
+/* Navegación entre proyectos: viñetas tipográficas en lugar de afiches */
+.entre .ficha-mini{width:64px;aspect-ratio:2/3;flex:none;border:2px solid var(--hueso);display:grid;place-items:center;font:900 22px var(--sans);text-transform:uppercase}
+.entre .ficha-mini.roja{background:var(--rojo);border-color:var(--rojo)}
+.entre .ficha-mini.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
+
+@media (max-width:860px){
+  .panel.con-portada{grid-template-columns:1fr}
+  .portada-proy{max-width:360px}
+  .colabora .envoltura{grid-template-columns:1fr;gap:24px}
+}
+@media (max-width:560px){
+  .proy-titulo{font-size:clamp(28px,9.2vw,52px);overflow-wrap:normal;hyphens:manual}
+  .globo{padding:16px 18px 18px}
+  .entre .ficha-mini{width:52px;font-size:18px}
+}
