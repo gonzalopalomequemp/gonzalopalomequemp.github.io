@@ -1,0 +1,152 @@
+{
+  "_instrucciones": [
+    "Fichas de los cortometrajes. De acá salen las páginas de obra/<slug>/ y el catálogo de la portada.",
+    "Después de editar este archivo, ejecutá: python3 herramientas/generar_obras.py",
+    "Campos opcionales: si están vacíos ('' o []), la sección no aparece en la página.",
+    "  trailer: dirección de YouTube o Vimeo, o ruta a un .mp4.",
+    "  completo: dirección donde se puede ver el corto completo.",
+    "  anecdotas: lista de párrafos.",
+    "  detras: lista de imágenes de rodaje: { \"src\": \"img/...\", \"alt\": \"...\" }.",
+    "  descargables: lista de archivos: { \"titulo\": \"...\", \"href\": \"...\", \"detalle\": \"PDF, 2 MB\" }.",
+    "  creditos: lista de { \"rol\": \"...\", \"nombre\": \"...\" }. Solo créditos confirmados."
+  ],
+  "orden": ["hojeos", "gracias-luna", "pulseada", "disonancia", "solapero"],
+  "cortos": {
+    "hojeos": {
+      "titulo": "Hojeos",
+      "anio": "2021",
+      "formato": "Cortometraje",
+      "genero": "Ficción",
+      "participacion": "Guion y dirección de sonido",
+      "realizado_para": "",
+      "destacado": true,
+      "afiche": { "src": "img/hojeos-poster.jpg", "alt": "Afiche de Hojeos", "ancho": 990, "alto": 1400 },
+      "sinopsis": "Una chica tímida e insegura se enamora a primera vista de un grafitero que entra a la cafetería donde trabaja. El chico se vuelve un cliente regular con el que ella interactúa de manera anónima, colgando dibujos en una cartelera del lugar. Ante el riesgo de no volver a verlo, ella deberá sobreponerse al miedo de revelar quién es detrás del tapabocas para que, finalmente, se conozcan.",
+      "premios": [
+        { "anio": "2022", "premio": "Mejor Cortometraje Nivel Super Senior, Categoría Internacional Liberty Communications", "festival": "Festival Ponte los Cortos, Puerto Rico" },
+        { "anio": "2021", "premio": "Fenacies de Oro", "festival": "Festival Nacional de Cine Estudiantil" },
+        { "anio": "2021", "premio": "Mejor cortometraje de ficción universitario nacional", "festival": "Festival Nacional de Cine Estudiantil" }
+      ],
+      "fotogramas": [
+        { "src": "img/hojeos-1.jpg", "alt": "Una chica con tapabocas celeste mira hacia adelante" },
+        { "src": "img/hojeos-2.jpg", "alt": "Primer plano de una chica con un tapabocas estampado" },
+        { "src": "img/hojeos-3.jpg", "alt": "Un ojo dibujado con lápiz rojo" },
+        { "src": "img/hojeos-4.jpg", "alt": "Un dibujo de una cara con tapabocas y un signo de pregunta" }
+      ],
+      "creditos": [
+        { "rol": "Guion", "nombre": "Gonzalo Palomeque" },
+        { "rol": "Dirección de sonido", "nombre": "Gonzalo Palomeque" }
+      ],
+      "trailer": "",
+      "completo": "",
+      "anecdotas": [],
+      "detras": [],
+      "descargables": []
+    },
+    "gracias-luna": {
+      "titulo": "Gracias, Luna",
+      "anio": "2023",
+      "formato": "Cortometraje",
+      "genero": "",
+      "participacion": "Dirección",
+      "realizado_para": "",
+      "destacado": false,
+      "afiche": null,
+      "portada_sin_afiche": { "src": "img/luna-4.jpg", "alt": "Fotograma de Gracias, Luna", "foco": "62% center" },
+      "sinopsis": "Dos hermanos compiten en una misma audición de teatro por el mismo personaje. Juan, el hermano mayor, después de hacerle daño a su hermano menor, Manuel, reconoce que el problema es su madre. Disfruta de jugar con su hermano y de cuidarlo.",
+      "premios": [],
+      "fotogramas": [
+        { "src": "img/luna-1.jpg", "alt": "Un grupo de chicos y un adulto sentados en el piso de un escenario a oscuras" },
+        { "src": "img/luna-2.jpg", "alt": "Dos chicos sentados en el piso de madera de un escenario, bajo una luz cálida" },
+        { "src": "img/luna-3.jpg", "alt": "Un adulto sentado frente a una biblioteca, mirando a dos chicos de espaldas" },
+        { "src": "img/luna-4.jpg", "alt": "Un chico de remera azul mira hacia un costado, sentado en una cocina" }
+      ],
+      "creditos": [
+        { "rol": "Dirección", "nombre": "Gonzalo Palomeque" }
+      ],
+      "trailer": "",
+      "completo": "",
+      "anecdotas": [],
+      "detras": [],
+      "descargables": []
+    },
+    "pulseada": {
+      "titulo": "Pulseada",
+      "anio": "2020",
+      "formato": "Cortometraje",
+      "genero": "Experimental",
+      "participacion": "Dirección",
+      "realizado_para": "la materia Realización Cinematográfica",
+      "destacado": false,
+      "afiche": { "src": "img/pulseada-poster.jpg", "alt": "Afiche de Pulseada", "ancho": 990, "alto": 1400 },
+      "sinopsis": "Una joven atormentada por los recuerdos de su pasado de adicción lucha por tomar el control de su vida y de su mente.",
+      "premios": [],
+      "fotogramas": [
+        { "src": "img/pulseada-1.jpg", "alt": "Un living en penumbra con una persona recostada en un sillón" },
+        { "src": "img/pulseada-2.jpg", "alt": "Una joven de perfil frente a un televisor apagado, en penumbra" },
+        { "src": "img/pulseada-3.jpg", "alt": "Un escritorio con un televisor encendido y una mano que entra en cuadro" },
+        { "src": "img/pulseada-4.jpg", "alt": "Una joven con buzo amarillo, desenfocada detrás de un pie con media a rayas" }
+      ],
+      "creditos": [
+        { "rol": "Dirección", "nombre": "Gonzalo Palomeque" }
+      ],
+      "trailer": "",
+      "completo": "",
+      "anecdotas": [],
+      "detras": [],
+      "descargables": []
+    },
+    "disonancia": {
+      "titulo": "Disonancia",
+      "anio": "2020",
+      "formato": "Cortometraje",
+      "genero": "Ficción",
+      "participacion": "Guion",
+      "realizado_para": "la materia Producción Cinematográfica",
+      "destacado": false,
+      "afiche": { "src": "img/disonancia-poster.jpg", "alt": "Afiche de Disonancia", "ancho": 990, "alto": 1400 },
+      "sinopsis": "Una chica impulsiva firma un acuerdo con una productora musical para que represente el dúo que tiene con su novio, aun sabiendo que él no estaba de acuerdo. Intentará recomponer su relación, al mismo tiempo que intenta cumplir con las exigencias del contrato. Finalmente, se dará cuenta de que fue un error firmar.",
+      "premios": [],
+      "fotogramas": [
+        { "src": "img/disonancia-1.jpg", "alt": "Imagen de una grabación casera: una chica toca la guitarra en un living" },
+        { "src": "img/disonancia-2.jpg", "alt": "Una chica de suéter azul habla por teléfono en un dormitorio" },
+        { "src": "img/disonancia-3.jpg", "alt": "Reflejo en un espejo dorado: una chica sonríe y un chico la mira desde atrás" },
+        { "src": "img/disonancia-4.jpg", "alt": "Una chica sentada en un sillón, de noche, mira hacia un costado" }
+      ],
+      "creditos": [
+        { "rol": "Guion", "nombre": "Gonzalo Palomeque" }
+      ],
+      "trailer": "",
+      "completo": "",
+      "anecdotas": [],
+      "detras": [],
+      "descargables": []
+    },
+    "solapero": {
+      "titulo": "Solapero",
+      "anio": "2020",
+      "formato": "Cortometraje",
+      "genero": "Ficción",
+      "participacion": "Guion",
+      "realizado_para": "la materia Producción Cinematográfica",
+      "destacado": false,
+      "afiche": { "src": "img/solapero-poster.jpg", "alt": "Afiche de Solapero", "ancho": 1009, "alto": 1400 },
+      "sinopsis": "En un rodaje estudiantil, un sonidista entrometido se desubica: mete la caña en el encuadre, trata de ayudar al actor con su papel e interrumpe el video village, hasta que saca de quicio a la directora. Ella le asigna un rol menor en el rodaje.",
+      "premios": [],
+      "fotogramas": [
+        { "src": "img/solapero-1.jpg", "alt": "Un joven de traje sentado frente a un fondo azul, con la cabeza baja" },
+        { "src": "img/solapero-2.jpg", "alt": "Un rodaje estudiantil en un salón, con cámara, caña de sonido y equipo" },
+        { "src": "img/solapero-3.jpg", "alt": "Un sonidista con camisa estampada y un actor de traje en el set" },
+        { "src": "img/solapero-4.jpg", "alt": "Una joven mira a cámara mientras, detrás, el sonidista se ríe" }
+      ],
+      "creditos": [
+        { "rol": "Guion", "nombre": "Gonzalo Palomeque" }
+      ],
+      "trailer": "",
+      "completo": "",
+      "anecdotas": [],
+      "detras": [],
+      "descargables": []
+    }
+  }
+}

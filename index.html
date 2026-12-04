@@ -184,40 +184,40 @@
 
   /* ---------- Obra: carteles ---------- */
   .obra{background:var(--carbon);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-  .carteles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:20px}
-  .cartel{background:none;border:none;color:inherit;text-align:left;cursor:pointer;font:inherit;padding:0}
-  .cartel .marco{aspect-ratio:2/3;overflow:hidden;background:#000;border:1px solid var(--linea);position:relative}
-  .cartel img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease, filter .5s ease}
+  /* Catálogo: obra destacada + cartelera */
+  .destacada{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:52px;align-items:start;padding:34px 0 56px;border-top:2px solid var(--rojo)}
+  .destacada-afiche{display:block;aspect-ratio:990/1400;overflow:hidden;border:1px solid var(--linea);background:#000}
+  .destacada-afiche img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease}
+  .destacada:hover .destacada-afiche img{transform:scale(1.03)}
+  .destacada-rot{font:700 14px var(--guion);color:var(--rojo-texto);text-transform:uppercase}
+  .destacada-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(48px,8vw,120px);line-height:.86;letter-spacing:-.045em;margin:12px 0 6px}
+  .destacada-titulo a{text-decoration:none}
+  .destacada-titulo a:hover{color:var(--rojo-texto)}
+  .destacada-rol{font:400 15px var(--guion);color:var(--gris);margin-bottom:24px}
+  .destacada-premios{list-style:none;border-top:1px solid var(--linea);margin-bottom:24px}
+  .destacada-premios li{padding:12px 0;border-bottom:1px solid var(--linea);font-size:15px;line-height:1.45}
+  .destacada-premios .anio{font-weight:900;color:var(--rojo-texto);margin-right:8px}
+  .destacada-premios b{font-weight:700}
+  .destacada-premios .fest{display:block;color:var(--gris);font-size:14px}
+  .destacada-sinopsis{max-width:62ch;color:#DDD9D2;margin-bottom:28px}
+  .cartelera-t{display:flex;align-items:center;gap:14px;font:700 14px var(--guion);color:var(--rojo-texto);text-transform:uppercase;margin:8px 0 24px}
+  .cartelera-t::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;opacity:.6}
+  .carteles{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+  .cartel{display:block;text-decoration:none;color:inherit}
+  .cartel .marco{display:block;aspect-ratio:2/3;overflow:hidden;background:#000;border:1px solid var(--linea);position:relative}
+  .cartel img{width:100%;height:100%;object-fit:cover;transition:transform .5s ease}
   .cartel:hover img,.cartel:focus-visible img{transform:scale(1.04)}
   .cartel .sin-afiche{position:absolute;inset:0;display:flex;align-items:flex-end;padding:18px;background:linear-gradient(transparent 40%,rgba(0,0,0,.85))}
-  .cartel .sin-afiche b{font-weight:800;font-size:24px;line-height:1}
-  .cartel h3{font-weight:800;font-size:19px;text-transform:uppercase;margin-top:14px;letter-spacing:-.01em}
+  .cartel .sin-afiche b{font-weight:800;font-size:24px;line-height:1;text-transform:uppercase}
+  .cartel-anio{display:block;font:700 13px var(--guion);color:var(--gris);margin-top:14px}
+  .cartel h4{font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:-.01em;margin-top:2px}
   .cartel p{font-size:14px;color:var(--gris)}
-  .cartel .ver{color:var(--rojo-texto);font-weight:600}
-  @media (max-width:980px){.carteles{grid-template-columns:repeat(3,minmax(0,1fr))}}
-  @media (max-width:560px){.carteles{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
+  .cartel .ver{display:block;color:var(--rojo-texto);font-weight:600;margin-top:4px}
+  .cartel:hover h4{color:var(--rojo-texto)}
+  @media (max-width:860px){.destacada{grid-template-columns:1fr;gap:28px}.destacada-afiche{max-width:340px}.carteles{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:400px){.carteles{gap:14px}.cartel h4{font-size:16px}}
+  @media (prefers-reduced-motion:reduce){.cartel img,.destacada-afiche img{transition:none}.cartel:hover img,.cartel:focus-visible img,.destacada:hover .destacada-afiche img{transform:none}}
 
-  /* Ficha del corto (ventana) */
-  .ficha{position:fixed;inset:0;z-index:50;background:#000;display:none;overflow-y:auto}
-  .ficha.abierta{display:block}
-  .ficha .caja{max-width:1100px;margin:0 auto;padding:70px 28px 60px;position:relative}
-  .cerrar{position:absolute;top:22px;right:28px;background:none;border:1px solid var(--hueso);color:var(--hueso);font:600 14px var(--sans);padding:8px 16px;cursor:pointer}
-  .cerrar:hover{background:var(--rojo);border-color:var(--rojo)}
-  .ficha h3{font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,72px);line-height:.95;letter-spacing:-.03em}
-  .ficha .datos{color:var(--gris);margin:10px 0 28px}
-  .ficha .pantalla{aspect-ratio:16/9;background:#000;border:1px solid var(--linea)}
-  .ficha .pantalla img{width:100%;height:100%;object-fit:contain}
-  .ficha .miniaturas{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px}
-  .ficha .miniaturas button{border:2px solid transparent;padding:0;background:#000;cursor:pointer;aspect-ratio:16/9;overflow:hidden}
-  .ficha .miniaturas button[aria-current="true"]{border-color:var(--rojo)}
-  .ficha .miniaturas img{width:100%;height:100%;object-fit:cover}
-  .ficha-texto{margin-top:30px;max-width:70ch}
-  .sinopsis{font-size:19px;line-height:1.6}
-  .nota-ficha{color:var(--gris);margin-top:12px;font-size:15px}
-  .ficha-premios{margin-top:22px}
-  .ficha-premios:empty{display:none}
-  #ficha-enlace:not(:empty){margin-top:26px}
-  .pendiente{display:inline;background:var(--rojo-osc);color:#fff;padding:1px 6px;font-size:14px}
 
   /* ---------- En desarrollo: viñetas ---------- */
   .vinetas{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
@@ -396,7 +396,7 @@
         <a class="boton linea" href="#contacto">Trabajemos juntos</a>
         <button class="boton linea" type="button" id="ver-showreel" hidden>Ver showreel</button>
       </div>
-      <p class="laureles"><span><b>Hojeos</b> (2021), guion y dirección de sonido: Fenacies de Oro y mejor ficción universitaria nacional. Premiado en Ponte los Cortos, Puerto Rico. <a href="#obra" data-abrir="hojeos">Ver la ficha</a></span></p>
+      <p class="laureles"><span><b>Hojeos</b> (2021), guion y dirección de sonido: Fenacies de Oro y mejor ficción universitaria nacional. Premiado en Ponte los Cortos, Puerto Rico. <a href="obra/hojeos/">Ver la obra</a></span></p>
     </div>
     <div class="pagina" role="group" aria-label="Escena de presentación, en formato de guion">
       <span class="num" aria-hidden="true">1.</span>
@@ -429,49 +429,49 @@
   <div class="envoltura">
     <p class="slug">INT. SALA DE PROYECCIÓN – NOCHE</p>
     <h2 class="titulo">Obra realizada</h2>
-    <p class="intro">Cortometrajes que escribí y llevé a la pantalla. Tocá un afiche para ver las imágenes.</p>
-    <div class="carteles">
-      <button class="cartel" data-corto="disonancia">
-        <div class="marco"><img src="img/disonancia-poster.jpg" alt="Afiche de Disonancia"></div>
-        <h3>Disonancia</h3><p>Cortometraje. <span class="ver">Ver ficha</span></p>
-      </button>
-      <button class="cartel" data-corto="hojeos">
-        <div class="marco"><img src="img/hojeos-poster.jpg" alt="Afiche de Hojeos"></div>
-        <h3>Hojeos</h3><p>Cortometraje premiado. <span class="ver">Ver ficha</span></p>
-      </button>
-      <button class="cartel" data-corto="pulseada">
-        <div class="marco"><img src="img/pulseada-poster.jpg" alt="Afiche de Pulseada"></div>
-        <h3>Pulseada</h3><p>Cortometraje. <span class="ver">Ver ficha</span></p>
-      </button>
-      <button class="cartel" data-corto="luna">
-        <div class="marco"><img src="img/luna-4.jpg" alt="Fotograma de Gracias, Luna" style="object-position:62% center"><div class="sin-afiche"><b>Gracias,<br>Luna</b></div></div>
-        <h3>Gracias, Luna</h3><p>Cortometraje. <span class="ver">Ver ficha</span></p>
-      </button>
-      <button class="cartel" data-corto="solapero">
-        <div class="marco"><img src="img/solapero-poster.jpg" alt="Afiche de Solapero"></div>
-        <h3>Solapero</h3><p>Cortometraje. <span class="ver">Ver ficha</span></p>
-      </button>
-    </div>
+    <p class="intro">Cortometrajes en los que trabajé en guion, dirección o sonido. Cada obra tiene su página con ficha, fotogramas y créditos.</p>
+    <!-- CATALOGO:INICIO (generado por herramientas/generar_obras.py; no editar a mano) -->
+    <article class="destacada" aria-labelledby="destacada-t">
+      <a class="destacada-afiche" href="obra/hojeos/" tabindex="-1" aria-hidden="true"><img src="img/hojeos-poster.jpg" alt="" width="990" height="1400" loading="lazy"></a>
+      <div class="destacada-texto">
+        <p class="destacada-rot">Obra destacada · Cortometraje de ficción · 2021</p>
+        <h3 class="destacada-titulo" id="destacada-t"><a href="obra/hojeos/">Hojeos</a></h3>
+        <p class="destacada-rol">Guion y dirección de sonido</p>
+        <ul class="destacada-premios" aria-label="Reconocimientos"><li><span class="anio">2022</span> <b>Mejor Cortometraje Nivel Super Senior, Categoría Internacional Liberty Communications</b> <span class="fest">Festival Ponte los Cortos, Puerto Rico</span></li><li><span class="anio">2021</span> <b>Fenacies de Oro</b> <span class="fest">Festival Nacional de Cine Estudiantil</span></li><li><span class="anio">2021</span> <b>Mejor cortometraje de ficción universitario nacional</b> <span class="fest">Festival Nacional de Cine Estudiantil</span></li></ul>
+        <p class="destacada-sinopsis">Una chica tímida e insegura se enamora a primera vista de un grafitero que entra a la cafetería donde trabaja. El chico se vuelve un cliente regular con el que ella interactúa de manera anónima, colgando dibujos en una cartelera del lugar. Ante el riesgo de no volver a verlo, ella deberá sobreponerse al miedo de revelar quién es detrás del tapabocas para que, finalmente, se conozcan.</p>
+        <a class="boton" href="obra/hojeos/">Ver la obra<span class="sr">: Hojeos</span></a>
+      </div>
+    </article>
+    <h3 class="cartelera-t">También en cartelera</h3>
+    <ul class="carteles">
+      <li><a class="cartel" href="obra/gracias-luna/">
+        <span class="marco"><img src="img/luna-4.jpg" alt="" width="1400" height="786" style="object-position:62% center" loading="lazy"><span class="sin-afiche" aria-hidden="true"><b>Gracias, Luna</b></span></span>
+        <span class="cartel-anio">2023</span>
+        <h4>Gracias, Luna</h4>
+        <p>Cortometraje. Dirección. <span class="ver" aria-hidden="true">Ver la obra →</span></p>
+      </a></li>
+      <li><a class="cartel" href="obra/pulseada/">
+        <span class="marco"><img src="img/pulseada-poster.jpg" alt="" width="990" height="1400" loading="lazy"></span>
+        <span class="cartel-anio">2020</span>
+        <h4>Pulseada</h4>
+        <p>Cortometraje experimental. Dirección. <span class="ver" aria-hidden="true">Ver la obra →</span></p>
+      </a></li>
+      <li><a class="cartel" href="obra/disonancia/">
+        <span class="marco"><img src="img/disonancia-poster.jpg" alt="" width="990" height="1400" loading="lazy"></span>
+        <span class="cartel-anio">2020</span>
+        <h4>Disonancia</h4>
+        <p>Cortometraje de ficción. Guion. <span class="ver" aria-hidden="true">Ver la obra →</span></p>
+      </a></li>
+      <li><a class="cartel" href="obra/solapero/">
+        <span class="marco"><img src="img/solapero-poster.jpg" alt="" width="1009" height="1400" loading="lazy"></span>
+        <span class="cartel-anio">2020</span>
+        <h4>Solapero</h4>
+        <p>Cortometraje de ficción. Guion. <span class="ver" aria-hidden="true">Ver la obra →</span></p>
+      </a></li>
+    </ul>
+    <!-- CATALOGO:FIN -->
   </div>
 </section>
-
-<!-- Ficha del corto -->
-<div class="ficha" id="ficha" role="dialog" aria-modal="true" aria-labelledby="ficha-titulo">
-  <div class="caja">
-    <button class="cerrar" id="cerrar">Cerrar</button>
-    <p class="slug">FICHA TÉCNICA</p>
-    <h3 id="ficha-titulo"></h3>
-    <p class="datos" id="ficha-datos"></p>
-    <div class="pantalla"><img id="ficha-img" alt=""></div>
-    <div class="miniaturas" id="ficha-mini"></div>
-    <div class="ficha-texto">
-      <p class="sinopsis" id="ficha-sinopsis"></p>
-      <p class="nota-ficha" id="ficha-nota"></p>
-      <ul class="premios ficha-premios" id="ficha-premios"></ul>
-      <p id="ficha-enlace"></p>
-    </div>
-  </div>
-</div>
 
 <!-- EN DESARROLLO -->
 <section class="seccion" id="desarrollo">
@@ -683,54 +683,6 @@
     setTimeout(escribir, 450);
   }
 
-  // Fichas de los cortos
-  const cortos = {
-    disonancia: { titulo: 'Disonancia', datos: 'Cortometraje de ficción, 2020. Guion: Gonzalo Palomeque.',
-      sinopsis: 'Una chica impulsiva firma un acuerdo con una productora musical para que represente el dúo que tiene con su novio, aun sabiendo que él no estaba de acuerdo. Intentará recomponer su relación, al mismo tiempo que intenta cumplir con las exigencias del contrato. Finalmente, se dará cuenta de que fue un error firmar.',
-      nota: 'Realizado para la materia Producción Cinematográfica.',
-      fotos: ['disonancia-1','disonancia-2','disonancia-3','disonancia-4'] },
-    hojeos: { titulo: 'Hojeos', datos: 'Cortometraje de ficción, 2021. Guion y dirección de sonido: Gonzalo Palomeque.',
-      sinopsis: 'Una chica tímida e insegura se enamora a primera vista de un grafitero que entra a la cafetería donde trabaja. El chico se vuelve un cliente regular con el que ella interactúa de manera anónima, colgando dibujos en una cartelera del lugar. Ante el riesgo de no volver a verlo, ella deberá sobreponerse al miedo de revelar quién es detrás del tapabocas para que, finalmente, se conozcan.',
-      premios: ['Fenacies de Oro 2021, Festival Nacional de Cine Estudiantil.', 'Mejor cortometraje de ficción universitario nacional 2021, Fenacies.', 'Mejor Cortometraje Nivel Super Senior, Categoría Internacional Liberty Communications, Festival Ponte los Cortos (Puerto Rico), 2022.'],
-      fotos: ['hojeos-1','hojeos-2','hojeos-3','hojeos-4'] },
-    pulseada: { titulo: 'Pulseada', datos: 'Cortometraje experimental, 2020. Dirección: Gonzalo Palomeque.',
-      sinopsis: 'Una joven atormentada por los recuerdos de su pasado de adicción lucha por tomar el control de su vida y de su mente.',
-      nota: 'Realizado para la materia Realización Cinematográfica.',
-      fotos: ['pulseada-1','pulseada-2','pulseada-3','pulseada-4'] },
-    luna: { titulo: 'Gracias, Luna', datos: 'Cortometraje, 2023. Dirección: Gonzalo Palomeque.',
-      sinopsis: 'Dos hermanos compiten en una misma audición de teatro por el mismo personaje. Juan, el hermano mayor, después de hacerle daño a su hermano menor, Manuel, reconoce que el problema es su madre. Disfruta de jugar con su hermano y de cuidarlo.', nota: '',
-      fotos: ['luna-1','luna-2','luna-3','luna-4'] },
-    solapero: { titulo: 'Solapero', datos: 'Cortometraje de ficción, 2020. Guion: Gonzalo Palomeque.',
-      sinopsis: 'En un rodaje estudiantil, un sonidista entrometido se desubica: mete la caña en el encuadre, trata de ayudar al actor con su papel e interrumpe el video village, hasta que saca de quicio a la directora. Ella le asigna un rol menor en el rodaje.',
-      nota: 'Realizado para la materia Producción Cinematográfica.',
-      fotos: ['solapero-1','solapero-2','solapero-3','solapero-4'] }
-  };
-  const ficha = document.getElementById('ficha'), fImg = document.getElementById('ficha-img'), fMini = document.getElementById('ficha-mini');
-  let disparador = null;
-  function mostrar(foto, titulo) {
-    fImg.src = 'img/' + foto + '.jpg'; fImg.alt = 'Imagen de ' + titulo;
-    fMini.querySelectorAll('button').forEach(b => b.setAttribute('aria-current', b.dataset.foto === foto));
-  }
-  document.querySelectorAll('.cartel').forEach(c => c.addEventListener('click', () => {
-    const d = cortos[c.dataset.corto]; disparador = c;
-    document.getElementById('ficha-titulo').textContent = d.titulo;
-    document.getElementById('ficha-datos').textContent = d.datos;
-    document.getElementById('ficha-sinopsis').innerHTML = d.pendiente ? '<span class="pendiente">Para completar: sinopsis.</span>' : d.sinopsis;
-    document.getElementById('ficha-nota').textContent = d.nota || '';
-    document.getElementById('ficha-premios').innerHTML = (d.premios || []).map(p => `<li>${p}</li>`).join('');
-    document.getElementById('ficha-enlace').innerHTML = d.enlace ? `<a class="boton" href="${d.enlace}" target="_blank" rel="noopener">Ver el cortometraje</a>` : '';
-    fMini.innerHTML = d.fotos.length > 1 ? d.fotos.map(f => `<button data-foto="${f}" aria-label="Ver imagen"><img src="img/${f}.jpg" alt=""></button>`).join('') : '';
-    fMini.querySelectorAll('button').forEach(b => b.addEventListener('click', () => mostrar(b.dataset.foto, d.titulo)));
-    mostrar(d.fotos[0], d.titulo);
-    ficha.classList.add('abierta'); document.body.style.overflow = 'hidden';
-    document.getElementById('cerrar').focus();
-  }));
-  function cerrarFicha() { ficha.classList.remove('abierta'); document.body.style.overflow = ''; if (disparador) disparador.focus(); }
-  document.getElementById('cerrar').addEventListener('click', cerrarFicha);
-  ficha.addEventListener('click', e => { if (e.target === ficha) cerrarFicha(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && ficha.classList.contains('abierta')) cerrarFicha(); });
-
-
   // ===== Qué estuve descubriendo (los datos están en descubrimientos.js) =====
   const descubrimientos = window.DESCUBRIMIENTOS || [];
   const emojis = { 5: ['🎖️','Obra maestra'], 4: ['👍','Está buena'], 3: ['😅','Meh'], 2: ['👎','Mala'], 1: ['💀','Pésima'] };
@@ -794,12 +746,6 @@
       const b = barraMeses.querySelector(`[data-mes="${a.dataset.mes}"]`); if (b) b.click();
     });
   })();
-
-  // ===== Botón "Ver la ficha" de Hojeos en la portada =====
-  document.querySelectorAll('[data-abrir]').forEach(a => a.addEventListener('click', e => {
-    const c = document.querySelector(`.cartel[data-corto="${a.dataset.abrir}"]`);
-    if (c) { e.preventDefault(); c.click(); }
-  }));
 
   // ===== Showreel: solo si hay video cargado =====
   (function () {
