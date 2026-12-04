@@ -1,0 +1,17 @@
+{
+  "_instrucciones": [
+    "Configuración de «Fuera de guion». Los registros y las reseñas NO van acá: siguen en descubrimientos.js.",
+    "Después de editar este archivo o descubrimientos.js, ejecutá: python3 herramientas/generar_fuera_de_guion.py",
+    "Cada obra se identifica por categoría y número, tal como en descubrimientos.js: 'cine-75', 'musica-56', 'comics-20', 'juegos-3', 'series-4', 'libros-2'.",
+    "destacada: identificador de la reseña destacada de la portada. Si queda vacío, se usa la reseña más reciente.",
+    "favoritos: lista de identificadores que vos elegiste. Si está vacía, la sección de favoritos no aparece.",
+    "portadas: { \"cine-75\": { \"src\": \"img/fuera-de-guion/cine-75.jpg\", \"alt\": \"Afiche de Chinatown\" } }",
+    "  src puede ser una imagen del repositorio o una dirección https de un sitio incluido en dominios_autorizados.",
+    "  Si falta la portada (o la imagen no carga), se muestra un marcador tipográfico.",
+    "dominios_autorizados: sitios desde los que aceptás enlazar imágenes, ej.: [\"upload.wikimedia.org\"]."
+  ],
+  "destacada": "",
+  "favoritos": [],
+  "dominios_autorizados": [],
+  "portadas": {}
+}

@@ -67,7 +67,7 @@ def cabeza_comun(base, hojas, ver):
 def cabecera(base, activo):
     """Barra de navegación igual a la de la portada. `activo` es el ancla de la sección actual."""
     items = [("obra", "Obra"), ("desarrollo", "En desarrollo"), ("juegos", "Xunniverse"),
-             ("servicios", "Servicios"), ("descubriendo", "Descubriendo"), ("sobre-mi", "Sobre mí")]
+             ("servicios", "Servicios"), ("descubriendo", "Fuera de guion"), ("sobre-mi", "Sobre mí")]
     lis = "\n".join(
         f'        <li><a href="{base}#{a}"{" aria-current=\"true\"" if a == activo else ""}>{t}</a></li>'
         for a, t in items)
@@ -138,17 +138,18 @@ def compartir(url, titulo):
 
 
 def escribir_sitemap():
-    """Sitemap con la portada, las obras y los proyectos."""
+    """Sitemap con la portada y todas las páginas generadas (sin las de redirección)."""
     urls = [f"{SITIO}/"]
-    for archivo, carpeta in (("datos/cortos.json", "obra"), ("datos/proyectos.json", "proyectos")):
-        ruta = RAIZ / archivo
-        if ruta.exists():
-            datos = json.loads(ruta.read_text(encoding="utf-8"))
-            urls += [f"{SITIO}/{carpeta}/{s}/" for s in datos["orden"]]
+    for carpeta in ("obra", "proyectos", "fuera-de-guion"):
+        for pagina in sorted((RAIZ / carpeta).glob("**/index.html")):
+            if 'name="robots" content="noindex"' in pagina.read_text(encoding="utf-8"):
+                continue
+            ruta = pagina.parent.relative_to(RAIZ).as_posix()
+            urls.append(f"{SITIO}/{ruta}/")
     urls.append(f"{SITIO}/xunniverse/")
     mapa = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     mapa += [f"  <url><loc>{u}</loc></url>" for u in urls]
     mapa.append("</urlset>\n")
     (RAIZ / "sitemap.xml").write_text("\n".join(mapa), encoding="utf-8")
-    print("escrito sitemap.xml")
+    print(f"escrito sitemap.xml ({len(urls)} direcciones)")

@@ -298,6 +298,9 @@
   .guia b{display:block;color:var(--hueso);font-weight:800;font-size:15px}
   .guia li{min-width:0;overflow-wrap:anywhere}
   @media (max-width:880px){.guia{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .fdg-accesos{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:0 0 34px}
+  .abrir-resena{margin-top:14px}
+  .abrir-resena a{font:700 14px var(--guion);color:var(--rojo-texto)}
   .filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
   .filtros button{font:600 14px var(--sans);background:transparent;color:var(--hueso);border:1px solid #555;padding:8px 16px;cursor:pointer}
   .filtros button[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo);color:#fff}
@@ -370,7 +373,7 @@
         <li><a href="#desarrollo">En desarrollo</a></li>
         <li><a href="#juegos">Xunniverse</a></li>
         <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#descubriendo">Descubriendo</a></li>
+        <li><a href="#descubriendo">Fuera de guion</a></li>
         <li><a href="#sobre-mi">Sobre mí</a></li>
         <li><a class="menu-cta" href="#contacto">Contacto</a></li>
         <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
@@ -585,8 +588,13 @@
 <section class="seccion descubriendo" id="descubriendo">
   <div class="envoltura">
     <p class="slug">INT. BUTACA – MADRUGADA</p>
-    <h2 class="titulo">Qué estuve descubriendo</h2>
+    <h2 class="titulo">Fuera de guion</h2>
     <p class="intro">Lo que vi, leí y escuché cada mes, con mi valoración.</p>
+    <ul class="fdg-accesos">
+      <li><a class="boton" href="fuera-de-guion/">Entrar a Fuera de guion</a></li>
+      <li><a class="boton linea" href="fuera-de-guion/catalogo/">Catálogo completo</a></li>
+      <li><a class="boton linea" href="fuera-de-guion/obras-maestras/">Obras maestras</a></li>
+    </ul>
     <ul class="guia" aria-label="Guía de recomendación">
       <li><span class="emo">🎖️</span><b>Obra maestra</b>Me encanta, la recontrarrecomiendo.</li>
       <li><span class="emo">👍</span><b>Está buena</b>Funciona y te animo a verla.</li>
@@ -656,6 +664,7 @@
 </footer>
 
 <script src="descubrimientos.js?v=202611271420"></script>
+<script src="fuera-de-guion/rutas.js?v=1ad10752"></script>
 <script>
   document.documentElement.classList.add('js');
   const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -724,6 +733,9 @@
   const emojis = { 5: ['🎖️','Obra maestra'], 4: ['👍','Está buena'], 3: ['😅','Meh'], 2: ['👎','Mala'], 1: ['💀','Pésima'] };
   const lista = document.getElementById('lista-descubrimientos');
   const esc = t => String(t).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  // Dirección de la página de cada reseña (fuera-de-guion/rutas.js, generado por herramientas/generar_fuera_de_guion.py)
+  const SLUG_TIPO = { 'Cine': 'cine', 'Series': 'series', 'Música': 'musica', 'Juegos': 'juegos', 'Cómics': 'comics', 'Libros': 'libros' };
+  const rutaResena = i => { const s = (window.FDG_RUTAS || {})[`${SLUG_TIPO[i.tipo]}-${i.n}`]; return s ? `fuera-de-guion/resenas/${s}/` : ''; };
   const coincide = (i, f) => f === 'todo' || i.tipo === f || (f === 'Lectura' && (i.tipo === 'Cómics' || i.tipo === 'Libros'));
   let mesActual = 0, filtroActual = 'todo';
   const barraMeses = document.getElementById('meses');
@@ -743,7 +755,7 @@
       const nota = e ? `<span class="nota" role="img" aria-label="${e[1]}" title="${e[1]}">${e[0]}</span>` : `<span class="nota sin">Sin valorar</span>`;
       const meta = [i.autor, i.anio].filter(Boolean).map(esc).join(', ');
       const resena = (i.texto && i.texto.length)
-        ? `<details><summary>Leer reseña</summary>${i.texto.map(p => `<p>${esc(p)}</p>`).join('')}</details>` : '';
+        ? `<details><summary>Leer reseña</summary>${i.texto.map(p => `<p>${esc(p)}</p>`).join('')}${rutaResena(i) ? `<p class="abrir-resena"><a href="${rutaResena(i)}">Abrir la reseña en su página<span class="sr">: ${esc(i.titulo)}</span> →</a></p>` : ''}</details>` : '';
       return `<li class="item">${nota}<div><p class="tipo">${esc(i.tipo)}${i.n ? ` <span class="num-item">#${i.n}</span>` : ''}</p><h3>${esc(i.titulo)}</h3>${meta ? `<p class="meta">${meta}</p>` : ''}${resena}</div></li>`;
     }).join('') + '</ul>' : `<p class="vacio">En ${esc(m.mes.toLowerCase())} no hay nada de este tipo.</p>`;
   }
@@ -768,7 +780,7 @@
     }
     for (let k = 0; k < descubrimientos.length && items.length < 4; k++) {
       const r = [...descubrimientos[k].items].reverse().find(i => i.texto && i.texto.length);
-      if (r) { items.push({ k: 'Última reseña', f: descubrimientos[k].mes, t: r.titulo, m: [r.autor, r.anio].filter(Boolean).join(', '), nota: r.nota, mes: k }); break; }
+      if (r) { const ruta = rutaResena(r); items.push({ k: 'Última reseña', f: descubrimientos[k].mes, t: r.titulo, m: [r.autor, r.anio].filter(Boolean).join(', '), nota: r.nota, mes: ruta ? null : k, href: ruta || null }); break; }
     }
     if (!items.length) return;
     ul.innerHTML = items.slice(0, 4).map(n => {
