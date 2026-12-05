@@ -45,14 +45,16 @@ jobs:
 
       - name: Generar el cuaderno
         run: |
+          python3 herramientas/proteccion.py verificar   # se detiene si alguien editó a mano una página generada
           python3 herramientas/generar_cuaderno.py
           python3 herramientas/optimizar_imagenes.py cuaderno
           python3 herramientas/seo.py
+          python3 herramientas/proteccion.py registrar   # huellas de lo generado (ver herramientas/proteccion.py)
 
       - name: Guardar el HTML generado
         id: guardar
         run: |
-          git add cuaderno sitemap.xml img/cuaderno/og.jpg img/opt
+          git add cuaderno sitemap.xml img/cuaderno/og.jpg img/opt herramientas/huellas_generadas.json
           if git diff --cached --quiet; then
             echo "No hay cambios en el HTML del cuaderno."
             exit 0

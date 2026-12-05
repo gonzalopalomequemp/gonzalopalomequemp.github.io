@@ -23,10 +23,12 @@ import sys
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from comun import CARPETAS_FUERA_DEL_SITIO  # noqa: E402
 OPT = RAIZ / "img" / "opt"
 ANCHOS = (320, 640, 1024, 1600)
 CALIDAD = 75
-EXCLUIR = {"xunniverse", ".git", "node_modules", "herramientas", "img", "fuentes", "cuaderno-vista-previa"}
+EXCLUIR = {"xunniverse", ".git", "node_modules", "herramientas", "img", "fuentes", "cuaderno-vista-previa"} | CARPETAS_FUERA_DEL_SITIO
 RE_PICTURE = re.compile(r"<picture\b.*?</picture>", re.S | re.I)
 RE_IMG = re.compile(r"<img\b[^>]*>", re.I)
 
@@ -156,4 +158,7 @@ def main(argv=None):
 
 
 if __name__ == "__main__":
+    import proteccion  # no pisar ediciones manuales en archivos generados
+    proteccion.exigir(sys.argv)
     main()
+    proteccion.registrar()

@@ -17,9 +17,9 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from comun import AUTOR, RAIZ, SITIO, cabecera, cabeza_comun, pie, version  # noqa: E402
+from comun import AUTOR, CARPETAS_FUERA_DEL_SITIO, RAIZ, SITIO, cabecera, cabeza_comun, pie, version  # noqa: E402
 
-EXCLUIR = {"xunniverse", ".git", "node_modules", "herramientas", "img", "fuentes", "cuaderno-vista-previa", "docs"}
+EXCLUIR = {"xunniverse", ".git", "node_modules", "herramientas", "img", "fuentes", "cuaderno-vista-previa", "docs"} | CARPETAS_FUERA_DEL_SITIO
 
 
 def ld_script(ident, datos):
@@ -178,4 +178,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import proteccion  # no pisar ediciones manuales en archivos generados
+    proteccion.exigir(sys.argv)
     main()
+    proteccion.registrar()

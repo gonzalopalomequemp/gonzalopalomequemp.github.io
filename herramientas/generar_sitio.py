@@ -17,6 +17,9 @@ Hace, en orden:
   8. datos estructurados del sitio, migas de pan y 404.html (seo.py)
   9. sitemap.xml y las versiones (?v=) de los CSS y JS que carga index.html
 
+Si detecta que alguien editó a mano un archivo generado, se detiene sin tocar nada
+(ver herramientas/proteccion.py; para descartar esas ediciones: --forzar).
+
 No toca xunniverse/. Solo usa la biblioteca estándar de Python (Pillow es opcional:
 sirve para crear imágenes para compartir de proyectos nuevos).
 """
@@ -25,6 +28,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comun  # noqa: E402
+import proteccion  # noqa: E402
 import generar_cuaderno  # noqa: E402
 import generar_fuera_de_guion  # noqa: E402
 import generar_laboratorio  # noqa: E402
@@ -37,6 +41,7 @@ import optimizar_imagenes  # noqa: E402
 import seo  # noqa: E402
 
 if __name__ == "__main__":
+    proteccion.exigir(sys.argv)  # se detiene si alguien editó a mano un archivo generado
     for nombre, modulo in (("Obra", generar_obras), ("En desarrollo", generar_proyectos),
                            ("Fuera de guion", generar_fuera_de_guion), ("Universo Xunniverse", generar_universo), ("Cuaderno de guionista", generar_cuaderno),
                            ("Laboratorio creativo", generar_laboratorio)):
@@ -51,4 +56,5 @@ if __name__ == "__main__":
     seo.main()
     comun.actualizar_versiones_portada()
     comun.escribir_sitemap()
+    proteccion.registrar()
     print("\nListo. Revisá los cambios y publicalos con commit y push.")

@@ -1,3 +1,6 @@
 __pycache__/
 # Vista previa local del Cuaderno (python3 herramientas/generar_cuaderno.py --vista-previa)
 cuaderno-vista-previa/
+
+# Copias de ediciones manuales que generar_sitio.py --forzar guarda antes de sobrescribir
+ediciones-manuales-respaldo/

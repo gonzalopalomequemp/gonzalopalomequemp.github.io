@@ -85,6 +85,17 @@ y se publica. Nunca hace falta editar a mano lo que está dentro de `obra/`, `pr
 
 > En Windows, si `python3` no funciona, probá `py herramientas/generar_sitio.py`. Python se descarga de <https://www.python.org/>.
 
+## Qué se genera y qué se edita a mano
+
+| Se edita a mano | Se genera (no editar: el cambio se perdería) |
+|---|---|
+| `datos/*.json`, `datos/portada.js`, `datos/universo/*.json` | Todo lo que hay en `obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `laboratorio/`, `sobre-mi/` y `en/` |
+| `descubrimientos.js` | `404.html` y `sitemap.xml` |
+| `contenido/cuaderno/articulos/*.md` | Los bloques de `index.html` entre `<!-- NOMBRE:INICIO … -->` y `<!-- NOMBRE:FIN -->` (catálogo, proyectos, servicios, sobre mí, contacto) |
+| `css/`, `js/`, `index.html` fuera de esos bloques | `img/opt/` (versiones WebP) y `herramientas/huellas_generadas.json` |
+
+Las páginas generadas empiezan con un comentario que lo recuerda. **Protección contra pisar cambios:** cada generación guarda una huella de todo lo generado (`herramientas/huellas_generadas.json`). Si después alguien edita a mano uno de esos archivos, `generar_sitio.py` (y cada `generar_*.py`) **se detiene sin tocar nada** y lista los archivos afectados. Pasá el cambio a los datos y descartá la edición manual, o ejecutá `python3 herramientas/generar_sitio.py --forzar`, que guarda una copia de lo editado en `ediciones-manuales-respaldo/` (no se sube) y regenera. Para revisar sin generar: `python3 herramientas/proteccion.py verificar`.
+
 ---
 
 ## Cómo actualizar

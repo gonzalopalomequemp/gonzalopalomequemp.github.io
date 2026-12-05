@@ -152,10 +152,15 @@ def compartir(url, titulo):
             f'<span class="estado" id="estado-compartir" role="status" aria-live="polite"></span>')
 
 
+# Carpetas que existen en la computadora de trabajo pero no son páginas del sitio:
+# no entran en el sitemap ni las procesan seo.py ni optimizar_imagenes.py.
+CARPETAS_FUERA_DEL_SITIO = {"cuaderno-vista-previa", "ediciones-manuales-respaldo", "pruebas", "node_modules", "docs"}
+
+
 def escribir_sitemap():
     """Sitemap con la portada y todas las páginas generadas (sin las de redirección)."""
     urls = [f"{SITIO}/"]
-    excluidas = {"xunniverse", "herramientas", "datos", "css", "js", "img", ".git"}
+    excluidas = {"xunniverse", "herramientas", "datos", "css", "js", "img", ".git"} | CARPETAS_FUERA_DEL_SITIO
     for pagina in sorted(RAIZ.glob("*/**/index.html")):
         if pagina.relative_to(RAIZ).parts[0] in excluidas:
             continue

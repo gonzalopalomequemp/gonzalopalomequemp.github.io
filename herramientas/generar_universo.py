@@ -1021,4 +1021,7 @@ def main():
 
 
 if __name__ == "__main__":
+    import proteccion  # no pisar ediciones manuales en archivos generados
+    proteccion.exigir(sys.argv)
     main()
+    proteccion.registrar()
