@@ -1,0 +1,122 @@
+/* =========================================================
+   Laboratorio creativo (laboratorio/). Herramientas de escritura.
+   Requiere variables.css, base.css y componentes.css.
+   1. Cabecera, tarjetas y aviso de almacenamiento
+   2. Controles comunes
+   3. Generador de ideas
+   4. Constructor de personajes
+   5. Organizador de escaletas
+   ========================================================= */
+
+/* ---------- 1. Cabecera, tarjetas y aviso ---------- */
+.lab-cab{padding-top:var(--bloque);padding-bottom:32px}
+.lab-cab .volver{padding:0 0 22px}
+.lab-cab .titulo{font-size:clamp(32px,min(9vw,5vw + 14px),72px)}
+.lab-portada{padding-bottom:var(--bloque);display:grid;gap:44px}
+.lab-tarjetas{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;counter-reset:esc}
+.lab-tarjeta{position:relative;height:100%;background:var(--hueso);color:var(--tinta);box-shadow:var(--sombra-hoja);padding:26px 26px 30px;display:grid;gap:10px;align-content:start}
+.lab-tarjeta:hover{box-shadow:10px 10px 0 var(--rojo-osc)}
+.lab-num{font:700 var(--fs-chico) var(--guion);color:var(--rojo-osc)}
+.lab-tarjeta h2{font-weight:900;text-transform:uppercase;font-size:clamp(22px,1.4vw + 14px,28px);line-height:1.05;letter-spacing:-.02em}
+.lab-tarjeta h2 a{text-decoration:none;color:var(--tinta)}
+.lab-tarjeta h2 a::after{content:"";position:absolute;inset:0}
+.lab-tarjeta h2 a:focus-visible{outline:none}
+.lab-tarjeta:has(a:focus-visible){outline:3px solid var(--hueso);outline-offset:6px}
+.lab-tarjeta p:last-child{color:var(--tinta-suave);font-size:var(--fs-medio)}
+.lab-aviso{border-left:3px solid var(--rojo);background:var(--carbon);padding:14px 18px;font-size:var(--fs-chico);color:var(--texto-suave);max-width:78ch;margin-top:48px}
+.lab-aviso b{color:var(--hueso)}
+.lab-aviso-estado:empty{display:none}
+.lab-aviso-estado{margin-top:8px;color:var(--rojo-texto);font-weight:700}
+
+/* ---------- 2. Controles comunes ---------- */
+.lab-herr{padding-bottom:var(--bloque)}
+.lab-campo{display:grid;gap:6px;min-width:0}
+.lab-campo label,.lab-slot label{font:700 12px var(--guion);text-transform:uppercase;letter-spacing:.04em;color:var(--texto-suave)}
+.lab-herr input:not([type=file]),.lab-herr select,.lab-herr textarea{width:100%;min-height:46px;background:#000;color:var(--hueso);border:1px solid var(--borde-fuerte);font:500 var(--fs-medio)/1.5 var(--sans);padding:9px 12px;border-radius:0}
+.lab-herr textarea{resize:vertical}
+.lab-herr :is(input,select,textarea):hover{border-color:var(--hueso)}
+.lab-ayuda{font:400 var(--fs-mini)/1.45 var(--guion);color:var(--gris);margin-top:-2px}
+.lab-mini{min-height:36px;min-width:36px;padding:4px 12px;background:transparent;color:var(--hueso);border:1px solid var(--borde-fuerte);font:700 var(--fs-mini) var(--sans);cursor:pointer}
+.lab-mini:hover:not([disabled]){border-color:var(--hueso);background:var(--carbon)}
+.lab-mini[aria-pressed="true"]{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.lab-mini[disabled]{opacity:.35;cursor:default}
+.lab-peligro:hover:not([disabled]){border-color:var(--rojo-texto);color:var(--rojo-texto)}
+.boton.lab-peligro:hover{background:transparent}
+.lab-export{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.lab-vacio{font:400 var(--fs-chico) var(--guion);color:var(--gris);margin-top:10px}
+.lab-meta{font:400 var(--fs-mini) var(--guion);color:var(--gris)}
+.lab-rot{font:700 var(--fs-chico) var(--guion);text-transform:uppercase;color:var(--rojo-osc)}
+/* la «hoja de guion» del sitio, para los resultados */
+.lab-hoja{background:var(--hueso);color:var(--tinta);box-shadow:var(--sombra-hoja);padding:clamp(18px,3vw,32px);display:grid;gap:14px}
+.lab-hoja textarea,.lab-hoja input,.lab-hoja select{background:#fff!important;color:var(--tinta)!important;border:2px solid var(--tinta-suave)!important}
+.lab-hoja .lab-campo label{color:var(--tinta)}
+.lab-hoja .boton.linea{color:var(--tinta);border-color:var(--tinta)}
+.lab-hoja .boton.linea:hover{background:var(--tinta);color:#fff}
+.lab-hoja .boton:not(.linea):hover{color:var(--tinta)}
+.lab-hoja .estado{color:var(--tinta-suave)}
+.lab-hoja .lab-mini{color:var(--tinta);border-color:var(--tinta-suave)}
+.lab-hoja :focus-visible{outline-color:var(--rojo-osc)}
+
+/* ---------- 3. Generador de ideas ---------- */
+.lab-ideas{display:grid;gap:8px}
+.lab-slots{border:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 28px}
+.lab-slots legend{font:700 var(--fs-chico) var(--guion);text-transform:uppercase;color:var(--rojo-texto);margin-bottom:6px}
+.lab-slots .lab-ayuda{grid-column:1/-1}
+.lab-slot{display:grid;gap:6px;padding-top:12px;border-top:1px solid var(--linea)}
+.lab-slot-acc{display:flex;gap:8px}
+.lab-ideas + .lab-hoja{margin-top:28px}
+.lab-hoja #idea-txt{font:400 clamp(18px,1vw + 13px,22px)/1.5 var(--guion)}
+.lab-guardadas{margin-top:var(--bloque)}
+.lab-lista-ideas{list-style:none;display:grid;gap:0;border-top:1px solid var(--linea);counter-reset:idea}
+.lab-lista-ideas li{padding:16px 0 14px 44px;border-bottom:1px solid var(--linea);position:relative;counter-increment:idea;display:grid;gap:4px}
+.lab-lista-ideas li::before{content:counter(idea) ".";position:absolute;left:0;top:16px;font:700 var(--fs-chico) var(--guion);color:var(--rojo-texto)}
+.lab-lista-ideas p:first-child{color:var(--texto-alto);max-width:72ch}
+.lab-item-acc{display:flex;gap:8px;margin-top:4px}
+@media (max-width:700px){.lab-slots{grid-template-columns:1fr}}
+
+/* ---------- 4. Constructor de personajes ---------- */
+.lab-dos{display:grid;grid-template-columns:minmax(220px,.42fr) minmax(0,1fr);gap:48px;align-items:start}
+.lab-lateral{position:sticky;top:calc(var(--barra) + 16px)}
+.lab-lateral .bloque-t{margin-bottom:16px}
+.lab-elenco{list-style:none;display:grid;gap:6px}
+.lab-elenco-btn{width:100%;text-align:left;min-height:var(--toque);padding:10px 12px;background:transparent;color:var(--hueso);border:1px solid var(--linea);cursor:pointer;display:grid;gap:2px}
+.lab-elenco-btn b{font-weight:700;overflow-wrap:anywhere}
+.lab-elenco-btn span{font:400 12px var(--guion);color:var(--gris)}
+.lab-elenco-btn span:empty{display:none}
+.lab-elenco-btn:hover{border-color:var(--hueso)}
+.lab-elenco-btn[aria-current]{border-color:var(--rojo);background:var(--carbon);box-shadow:inset 4px 0 0 var(--rojo)}
+.lab-lateral .lab-export{flex-direction:column;align-items:stretch}
+.lab-ficha{display:grid;gap:22px}
+.lab-ficha-cab{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;align-items:baseline;border-bottom:2px solid var(--rojo);padding-bottom:10px}
+.lab-ficha .lab-rot{color:var(--rojo-texto);font-size:var(--fs-medio)}
+.lab-evolucion{border:1px solid var(--linea);padding:18px;display:grid;gap:18px}
+.lab-evolucion legend{font:700 var(--fs-chico) var(--guion);text-transform:uppercase;color:var(--rojo-texto);padding:0 8px}
+@media (max-width:860px){.lab-dos{grid-template-columns:1fr}.lab-lateral{position:static}.lab-lateral .lab-export{flex-direction:row}}
+
+/* ---------- 5. Organizador de escaletas ---------- */
+.lab-proyecto{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto;gap:16px;align-items:end;padding-bottom:22px;border-bottom:2px solid var(--rojo)}
+.lab-proyecto .acciones{margin-top:0}
+.lab-resumen{font:700 var(--fs-chico) var(--guion);color:var(--texto-suave);margin:18px 0 10px;min-height:1.5em;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.lab-escenas{list-style:none;display:grid;gap:12px}
+.lab-escena{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:14px;padding:16px 14px;border:1px solid var(--linea);background:var(--carbon);align-items:start}
+.lab-escena[draggable="true"]{cursor:grab}
+.lab-escena.arrastrando{opacity:.45}
+.lab-escena.sobre{border-color:var(--rojo);box-shadow:0 -3px 0 var(--rojo)}
+/* número de escena como en el margen de un guion */
+.lab-esc-num{font:700 var(--fs-medio) var(--guion);color:var(--rojo-texto);text-align:right}
+.lab-esc-num::after{content:"."}
+.lab-esc-cuerpo{display:grid;gap:6px;min-width:0}
+.lab-esc-enc{font:700 var(--fs-medio)/1.4 var(--guion);text-transform:uppercase;color:var(--hueso);overflow-wrap:anywhere}
+.lab-esc-cuerpo p{color:var(--texto-alto);font-size:var(--fs-medio);max-width:72ch;white-space:pre-line}
+.lab-notas{font-style:italic;color:var(--texto-bajo)!important}
+.lab-esc-acc{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;max-width:220px}
+.lab-esc-edicion{display:grid;gap:14px}
+.lab-encabezado{display:grid;grid-template-columns:130px minmax(0,1fr) 170px;gap:12px}
+.lab-dos-campos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.lab-nueva{margin-top:32px}
+@media (max-width:760px){
+  .lab-proyecto{grid-template-columns:1fr}
+  .lab-escena{grid-template-columns:34px minmax(0,1fr)}
+  .lab-esc-acc{grid-column:1/-1;justify-content:flex-start;max-width:none}
+  .lab-encabezado,.lab-dos-campos{grid-template-columns:1fr}
+}

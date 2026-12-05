@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Organizador de escaletas · Laboratorio creativo</title>
+<meta name="description" content="Agregá, editá, eliminá y reordená escenas. La numeración y la duración estimada se actualizan solas.">
+<meta name="author" content="Gonzalo Palomeque">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/laboratorio/escaleta/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Gonzalo Palomeque">
+<meta property="og:title" content="Organizador de escaletas · Laboratorio creativo">
+<meta property="og:description" content="Agregá, editá, eliminá y reordená escenas. La numeración y la duración estimada se actualizan solas.">
+<meta property="og:url" content="https://gonzalopalomequemp.github.io/laboratorio/escaleta/">
+<meta property="og:image" content="https://gonzalopalomequemp.github.io/img/laboratorio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laboratorio creativo de Gonzalo Palomeque">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Organizador de escaletas",
+ "description": "Agregá, editá, eliminá y reordená escenas. La numeración y la duración estimada se actualizan solas.",
+ "url": "https://gonzalopalomequemp.github.io/laboratorio/escaleta/",
+ "applicationCategory": "DesignApplication",
+ "operatingSystem": "Cualquiera (navegador web)",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "UYU"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Gonzalo Palomeque",
+  "url": "https://gonzalopalomequemp.github.io/"
+ }
+}
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/variables.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/base.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/componentes.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/laboratorio.css?v=19beeb62">
+<script type="application/ld+json" id="ld-migas">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://gonzalopalomequemp.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Laboratorio creativo",
+   "item": "https://gonzalopalomequemp.github.io/laboratorio/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Organizador de escaletas",
+   "item": "https://gonzalopalomequemp.github.io/laboratorio/escaleta/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="envoltura barra-in">
+    <a class="firma" href="../../">Gonzalo <i>Palomeque</i></a>
+    <nav aria-label="Principal">
+      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+      <ul class="menu" id="menu">
+        <li><a href="../../#obra">Obra</a></li>
+        <li><a href="../../#desarrollo">En desarrollo</a></li>
+        <li><a href="../../#juegos">Xunniverse</a></li>
+        <li><a href="../../#servicios">Servicios</a></li>
+        <li><a href="../../#descubriendo">Fuera de guion</a></li>
+        <li><a href="../../cuaderno/">Cuaderno</a></li>
+        <li><a href="../../laboratorio/" aria-current="true">Laboratorio</a></li>
+        <li><a href="../../#sobre-mi">Sobre mí</a></li>
+        <li><a class="menu-cta" href="../../#contacto">Contacto</a></li>
+        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<header class="envoltura lab-cab">
+  <p class="volver"><a href="../">← Laboratorio creativo</a></p>
+  <p class="slug">ESC. 03</p>
+  <h1 class="titulo">Organizador de escaletas</h1>
+  <p class="intro junta">Agregá, editá, eliminá y reordená escenas. La numeración y la duración estimada se actualizan solas.</p>
+</header>
+<div class="envoltura lab-herr">
+  <noscript><p class="lab-aviso">Esta herramienta necesita JavaScript.</p></noscript>
+  <div class="lab-proyecto">
+    <div class="lab-campo"><label for="esc-sel">Escaleta</label><select id="esc-sel"></select></div>
+    <div class="lab-campo"><label for="esc-titulo">Título</label><input id="esc-titulo" autocomplete="off"></div>
+    <p class="acciones"><button class="boton linea chico" type="button" id="esc-nueva">Nueva escaleta</button> <button class="boton linea chico lab-peligro" type="button" id="esc-borrar">Eliminar escaleta</button></p>
+  </div>
+  <p class="lab-resumen" id="esc-resumen" role="status" aria-live="polite"></p>
+  <ol class="lab-escenas" id="esc-lista" aria-label="Escenas"></ol>
+  <p class="lab-vacio" id="esc-vacio">Todavía no hay escenas. Agregá la primera abajo.</p>
+  <form class="lab-hoja lab-nueva" id="esc-form" aria-labelledby="esc-form-t">
+    <h2 class="lab-rot" id="esc-form-t">Nueva escena</h2>
+    <div class="lab-encabezado">
+      <div class="lab-campo"><label for="n-tipo">Tipo</label><select id="n-tipo" name="tipo"><option>INT.</option><option>EXT.</option><option>INT./EXT.</option></select></div>
+      <div class="lab-campo lab-crece"><label for="n-lugar">Lugar</label><input id="n-lugar" name="lugar" autocomplete="off" placeholder="COCINA DE LA CASA DE ANA"></div>
+      <div class="lab-campo"><label for="n-momento">Momento</label><input id="n-momento" name="momento" list="momentos" autocomplete="off" placeholder="NOCHE"><datalist id="momentos"><option value="DÍA"><option value="NOCHE"><option value="AMANECER"><option value="ATARDECER"><option value="CONTINUO"><option value="MÁS TARDE"></datalist></div>
+    </div>
+    <div class="lab-campo"><label for="n-resumen">Qué pasa</label><textarea id="n-resumen" name="resumen" rows="3"></textarea></div>
+    <div class="lab-campo"><label for="n-personajes">Personajes</label><input id="n-personajes" name="personajes" autocomplete="off" placeholder="ANA, MARCOS"></div>
+    <div class="lab-dos-campos">
+      <div class="lab-campo"><label for="n-duracion">Duración estimada (minutos)</label><input id="n-duracion" name="duracion" type="number" min="0" step="0.5" inputmode="decimal"></div>
+      <div class="lab-campo"><label for="n-estado">Estado</label><select id="n-estado" name="estado"><option>Idea</option><option>Escrita</option><option>Revisada</option></select></div>
+    </div>
+    <div class="lab-campo"><label for="n-notas">Notas</label><textarea id="n-notas" name="notas" rows="2"></textarea></div>
+    <p class="acciones"><button class="boton" type="submit">Agregar escena</button></p>
+  </form>
+  <section aria-labelledby="exp-t"><h2 class="sr" id="exp-t">Exportar e importar</h2><div class="lab-export" role="group" aria-label="Exportar e importar">
+      <button class="boton linea chico" type="button" data-exportar="txt">Exportar TXT</button>
+      <button class="boton linea chico" type="button" data-exportar="json">Exportar JSON</button>
+      <button class="boton linea chico" type="button" data-elegir-archivo>Importar JSON</button>
+      <input type="file" accept=".json,application/json" data-importar hidden>
+      <span class="estado" data-estado-export role="status" aria-live="polite"></span>
+    </div></section>
+  <aside class="lab-aviso" aria-label="Dónde se guardan tus datos">
+  <p><b>Se guarda en tu dispositivo.</b> No se envía a ningún lado. Si borrás los datos de navegación, usás una ventana privada o cambiás de navegador o de dispositivo, se pierde. Exportá tus borradores a TXT o JSON para tener una copia; con el JSON podés volver a cargarlos.</p>
+  <p class="lab-aviso-estado" id="lab-almacen" role="status"></p>
+</aside>
+</div>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <b>Fundido a negro.</b>
+    <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
+  </div>
+</footer>
+<script src="../../js/comun.js?v=19beeb62" defer></script>
+<script src="../../js/laboratorio.js?v=19beeb62" defer></script>
+<script src="../../js/lab-escaleta.js?v=19beeb62" defer></script>
+</body>
+</html>

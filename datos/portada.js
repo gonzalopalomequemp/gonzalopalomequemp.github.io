@@ -17,6 +17,22 @@ window.PORTADA = {
     { id: 'gracias-luna-2', obra: 'Gracias, Luna', anio: '2023', foco: '55% 60%', alt: 'Fotograma de Gracias, Luna: dos chicos sentados en el piso de madera de un escenario, bajo una luz cálida' }
   ],
 
+  // Escena oculta («post-créditos»): mientras esté vacía no aparece nada.
+  // Cuando la escribas, «Fundido a negro.» del pie de la portada se vuelve un botón que la muestra.
+  // Formato de guion simple, una línea por renglón:
+  //   INT./EXT. … → encabezado ·  NOMBRE EN MAYÚSCULAS → personaje (la línea siguiente es su diálogo)
+  //   (entre paréntesis) → acotación ·  CORTE A: (mayúsculas terminadas en «:») → transición ·  lo demás → acción.
+  //   Dejá una línea en blanco entre un bloque y el siguiente.
+  // Ejemplo:
+  //   escenaOculta: `INT. SALA DE MONTAJE – MADRUGADA
+  //
+  //   Un monitor encendido. Nadie mira.
+  //
+  //   GONZALO
+  //   (en voz baja)
+  //   Una toma más.`,
+  escenaOculta: ``,
+
   // Últimas novedades: agregá arriba lo nuevo con el mismo formato.
   // Las de «Fuera de guion» (lo último que viste y la última reseña) se suman solas desde descubrimientos.js.
   novedades: [

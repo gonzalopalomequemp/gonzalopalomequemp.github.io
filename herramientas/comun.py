@@ -79,7 +79,8 @@ def cabecera(base, activo):
     # (clave, texto, destino): las anclas llevan a secciones de la portada; «cuaderno/» es una página propia
     items = [("obra", "Obra", "#obra"), ("desarrollo", "En desarrollo", "#desarrollo"), ("juegos", "Xunniverse", "#juegos"),
              ("servicios", "Servicios", "#servicios"), ("descubriendo", "Fuera de guion", "#descubriendo"),
-             ("cuaderno", "Cuaderno", "cuaderno/"), ("sobre-mi", "Sobre mí", "#sobre-mi")]
+             ("cuaderno", "Cuaderno", "cuaderno/"),
+             ("laboratorio", "Laboratorio", "laboratorio/"), ("sobre-mi", "Sobre mí", "#sobre-mi")]
     actual = ' aria-current="true"'
     lis = "\n".join(
         f'        <li><a href="{base}{destino}"{actual if a == activo else ""}>{t}</a></li>'

@@ -53,6 +53,10 @@
 }
 @media (max-width:400px){.firma{font-size:15px}.boton-menu{padding:0 11px;gap:8px}.barra-in{gap:10px}}
 
+/* Progreso de lectura (js/comun.js): línea roja de 2 px pegada a la barra */
+.progreso-lectura{position:fixed;left:0;right:0;top:var(--barra);height:2px;z-index:39;pointer-events:none}
+.progreso-lectura span{display:block;height:100%;background:var(--rojo);transform:scaleX(0);transform-origin:left;opacity:.85}
+
 /* ---------- 2. Botones ---------- */
 /* .boton (rojo), .boton.linea (contorno), .boton.chico (controles de catálogo) */
 .boton{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;font:700 var(--fs-medio) var(--sans);background:var(--rojo);color:#fff;border:2px solid var(--rojo);padding:13px 24px;text-decoration:none;cursor:pointer}

@@ -30,6 +30,25 @@
       document.querySelectorAll('.seccion').forEach(s => s.classList.add('en-escena'));
     }
 
+    // ===== Entrada de las piezas de cada sección (solo si no se pidió reducir el movimiento) =====
+    // Sin JavaScript, sin IntersectionObserver o con «reducir movimiento», todo se ve desde el principio.
+    if ('IntersectionObserver' in window && !reducir) {
+      const piezas = [...document.querySelectorAll('.seccion :is(.destacada, .cartel, .vineta, .srv, .paso, .faq-item, .retrato-ed)')];
+      const entrar = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        e.target.classList.add('visto'); entrar.unobserve(e.target);
+      }), { rootMargin: '0px 0px -8% 0px' });
+      piezas.forEach(el => {
+        // Las que ya están en pantalla al cargar no se animan
+        if (el.getBoundingClientRect().top < window.innerHeight) return;
+        const hermanos = [...el.parentElement.children];
+        el.style.setProperty('--retraso', `${Math.min(hermanos.indexOf(el), 3) * 70}ms`);
+        el.classList.add('revela'); entrar.observe(el);
+      });
+      // Si una pieza recibe el foco con el teclado antes de entrar en pantalla, se muestra de inmediato
+      document.addEventListener('focusin', e => { const r = e.target.closest && e.target.closest('.revela:not(.visto)'); if (r) r.classList.add('visto'); });
+    }
+
     // ===== Escena de la portada: escritura breve y accesible =====
     // El texto completo está siempre disponible para lectores de pantalla (span .sr); lo animado está oculto para ellos.
     const maquina = document.getElementById('maquina');
@@ -151,6 +170,41 @@
       document.getElementById('cerrar-showreel').addEventListener('click', cerrar);
       dlg.addEventListener('close', () => { marco.innerHTML = ''; btn.focus(); });
       dlg.addEventListener('click', e => { if (e.target === dlg) cerrar(); });
+    })();
+
+    // ===== Escena oculta («post-créditos»): solo si datos/portada.js tiene texto =====
+    (function () {
+      const texto = ((window.PORTADA || {}).escenaOculta || '').trim();
+      const marca = document.querySelector('.pie b');
+      if (!texto || !marca || !window.HTMLDialogElement) return;
+      const boton = document.createElement('button');
+      boton.type = 'button'; boton.className = 'post-creditos'; boton.setAttribute('aria-haspopup', 'dialog');
+      boton.innerHTML = 'Fundido a negro.<span class="sr"> Hay una escena después de los créditos: abrila</span>';
+      marca.replaceWith(boton);
+      const dlg = document.createElement('dialog');
+      dlg.className = 'escena-oculta'; dlg.setAttribute('aria-labelledby', 'escena-oculta-t');
+      dlg.innerHTML = '<h2 class="sr" id="escena-oculta-t">Escena después de los créditos</h2><div class="pagina"></div><p class="escena-oculta-acc"><button type="button" class="boton chico">Cerrar</button></p>';
+      const hoja = dlg.querySelector('.pagina');
+      // Guion simple: encabezado, personaje + diálogo, acotación, transición y acción
+      let previo = '';
+      texto.split('\n').forEach((crudo, i, todas) => {
+        const l = crudo.trim();
+        if (!l) { previo = ''; return; }
+        const p = document.createElement('p');
+        const siguiente = (todas[i + 1] || '').trim();
+        if (/^(INT|EXT|INT\.\/EXT)\.?\s/i.test(l)) p.className = 'escena';
+        else if (/^[^a-záéíóúñü]+:$/.test(l)) p.className = 'transicion';
+        else if (/^\(.*\)$/.test(l)) p.className = 'acotacion';
+        else if (previo === 'personaje' || previo === 'acotacion' || previo === 'dialogo') p.className = 'dialogo';
+        else if (l === l.toUpperCase() && /[A-ZÁÉÍÓÚÑ]/.test(l) && l.length <= 40 && siguiente) p.className = 'personaje';
+        else p.className = 'accion';
+        p.textContent = l; previo = p.className; hoja.append(p);
+      });
+      document.body.append(dlg);
+      boton.addEventListener('click', () => dlg.showModal());
+      dlg.querySelector('.escena-oculta-acc button').addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => boton.focus());
     })();
 
     // Copiar mail

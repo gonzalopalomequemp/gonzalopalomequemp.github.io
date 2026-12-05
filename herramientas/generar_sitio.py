@@ -11,6 +11,7 @@ Hace, en orden:
   3. fuera-de-guion/← descubrimientos.js + datos/fuera-de-guion.json
   4. universo/      ← datos/universo/*.json + xunniverse/data/cards.json (solo lectura)
   5. cuaderno/      ← contenido/cuaderno/articulos/*.md + datos/cuaderno.json
+     laboratorio/   ← datos/laboratorio.json (herramientas en js/lab-*.js)
   6. Servicios, Contacto y Sobre mí (portada, /sobre-mi/ y /en/about/) ← datos/servicios.json, datos/sobre-mi.json
   7. versiones WebP de las imágenes y <picture> en todas las páginas (optimizar_imagenes.py)
   8. datos estructurados del sitio, migas de pan y 404.html (seo.py)
@@ -26,6 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import comun  # noqa: E402
 import generar_cuaderno  # noqa: E402
 import generar_fuera_de_guion  # noqa: E402
+import generar_laboratorio  # noqa: E402
 import generar_obras  # noqa: E402
 import generar_proyectos  # noqa: E402
 import generar_servicios  # noqa: E402
@@ -36,7 +38,8 @@ import seo  # noqa: E402
 
 if __name__ == "__main__":
     for nombre, modulo in (("Obra", generar_obras), ("En desarrollo", generar_proyectos),
-                           ("Fuera de guion", generar_fuera_de_guion), ("Universo Xunniverse", generar_universo), ("Cuaderno de guionista", generar_cuaderno)):
+                           ("Fuera de guion", generar_fuera_de_guion), ("Universo Xunniverse", generar_universo), ("Cuaderno de guionista", generar_cuaderno),
+                           ("Laboratorio creativo", generar_laboratorio)):
         print(f"\n== {nombre}")
         modulo.main([]) if modulo is generar_cuaderno else modulo.main()
     print("\n== Portada")

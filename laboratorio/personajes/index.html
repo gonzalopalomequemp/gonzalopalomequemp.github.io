@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Constructor de personajes · Laboratorio creativo</title>
+<meta name="description" content="Una ficha para pensar qué quiere, qué necesita, qué lo contradice y cómo cambia un personaje a lo largo de la historia.">
+<meta name="author" content="Gonzalo Palomeque">
+<meta name="theme-color" content="#000000">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/laboratorio/personajes/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Gonzalo Palomeque">
+<meta property="og:title" content="Constructor de personajes · Laboratorio creativo">
+<meta property="og:description" content="Una ficha para pensar qué quiere, qué necesita, qué lo contradice y cómo cambia un personaje a lo largo de la historia.">
+<meta property="og:url" content="https://gonzalopalomequemp.github.io/laboratorio/personajes/">
+<meta property="og:image" content="https://gonzalopalomequemp.github.io/img/laboratorio/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Laboratorio creativo de Gonzalo Palomeque">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "WebApplication",
+ "name": "Constructor de personajes",
+ "description": "Una ficha para pensar qué quiere, qué necesita, qué lo contradice y cómo cambia un personaje a lo largo de la historia.",
+ "url": "https://gonzalopalomequemp.github.io/laboratorio/personajes/",
+ "applicationCategory": "DesignApplication",
+ "operatingSystem": "Cualquiera (navegador web)",
+ "inLanguage": "es",
+ "isAccessibleForFree": true,
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "UYU"
+ },
+ "author": {
+  "@type": "Person",
+  "name": "Gonzalo Palomeque",
+  "url": "https://gonzalopalomequemp.github.io/"
+ }
+}
+</script>
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/variables.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/base.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/componentes.css?v=19beeb62">
+<link rel="stylesheet" href="../../css/laboratorio.css?v=19beeb62">
+<script type="application/ld+json" id="ld-migas">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://gonzalopalomequemp.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Laboratorio creativo",
+   "item": "https://gonzalopalomequemp.github.io/laboratorio/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Constructor de personajes",
+   "item": "https://gonzalopalomequemp.github.io/laboratorio/personajes/"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="barra">
+  <div class="envoltura barra-in">
+    <a class="firma" href="../../">Gonzalo <i>Palomeque</i></a>
+    <nav aria-label="Principal">
+      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+      <ul class="menu" id="menu">
+        <li><a href="../../#obra">Obra</a></li>
+        <li><a href="../../#desarrollo">En desarrollo</a></li>
+        <li><a href="../../#juegos">Xunniverse</a></li>
+        <li><a href="../../#servicios">Servicios</a></li>
+        <li><a href="../../#descubriendo">Fuera de guion</a></li>
+        <li><a href="../../cuaderno/">Cuaderno</a></li>
+        <li><a href="../../laboratorio/" aria-current="true">Laboratorio</a></li>
+        <li><a href="../../#sobre-mi">Sobre mí</a></li>
+        <li><a class="menu-cta" href="../../#contacto">Contacto</a></li>
+        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="contenido" tabindex="-1">
+<header class="envoltura lab-cab">
+  <p class="volver"><a href="../">← Laboratorio creativo</a></p>
+  <p class="slug">ESC. 02</p>
+  <h1 class="titulo">Constructor de personajes</h1>
+  <p class="intro junta">Una ficha para pensar qué quiere, qué necesita, qué lo contradice y cómo cambia un personaje a lo largo de la historia.</p>
+</header>
+<div class="envoltura lab-herr lab-dos">
+  <noscript><p class="lab-aviso">Esta herramienta necesita JavaScript.</p></noscript>
+  <nav class="lab-lateral" aria-labelledby="pj-t">
+    <h2 class="bloque-t" id="pj-t">Tus personajes</h2>
+    <ul class="lab-elenco" id="pj-lista"></ul>
+    <p class="acciones"><button class="boton chico" type="button" id="pj-nuevo">Nuevo personaje</button></p>
+    <div class="lab-export" role="group" aria-label="Exportar e importar">
+      <button class="boton linea chico" type="button" data-exportar="txt">Exportar TXT</button>
+      <button class="boton linea chico" type="button" data-exportar="json">Exportar JSON</button>
+      <button class="boton linea chico" type="button" data-elegir-archivo>Importar JSON</button>
+      <input type="file" accept=".json,application/json" data-importar hidden>
+      <span class="estado" data-estado-export role="status" aria-live="polite"></span>
+    </div>
+  </nav>
+  <form class="lab-ficha" id="pj-form" aria-labelledby="pj-form-t">
+    <div class="lab-ficha-cab">
+      <h2 class="lab-rot" id="pj-form-t">Ficha</h2>
+      <span class="estado" id="pj-estado" role="status" aria-live="polite"></span>
+    </div>
+    <div class="lab-campo"><label for="p-nombre">Nombre</label><p class="lab-ayuda" id="a-nombre">Cómo lo llaman los demás. Puede ser provisorio.</p><input id="p-nombre" name="nombre" autocomplete="off" aria-describedby="a-nombre"></div><div class="lab-campo"><label for="p-rol">Rol en la historia</label><select id="p-rol" name="rol"><option value="">Sin definir</option><option>Protagonista</option><option>Antagonista</option><option>Aliado o aliada</option><option>Mentor o mentora</option><option>Interés amoroso</option><option>Secundario</option><option>Otro</option></select></div><div class="lab-campo"><label for="p-descripcion">En una línea</label><p class="lab-ayuda" id="a-descripcion">Quién es, dicho como lo diría alguien que lo conoce.</p><input id="p-descripcion" name="descripcion" autocomplete="off" aria-describedby="a-descripcion"></div><div class="lab-campo"><label for="p-objetivo">Qué quiere (objetivo)</label><p class="lab-ayuda" id="a-objetivo">Lo que persigue de forma visible. Algo que se pueda filmar.</p><textarea id="p-objetivo" name="objetivo" rows="3" aria-describedby="a-objetivo"></textarea></div><div class="lab-campo"><label for="p-necesidad">Qué necesita</label><p class="lab-ayuda" id="a-necesidad">Lo que de verdad le falta, aunque no lo sepa.</p><textarea id="p-necesidad" name="necesidad" rows="3" aria-describedby="a-necesidad"></textarea></div><div class="lab-campo"><label for="p-motivaciones">Motivaciones</label><p class="lab-ayuda" id="a-motivaciones">Por qué quiere lo que quiere. Una por línea.</p><textarea id="p-motivaciones" name="motivaciones" rows="4" aria-describedby="a-motivaciones"></textarea></div><div class="lab-campo"><label for="p-contradicciones">Contradicciones</label><p class="lab-ayuda" id="a-contradicciones">Lo que dice frente a lo que hace; lo que defiende frente a lo que desea. Una por línea.</p><textarea id="p-contradicciones" name="contradicciones" rows="4" aria-describedby="a-contradicciones"></textarea></div><div class="lab-campo"><label for="p-miedo">Miedo o herida</label><p class="lab-ayuda" id="a-miedo">Lo que evita a toda costa, o lo que le pasó y todavía pesa.</p><textarea id="p-miedo" name="miedo" rows="3" aria-describedby="a-miedo"></textarea></div><div class="lab-campo"><label for="p-notas">Notas</label><p class="lab-ayuda" id="a-notas">Voz, gestos, objetos, referencias.</p><textarea id="p-notas" name="notas" rows="3" aria-describedby="a-notas"></textarea></div>
+    <fieldset class="lab-evolucion"><legend>Evolución</legend><div class="lab-campo"><label for="p-inicio">Al principio</label><p class="lab-ayuda" id="a-inicio">Cómo está y qué cree cuando empieza la historia.</p><textarea id="p-inicio" name="inicio" rows="3" aria-describedby="a-inicio"></textarea></div><div class="lab-campo"><label for="p-quiebre">Punto de quiebre</label><p class="lab-ayuda" id="a-quiebre">El momento en que ya no puede seguir igual.</p><textarea id="p-quiebre" name="quiebre" rows="3" aria-describedby="a-quiebre"></textarea></div><div class="lab-campo"><label for="p-final">Al final</label><p class="lab-ayuda" id="a-final">Cómo termina: qué ganó, qué perdió, qué entendió (o no).</p><textarea id="p-final" name="final" rows="3" aria-describedby="a-final"></textarea></div></fieldset>
+    <p class="acciones"><button class="boton linea chico" type="button" id="pj-duplicar">Duplicar</button> <button class="boton linea chico lab-peligro" type="button" id="pj-borrar">Eliminar este personaje</button></p>
+  </form>
+</div>
+<div class="envoltura"><aside class="lab-aviso" aria-label="Dónde se guardan tus datos">
+  <p><b>Se guarda en tu dispositivo.</b> No se envía a ningún lado. Si borrás los datos de navegación, usás una ventana privada o cambiás de navegador o de dispositivo, se pierde. Exportá tus borradores a TXT o JSON para tener una copia; con el JSON podés volver a cargarlos.</p>
+  <p class="lab-aviso-estado" id="lab-almacen" role="status"></p>
+</aside></div>
+</main>
+<footer class="pie">
+  <div class="envoltura">
+    <b>Fundido a negro.</b>
+    <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
+  </div>
+</footer>
+<script src="../../js/comun.js?v=19beeb62" defer></script>
+<script src="../../js/laboratorio.js?v=19beeb62" defer></script>
+<script src="../../js/lab-personajes.js?v=19beeb62" defer></script>
+</body>
+</html>

@@ -232,3 +232,26 @@
   .pagina .espera{transition:none}
 }
 .juegos .acciones{margin-top:0}
+
+/* ---------- Detalles de guion ---------- */
+/* Numeración de escenas: la portada es la escena 1 («1.» en la página de guion); cada sección sigue la cuenta.
+   El número es decorativo: los lectores de pantalla no lo leen (texto alternativo vacío). */
+main#contenido{counter-reset:escena 1}
+main#contenido>.seccion{counter-increment:escena}
+main#contenido>.seccion .slug::before{content:counter(escena) ".";content:counter(escena) "." / "";min-width:2.2em;color:var(--gris);font-weight:400}
+.contacto .slug::before{color:#fff!important}
+/* Transiciones al pie de cada sección, como en el margen derecho de un guion */
+main#contenido>.seccion:not(.contacto)::after{content:"CORTE A:";content:"CORTE A:" / "";display:block;max-width:var(--ancho);margin:56px auto 0;padding:0 var(--margen);text-align:right;font:700 var(--fs-mini) var(--guion);letter-spacing:.06em;color:var(--gris-oscuro)}
+main#contenido>#desarrollo::after{content:"FUNDIDO ENCADENADO A:";content:"FUNDIDO ENCADENADO A:" / ""}
+main#contenido>.seccion.descubriendo::after{color:var(--gris)}
+/* Entrada suave de las piezas al aparecer (js/portada.js; nunca con «reducir movimiento») */
+.revela{opacity:0;transform:translateY(18px);transition:opacity .55s ease var(--retraso,0ms),transform .55s cubic-bezier(.2,.7,.2,1) var(--retraso,0ms)}
+.revela.visto{opacity:1;transform:none}
+/* Escena oculta: «Fundido a negro.» del pie se vuelve botón solo si hay texto en datos/portada.js */
+.post-creditos{background:none;border:0;padding:6px 0;min-height:var(--toque);font:700 var(--fs-chico) var(--guion);text-transform:uppercase;color:var(--hueso);cursor:pointer;border-bottom:1px dashed transparent}
+.post-creditos:hover{border-bottom-color:var(--gris)}
+.escena-oculta{margin:auto;border:0;padding:0;background:transparent;width:min(640px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.escena-oculta::backdrop{background:rgba(0,0,0,.9)}
+.escena-oculta .pagina{max-height:calc(100dvh - 120px);overflow:auto}
+.escena-oculta-acc{text-align:right;margin-top:18px}
+@media (prefers-reduced-motion:reduce){.revela{opacity:1;transform:none;transition:none}}

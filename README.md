@@ -137,6 +137,22 @@ Campos de `datos/sobre-mi.json`. Todo campo vacío o lista vacía simplemente no
 | `hitos` | Opcional, para la trayectoria: `anio`, `texto`, `texto_en`, `tipo`, `tipo_en` (por ejemplo, una publicación o un taller). |
 | `galeria_rodajes` | Opcional: fotos de rodaje `{"src": "img/rodajes/foto.jpg", "alt": "…", "alt_en": "…"}`. Con al menos una aparece la galería «En rodaje», con visor. |
 
+### Laboratorio creativo (`/laboratorio/`)
+
+Tres herramientas que funcionan enteras en el navegador, sin servidor ni APIs: **generador de ideas** (`laboratorio/ideas/`), **constructor de personajes** (`laboratorio/personajes/`) y **organizador de escaletas** (`laboratorio/escaleta/`).
+
+- Textos de las páginas y listas del generador (géneros, protagonistas, objetivos, conflictos): `datos/laboratorio.json`. Los protagonistas van con artículo («una proyectorista…») y los objetivos en infinitivo («recuperar…»), porque la idea se arma como «Género. Protagonista quiere objetivo, pero conflicto.». Después de editar, ejecutá `generar_sitio.py`.
+- Código: `herramientas/generar_laboratorio.py` (páginas), `js/laboratorio.js` (guardado y exportación comunes), `js/lab-ideas.js`, `js/lab-personajes.js`, `js/lab-escaleta.js` y `css/laboratorio.css`.
+- **Los borradores de los visitantes se guardan en su propio navegador** (`localStorage`, claves `lab:ideas`, `lab:personajes`, `lab:escaletas`). No llegan a vos ni a ningún servidor. Se pierden si el visitante borra los datos de navegación, usa una ventana privada o cambia de navegador; por eso cada herramienta exporta a TXT y JSON, y el JSON se puede volver a importar. El aviso está en cada página.
+- Para sumar una herramienta: agregala en `herramientas` de `datos/laboratorio.json` y escribí su función de página en `generar_laboratorio.py`.
+
+### Detalles cinematográficos
+
+- **Numeración de escenas:** los rótulos de sección de la portada se numeran solos (`1.`, `2.`…) con CSS; entre secciones aparece «CORTE A:». Los lectores de pantalla no los leen.
+- **Progreso de lectura:** una línea fina roja bajo la barra de navegación, en páginas largas (`js/comun.js`). No aparece en los artículos del Cuaderno, que ya tienen la suya.
+- **Entradas suaves:** algunas piezas de la portada aparecen al llegar a ellas (`IntersectionObserver` en `js/portada.js`). Lo que ya está en pantalla no se anima, y con «reducir movimiento» activado no se anima nada.
+- **Escena oculta:** ver `escenaOculta` en la sección de la portada, más abajo.
+
 ### Cuaderno de guionista (`/cuaderno/`)
 
 Cada artículo es un archivo Markdown en `contenido/cuaderno/articulos/`. El paso a paso completo (encabezado, formato, imágenes, vista previa, publicación local o con GitHub Actions, programar y despublicar) está en **[`contenido/cuaderno/LEEME.md`](contenido/cuaderno/LEEME.md)**.
@@ -212,6 +228,19 @@ Cada corto tiene título, año, género, participación, afiche, sinopsis, premi
 - `showreel`: pegá una dirección de YouTube o la ruta de un `.mp4`. Mientras esté vacío, no aparece ni el botón ni el reproductor.
 - `fotos`: los fotogramas de fondo que rotan al azar.
 - `novedades`: las novedades fijas (lo nuevo va arriba). Lo último de «Fuera de guion» se suma solo.
+- `escenaOculta`: la escena secreta. Mientras esté vacía, no existe. Cuando tenga texto, el «Fundido a negro.» del pie de la portada se vuelve un botón (accesible con teclado y lector de pantalla) que abre la escena maquetada como página de guion. Formato, un bloque por párrafo y una línea en blanco entre bloques:
+  ```js
+  escenaOculta: `INT. CINE VACÍO – NOCHE
+
+  Las butacas están vacías. Una sola luz sigue encendida.
+
+  GONZALO
+  (en voz baja)
+  Todavía falta una escena.
+
+  FUNDIDO A NEGRO:`,
+  ```
+  `INT.`/`EXT.` → encabezado · MAYÚSCULAS → personaje (la línea siguiente es su diálogo) · `(paréntesis)` → acotación · MAYÚSCULAS terminadas en «:» → transición · lo demás → acción. El ejemplo es solo de formato: la escena la escribís vos.
 
 Este archivo no necesita regenerar nada: alcanza con guardarlo y publicar. Si querés que los visitantes vean el cambio enseguida, ejecutá igual `generar_sitio.py`, que actualiza el `?v=` del archivo en `index.html`.
 

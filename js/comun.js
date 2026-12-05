@@ -106,4 +106,19 @@
       }
     });
   }
+  // ===== Progreso de lectura: una línea fina bajo la barra, solo en páginas largas =====
+  // (las notas del Cuaderno tienen la suya, ligada al texto del artículo)
+  if (!document.getElementById('cdg-progreso') && document.querySelector('.barra')) {
+    const linea = document.createElement('div'); linea.className = 'progreso-lectura'; linea.setAttribute('aria-hidden', 'true');
+    const barraP = document.createElement('span'); linea.append(barraP); document.body.append(linea);
+    let pedido = false;
+    const medir = () => {
+      pedido = false;
+      const total = document.documentElement.scrollHeight - window.innerHeight;
+      linea.hidden = total < window.innerHeight * 1.5;
+      barraP.style.transform = `scaleX(${total > 0 ? Math.min(1, window.scrollY / total) : 0})`;
+    };
+    const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(medir); } };
+    addEventListener('scroll', pedir, { passive: true }); addEventListener('resize', pedir); addEventListener('load', pedir); medir();
+  }
 })();

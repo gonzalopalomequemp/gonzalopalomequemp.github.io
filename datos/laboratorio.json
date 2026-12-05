@@ -1,0 +1,58 @@
+{
+  "_ayuda": "Textos del «Laboratorio creativo» (/laboratorio/). Las listas del generador de ideas se pueden ampliar o cambiar libremente: cada elemento es una opción. Protagonistas: con artículo («una…», «un…»). Objetivos: en infinitivo. Conflictos: una frase que pueda seguir a «pero». Después de editar: python3 herramientas/generar_sitio.py",
+
+  "nombre": "Laboratorio creativo",
+  "rotulo": "INT. TALLER – DE NOCHE",
+  "intro": "Pequeñas herramientas para escribir: generar ideas, construir personajes y ordenar escenas. Funcionan en tu navegador, sin registrarte y sin enviar nada a un servidor.",
+
+  "aviso_datos": "Lo que escribís se guarda solo en este dispositivo y en este navegador (almacenamiento local). No se envía a ningún lado. Si borrás los datos de navegación, usás una ventana privada o cambiás de navegador o de dispositivo, se pierde. Exportá tus borradores a TXT o JSON para tener una copia; con el JSON podés volver a cargarlos.",
+
+  "herramientas": [
+    {"slug": "ideas", "nombre": "Generador de ideas", "rotulo": "ESC. 01", "resumen": "Combiná género, protagonista, objetivo y conflicto. Fijá lo que te sirve, cambiá el resto y guardá las ideas que valen la pena."},
+    {"slug": "personajes", "nombre": "Constructor de personajes", "rotulo": "ESC. 02", "resumen": "Una ficha para pensar qué quiere, qué necesita, qué lo contradice y cómo cambia un personaje a lo largo de la historia."},
+    {"slug": "escaleta", "nombre": "Organizador de escaletas", "rotulo": "ESC. 03", "resumen": "Agregá, editá, eliminá y reordená escenas. La numeración y la duración estimada se actualizan solas."}
+  ],
+
+  "ideas": {
+    "generos": [
+      "Drama", "Comedia", "Thriller", "Terror", "Ciencia ficción", "Fantasía", "Western", "Policial",
+      "Romance", "Comedia negra", "Aventura", "Misterio", "Drama de época", "Road movie",
+      "Relato de iniciación", "Realismo mágico"
+    ],
+    "protagonistas": [
+      "una sonidista que perdió la audición de un oído", "un repartidor nocturno de Montevideo",
+      "una abuela que acaba de jubilarse", "un guionista que no puede terminar nada",
+      "una adolescente que transmite en vivo todo lo que hace", "un ex boxeador que maneja un taxi",
+      "una científica que no cree en lo que descubrió", "un niño que habla con su sombra",
+      "una actriz de doblaje", "un cuidacoches del Centro", "una arquitecta que diseña cárceles",
+      "un cura que perdió la fe", "una piloto de avionetas de fumigación",
+      "un gemelo que se hace pasar por su hermano", "una periodista recién despedida",
+      "un mago de cumpleaños infantiles", "una pescadora de Punta del Diablo",
+      "un chofer de ómnibus interdepartamental", "una enfermera del turno noche",
+      "un estudiante de cine sin cámara", "una cantante de murga", "un detective jubilado",
+      "una programadora que odia la tecnología", "un hombre que no puede mentir"
+    ],
+    "objetivos": [
+      "recuperar algo que vendió por necesidad", "cumplir una promesa hecha a alguien que ya murió",
+      "ganar un concurso que todos dan por perdido", "encontrar a quien le escribe cartas anónimas",
+      "volver a su pueblo antes de que lo inunden", "terminar una película en una sola noche",
+      "demostrar su inocencia", "salvar el cine de su barrio", "decir la verdad en público una sola vez",
+      "cruzar el país sin que nadie lo sepa", "reconciliar a dos hermanos enfrentados",
+      "escapar de una vida que eligió", "descubrir quién es en realidad su padre",
+      "proteger un secreto ajeno", "conseguir dinero antes del amanecer", "entregar un paquete sin abrirlo",
+      "aprender a nadar antes del verano", "devolver un objeto robado sin que nadie lo note",
+      "ser recordado por algo", "encontrar el final de una historia que empezó otra persona"
+    ],
+    "conflictos": [
+      "el tiempo corre en su contra", "la única persona que puede ayudarle es quien más daño le hizo",
+      "nadie le cree", "para lograrlo tiene que mentir", "su familia depende de que fracase",
+      "está perdiendo la memoria", "una tormenta deja la ciudad aislada", "lo que busca ya no existe",
+      "tiene que enfrentar exactamente lo que más miedo le da", "alguien más está haciendo lo mismo, y mejor",
+      "tiene que elegir entre dos personas que ama", "cada paso que da genera más sospechas",
+      "las reglas cambian a mitad de camino", "su propio cuerpo se lo impide",
+      "hay una cámara que registra todo lo que hace", "el dinero no alcanza",
+      "tiene que hacerlo junto a su peor enemigo", "si tiene éxito, pierde su identidad",
+      "descubre que está del lado equivocado", "nadie puede saber que lo intentó"
+    ]
+  }
+}
