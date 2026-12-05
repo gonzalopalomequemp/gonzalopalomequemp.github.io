@@ -20,6 +20,7 @@ datos/                     ← CONTENIDO EDITABLE
   fuera-de-guion.json      Reseña destacada, favoritos, portadas de «Fuera de guion»
   portada.js               Showreel, fotogramas de fondo y novedades de la portada
   cuaderno.json            Textos y categorías del «Cuaderno de guionista»
+  servicios.json           Servicios, «Cómo trabajo», preguntas frecuentes, contacto, redes y Formspree
 
 css/                       ← ESTILOS
   variables.css            Colores, tipografías, márgenes y tamaños (único lugar donde se definen)
@@ -30,6 +31,7 @@ css/                       ← ESTILOS
   proyecto.css             Páginas de proyectos en desarrollo
   fuera-de-guion.css       Revista, catálogo y reseñas
   cuaderno.css             Portada editorial y lectura del «Cuaderno de guionista»
+  servicios.css            Servicios, «Cómo trabajo», preguntas frecuentes y formulario de contacto
 
 js/                        ← COMPORTAMIENTO
   comun.js                 Menú móvil, visor de imágenes, compartir enlace (todas las páginas)
@@ -37,6 +39,7 @@ js/                        ← COMPORTAMIENTO
   portada-foto.js          Fotograma de fondo al azar
   fuera-de-guion.js        Buscador, filtros y recomendación al azar del catálogo
   cuaderno.js              Buscador y filtros del Cuaderno, barra de progreso de lectura
+  contacto.js              Formulario de contacto: validación, correo armado (mailto) o Formspree
 
 herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo biblioteca estándar)
   generar_sitio.py         Regenera todo en un paso (es el que hay que usar)
@@ -45,6 +48,7 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
   generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
+  generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
   nueva_pagina.py          Crea una página nueva con el diseño del sitio
   comun.py                 Cabecera, menú, pie y sitemap compartidos
   leer_descubrimientos.py  Lee descubrimientos.js sin modificarlo
@@ -75,6 +79,26 @@ y se publica. Nunca hace falta editar a mano lo que está dentro de `obra/`, `pr
 ---
 
 ## Cómo actualizar
+
+### Servicios y Contacto (`datos/servicios.json`)
+
+Las secciones Servicios y Contacto de la portada se arman desde `datos/servicios.json`. En `index.html` están entre las marcas `<!-- SERVICIOS:INICIO -->` … `<!-- SERVICIOS:FIN -->` y `<!-- CONTACTO:INICIO -->` … `<!-- CONTACTO:FIN -->`: lo que está entre ellas no se edita a mano. Después de cambiar el archivo, ejecutá `python3 herramientas/generar_sitio.py`.
+
+- **Servicios:** cada uno tiene `nombre`, `resumen`, `problema` (qué resuelve), `para_quien`, `entregables` (lista), `proceso` (cómo se trabaja) y `cta` (el texto de su botón). El botón lleva al formulario con ese servicio ya elegido.
+- **Cómo trabajo:** los cuatro pasos en `como_trabajo.pasos`.
+- **Preguntas frecuentes:** escribí la `respuesta` y cambiá `"aprobada": false` por `true`. Solo se publican las que tienen respuesta y están aprobadas; si no hay ninguna, el apartado no aparece. Para un párrafo nuevo dentro de una respuesta, usá `\n\n`.
+- **Correo y redes:** `contacto.correo` y `contacto.redes`.
+- **Plazos del formulario:** las opciones de `contacto.plazos`.
+
+**El formulario.** GitHub Pages no puede enviar correos. Por eso, mientras `contacto.formspree` esté vacío, el botón dice «Preparar el correo»: arma el mensaje y lo abre en el programa de correo de quien escribe, que lo envía. La página avisa que el mensaje todavía no se envió y ofrece copiar el texto si no se abre ningún programa. Nunca muestra «enviado» sin un servicio real.
+
+**Activar Formspree (opcional):**
+1. Creá una cuenta en <https://formspree.io/> con tu correo y creá un formulario nuevo.
+2. Copiá su *endpoint*: tiene la forma `https://formspree.io/f/abcd1234`.
+3. Pegalo en `datos/servicios.json`, en `"formspree": ""`, ejecutá `python3 herramientas/generar_sitio.py` y publicá.
+4. Mandá un mensaje de prueba desde la web. La primera vez, Formspree te pide confirmar el formulario por correo.
+
+Con el endpoint, el botón dice «Enviar consulta» y muestra «Tu consulta se envió» solo cuando Formspree responde que la recibió. Si falla, lo dice, conserva lo escrito y ofrece abrir el mensaje en el programa de correo. Si el valor no tiene la forma de un endpoint de Formspree, el script lo avisa y el formulario sigue usando el correo. Para volver al correo, dejá `"formspree": ""`. El endpoint no es una clave secreta: Formspree lo diseña para estar en páginas públicas.
 
 ### Cuaderno de guionista (`/cuaderno/`)
 
@@ -208,5 +232,5 @@ GitHub Pages publica la rama `main` tal cual. La única excepción opcional es e
 ## Qué no tocar
 
 - `xunniverse/`: el juego tiene su propio código y sus propias dependencias.
-- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `sitemap.xml`): se pisan al regenerar.
+- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `sitemap.xml`) y lo que está entre las marcas SERVICIOS y CONTACTO de `index.html`: se pisan al regenerar.
 - No guardes claves ni contraseñas en el repositorio: todo lo que está acá es público.

@@ -1,0 +1,115 @@
+/* =========================================================
+   Portada · Servicios y Contacto (los arma herramientas/generar_servicios.py).
+   Requiere variables.css, base.css, componentes.css y portada.css.
+
+   1. Índice de servicios
+   2. Ficha de cada servicio
+   3. Cómo trabajo
+   4. Preguntas frecuentes
+   5. Contacto: datos y redes
+   6. Formulario (la «hoja de guion»)
+   ========================================================= */
+
+/* ---------- 1. Índice ---------- */
+.srv-indice ol{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin-bottom:44px}
+.srv-indice a{display:inline-flex;align-items:center;gap:10px;min-height:var(--toque);padding:8px 16px 8px 12px;border:1px solid var(--borde-fuerte);text-decoration:none;font-weight:600;font-size:var(--fs-chico)}
+.srv-indice a span{font:700 var(--fs-mini) var(--guion);color:var(--rojo-texto)}
+.srv-indice a:hover{border-color:var(--hueso)}
+
+/* ---------- 2. Ficha de cada servicio ---------- */
+.srv-lista{border-top:2px solid var(--rojo)}
+.srv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:28px 56px;padding:44px 0 48px;border-bottom:1px solid var(--linea);scroll-margin-top:calc(var(--barra) + 16px)}
+.srv-cab{display:grid;gap:12px;align-content:start}
+.srv-num{font:700 var(--fs-chico) var(--guion);color:var(--rojo-texto)}
+.srv-t{font-weight:900;text-transform:uppercase;font-size:clamp(26px,2.4vw + 12px,40px);line-height:1;letter-spacing:-.02em}
+.srv-resumen{color:var(--texto-medio);max-width:40ch}
+.srv-cta{margin-top:10px}
+.srv-datos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 36px}
+.srv-datos>div{border-top:1px solid var(--linea);padding-top:12px}
+.srv-datos dt{font:700 12px/1.4 var(--guion);text-transform:uppercase;letter-spacing:.04em;color:var(--rojo-texto);margin-bottom:6px}
+.srv-datos dd{color:var(--texto-suave);font-size:var(--fs-medio);line-height:1.6}
+.srv-datos ul{list-style:none;display:grid;gap:4px}
+.srv-datos li{padding-left:18px;position:relative}
+.srv-datos li::before{content:"";position:absolute;left:0;top:.72em;width:9px;height:2px;background:var(--rojo)}
+@media (max-width:960px){.srv{grid-template-columns:1fr;gap:26px}}
+@media (max-width:560px){.srv-datos{grid-template-columns:1fr;gap:20px}.srv-cta .boton{width:100%}}
+
+/* ---------- 3. Cómo trabajo ---------- */
+.srv-proceso{margin-top:var(--bloque)}
+.pasos{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--linea);counter-reset:paso}
+.paso{padding:24px 26px 8px 0;display:grid;gap:8px;align-content:start;counter-increment:paso}
+.paso+.paso{padding-left:26px;border-left:1px solid var(--linea)}
+.paso-rot{font:700 var(--fs-chico) var(--guion);color:var(--rojo-texto)}
+.paso h4{font-weight:800;font-size:21px;line-height:1.2}
+.paso h4::before{content:counter(paso,decimal-leading-zero) " · ";color:var(--gris);font-weight:600}
+.paso p:last-child{color:var(--texto-medio);font-size:var(--fs-medio)}
+@media (max-width:960px){
+  .pasos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .paso:nth-child(3){padding-left:0;border-left:0}
+  .paso:nth-child(n+3){border-top:1px solid var(--linea);margin-top:16px}
+}
+@media (max-width:560px){
+  .pasos{grid-template-columns:1fr}
+  .paso,.paso+.paso{padding:20px 0 4px;border-left:0}
+  .paso+.paso{border-top:1px solid var(--linea);margin-top:12px}
+}
+
+/* ---------- 4. Preguntas frecuentes ---------- */
+.srv-faq{margin-top:var(--bloque)}
+.faq-lista{border-top:1px solid var(--linea);max-width:860px}
+.faq-item{border-bottom:1px solid var(--linea)}
+.faq-item summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:var(--toque);padding:16px 0;font-weight:700;font-size:clamp(17px,.6vw + 14px,20px)}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";font:700 24px var(--guion);color:var(--rojo-texto);flex:none}
+.faq-item[open] summary::after{content:"–"}
+.faq-r{padding:0 0 20px;color:var(--texto-suave);max-width:66ch}
+.faq-r p+p{margin-top:10px}
+
+/* ---------- 5. Contacto: datos y redes ---------- */
+.contacto-grilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:48px 64px;align-items:start}
+.contacto-grilla .mail{font-size:clamp(20px,2.6vw + 6px,40px);word-break:normal;overflow-wrap:anywhere}
+.contacto-acciones{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.contacto .boton.linea{background:transparent;color:#fff;border-color:#fff}
+.contacto .boton.linea:hover{background:#fff;color:#000}
+.contacto-acciones .copiado{margin-left:0}
+.redes a{display:inline-block;padding:6px 0}
+@media (max-width:960px){.contacto-grilla{grid-template-columns:1fr}}
+
+/* ---------- 6. Formulario: la hoja de guion sobre el fondo rojo ---------- */
+.hoja-form{background:var(--hueso);color:var(--tinta);box-shadow:10px 10px 0 #000;padding:clamp(22px,4vw,44px)}
+.form-contacto{display:grid;gap:20px}
+.form-rot{font:700 var(--fs-chico) var(--guion);color:var(--rojo-osc)}
+.form-t{font-weight:900;text-transform:uppercase;font-size:clamp(24px,2vw + 12px,34px);line-height:1;letter-spacing:-.02em;margin-top:-10px}
+.form-nota,.f-ayuda,.form-como{font:400 var(--fs-chico)/1.5 var(--guion);color:var(--tinta-suave)}
+.campo-f{display:grid;gap:6px}
+.campo-f label{font:700 var(--fs-chico) var(--guion);text-transform:uppercase;color:var(--tinta)}
+.obl{color:var(--rojo-osc)}
+.opc{text-transform:none;font-weight:400;color:var(--tinta-gris)}
+.campo-f input,.campo-f select,.campo-f textarea{width:100%;min-height:48px;background:#fff;color:var(--tinta);border:2px solid var(--tinta-suave);border-radius:0;font:500 var(--fs-medio)/1.5 var(--sans);padding:10px 12px}
+.campo-f select{appearance:auto}
+.campo-f textarea{resize:vertical;min-height:150px}
+.campo-f input:hover,.campo-f select:hover,.campo-f textarea:hover{border-color:var(--tinta)}
+.hoja-form :focus-visible{outline:3px solid var(--rojo-osc);outline-offset:2px}
+.campo-f [aria-invalid="true"]{border-color:var(--rojo-osc);border-width:3px;background:#fff7f6}
+.f-error{display:flex;gap:6px;font:700 var(--fs-chico)/1.45 var(--sans);color:var(--rojo-osc)}
+.f-error::before{content:"✘";flex:none}
+.f-trampa{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.form-errores{border:3px solid var(--rojo-osc);background:#fff;padding:16px 18px;color:var(--tinta)}
+.form-errores h4{font-weight:800;font-size:var(--fs-medio);margin-bottom:6px;color:var(--rojo-osc)}
+.form-errores ul{padding-left:20px;display:grid;gap:4px;font-size:var(--fs-chico)}
+.form-errores a{color:var(--rojo-osc);font-weight:700}
+.form-errores:focus{outline:3px solid var(--tinta);outline-offset:2px}
+.contacto .hoja-form .boton{background:var(--rojo);border-color:var(--rojo);color:#fff}
+.contacto .hoja-form .boton:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+.contacto .hoja-form .boton.linea{background:transparent;color:var(--tinta);border-color:var(--tinta)}
+.contacto .hoja-form .boton.linea:hover{background:var(--tinta);color:#fff}
+.contacto .hoja-form .boton[disabled]{opacity:.6;cursor:progress}
+.form-botones .boton{min-width:220px}
+.form-estado:empty{display:none}
+.form-estado{border-left:4px solid var(--tinta);padding:12px 16px;background:#fff;display:grid;gap:10px;font-size:var(--fs-medio)}
+.form-estado.ok{border-left-color:#1d6b3a}
+.form-estado.error{border-left-color:var(--rojo-osc)}
+.form-estado a{color:var(--rojo-osc);font-weight:700}
+.form-estado textarea{width:100%;min-height:140px;font:400 var(--fs-chico)/1.5 var(--guion);border:1px solid var(--tinta-suave);padding:10px;background:var(--hueso);color:var(--tinta)}
+.form-estado .acciones{margin-top:0}
+@media (max-width:560px){.hoja-form{box-shadow:6px 6px 0 #000}.form-botones .boton{width:100%}}

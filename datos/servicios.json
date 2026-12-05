@@ -1,0 +1,90 @@
+{
+  "_ayuda": "Textos de las secciones Servicios y Contacto de la portada. Después de editar, ejecutá: python3 herramientas/generar_sitio.py (o generar_servicios.py). Preguntas frecuentes: solo se muestran las que tienen respuesta y \"aprobada\": true. Formspree: pegá tu endpoint (https://formspree.io/f/xxxxxxxx) en \"formspree\"; vacío = el formulario arma un correo en lugar de enviarlo.",
+
+  "servicios": {
+    "rotulo": "INT. OFICINA – DE DÍA",
+    "titulo": "Servicios",
+    "intro": "Si tenés una historia para contar, la escribimos juntos.",
+    "lista": [
+      {
+        "id": "guion",
+        "nombre": "Guion por encargo",
+        "resumen": "Largometrajes, cortos y series. También historias de vida: tu familia, tu empresa o tu pueblo contados como una película.",
+        "problema": "Tenés una historia, propia o ajena, y necesitás convertirla en un guion que se pueda filmar.",
+        "para_quien": "Productoras, realizadoras y realizadores que buscan guionista, y personas, familias, empresas o comunidades que quieren ver su historia contada como una película.",
+        "entregables": ["Guion de cortometraje", "Guion de largometraje", "Guiones de episodios para una serie", "Una historia de vida escrita como película"],
+        "proceso": "Empezamos por escuchar la historia y lo que querés lograr con ella. La ordeno en una estructura, la escribo y la vamos ajustando con tus comentarios hasta llegar a la versión final.",
+        "cta": "Contame tu historia"
+      },
+      {
+        "id": "desarrollo",
+        "nombre": "Desarrollo de proyectos",
+        "resumen": "Sinopsis, tratamientos, escaletas, biblias de mundo y carpetas para presentar a fondos y productoras.",
+        "problema": "Tenés una idea o un proyecto en marcha, pero le falta la forma escrita para presentarlo, buscar financiación o seguir escribiéndolo.",
+        "para_quien": "Realizadoras, realizadores, productoras y equipos que se preparan para presentar un proyecto a fondos, concursos o productoras.",
+        "entregables": ["Sinopsis", "Tratamiento", "Escaleta", "Biblia de mundo o de serie", "Carpeta de presentación para fondos y productoras"],
+        "proceso": "Partimos de lo que ya tenés. Definimos juntos qué documentos necesita el proyecto según a dónde lo vas a presentar, y los desarrollo por etapas para que puedas revisar cada uno.",
+        "cta": "Contame en qué está tu proyecto"
+      },
+      {
+        "id": "revision",
+        "nombre": "Revisión de guiones",
+        "resumen": "Lectura y devolución de tu guion: estructura, personajes, ritmo y diálogos.",
+        "problema": "Terminaste un guion o una versión y necesitás una mirada de afuera que te diga qué funciona y qué no, antes de seguir.",
+        "para_quien": "Guionistas, realizadoras, realizadores y estudiantes que tienen un guion escrito: corto, largo o serie.",
+        "entregables": ["Devolución sobre la estructura", "Devolución sobre los personajes", "Devolución sobre el ritmo y los diálogos"],
+        "proceso": "Me mandás el guion, lo leo con atención y te devuelvo un análisis de su estructura, sus personajes, su ritmo y sus diálogos, pensado para la próxima versión.",
+        "cta": "Quiero una devolución de mi guion"
+      },
+      {
+        "id": "contenido",
+        "nombre": "Contenido audiovisual",
+        "resumen": "Ideas, guiones y realización de piezas cortas para redes y marcas.",
+        "problema": "Necesitás piezas audiovisuales cortas que cuenten algo y no se pierdan entre todo lo que circula en redes.",
+        "para_quien": "Marcas, emprendimientos, instituciones y proyectos culturales que comunican en redes.",
+        "entregables": ["Ideas y conceptos para piezas", "Guiones de piezas cortas", "Realización de piezas para redes"],
+        "proceso": "Definimos qué querés contar y a quién. Te propongo ideas, escribo los guiones de las que elijas y, si lo necesitás, me encargo de la realización.",
+        "cta": "Pensemos tus piezas"
+      }
+    ]
+  },
+
+  "como_trabajo": {
+    "titulo": "Cómo trabajo",
+    "pasos": [
+      {"rotulo": "FADE IN:", "titulo": "Primera conversación", "texto": "Me contás el proyecto, qué necesitás y para cuándo. Sirve para entender si puedo ayudarte y de qué manera."},
+      {"rotulo": "CORTE A:", "titulo": "Propuesta", "texto": "Con lo que hablamos te mando una propuesta con el alcance del trabajo, los entregables y los plazos, para que la revises antes de empezar."},
+      {"rotulo": "MONTAJE:", "titulo": "Desarrollo", "texto": "Trabajo por etapas y te muestro avances, para que tus comentarios lleguen a tiempo de cambiar el rumbo."},
+      {"rotulo": "FUNDIDO A NEGRO.", "titulo": "Entrega", "texto": "Te entrego los materiales acordados en el formato que necesites para el paso siguiente: filmar, presentar o publicar."}
+    ]
+  },
+
+  "preguntas": {
+    "titulo": "Preguntas frecuentes",
+    "lista": [
+      {"pregunta": "¿Cuánto cuesta un trabajo?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Cuánto tiempo lleva?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Trabajás a distancia o solo en Montevideo?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Qué necesito tener para empezar?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Cuántas correcciones incluye un encargo?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Quién conserva los derechos del guion?", "respuesta": "", "aprobada": false},
+      {"pregunta": "¿Firmás un acuerdo de confidencialidad?", "respuesta": "", "aprobada": false}
+    ]
+  },
+
+  "contacto": {
+    "rotulo": "EXT. CUALQUIER LUGAR – AHORA",
+    "titulo": "Contacto",
+    "intro": "Para encargos, proyectos o para charlar de cine:",
+    "correo": "Gonzalo.palomeque.mp@gmail.com",
+    "formspree": "",
+    "plazos": ["Todavía no lo sé", "Lo antes posible", "En el próximo mes", "Entre uno y tres meses", "En más de tres meses"],
+    "redes": [
+      {"nombre": "YouTube", "url": "https://www.youtube.com/channel/UCWu_UiSV8sPfs-HL4SYQLSg"},
+      {"nombre": "Instagram", "url": "https://www.instagram.com/gonzapalomeque/"},
+      {"nombre": "SoundCloud", "url": "https://soundcloud.com/gpalomeque"},
+      {"nombre": "LinkedIn", "url": "https://www.linkedin.com/in/gonzalopalomeque/"},
+      {"nombre": "X / Twitter", "url": "https://x.com/MaikelGonzalo"}
+    ]
+  }
+}

@@ -167,13 +167,7 @@
 @media (max-width:880px){.juego{grid-template-columns:1fr}.mazo{height:310px}.carta{width:150px;height:220px}}
 
 /* ---------- Servicios ---------- */
-.servicios{display:grid;grid-template-columns:repeat(2,1fr);border-top:2px solid var(--rojo)}
-.servicio{padding:32px 0 36px;border-bottom:1px solid var(--linea)}
-.servicio:nth-child(odd){padding-right:44px;border-right:1px solid var(--linea)}
-.servicio:nth-child(even){padding-left:44px}
-.servicio h3{font-weight:800;font-size:24px;line-height:1.15;margin-bottom:10px}
-.servicio p{color:var(--texto-medio);max-width:46ch}
-@media (max-width:880px){.servicios{grid-template-columns:1fr}.servicio:nth-child(n){padding:26px 0;border-right:none}}
+/* Las fichas, «Cómo trabajo», preguntas y formulario están en css/servicios.css */
 .cta-servicios{margin-top:44px}
 
 /* ---------- Qué estuve descubriendo ---------- */
