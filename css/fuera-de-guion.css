@@ -16,7 +16,8 @@
 .fdg-cabecera{padding:48px 0 40px;border-bottom:1px solid var(--linea)}
 .fdg-rot{font:700 14px var(--guion);color:var(--rojo-texto);text-transform:uppercase}
 .fdg-nombre{font-weight:900;text-transform:uppercase;font-size:clamp(52px,12.5vw,196px);line-height:.84;letter-spacing:-.05em;margin:14px 0 18px;border-top:3px solid var(--hueso);padding-top:18px}
-.fdg-cabecera.chica .fdg-nombre{font-size:clamp(44px,8vw,112px)}
+.fdg-cabecera.chica .fdg-nombre{font-size:clamp(34px,8vw + 8px,112px)}
+.fdg-nombre{overflow-wrap:break-word}
 .fdg-bajada{font-size:clamp(17px,1.7vw,21px);max-width:58ch;color:var(--texto-suave)}
 .fdg-edicion{margin-top:22px;padding:10px 0;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);font:400 14px var(--guion);color:var(--texto-suave)}
 .fdg-txt{color:var(--texto-suave);max-width:58ch}
@@ -144,8 +145,8 @@
 .res-grilla{display:grid;grid-template-columns:minmax(0,.4fr) minmax(0,1fr);gap:56px;align-items:start}
 .res-portada{position:sticky;top:calc(var(--barra) + 24px);max-width:360px}
 .res-kicker{font:700 14px var(--guion);text-transform:uppercase;color:var(--gris)}
-.res-kicker a{color:var(--rojo-texto);text-decoration:none}
-.res-kicker a:hover{text-decoration:underline}
+.res-kicker a{color:var(--rojo-texto);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.res-kicker a:hover{text-decoration-thickness:2px}
 .res-kicker span{color:var(--hueso)}
 .res-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(40px,7vw,104px);line-height:.88;letter-spacing:-.045em;margin:14px 0 12px;overflow-wrap:break-word}
 .res-meta{font-size:18px;color:var(--texto-suave)}

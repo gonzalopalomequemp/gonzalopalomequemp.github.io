@@ -12,8 +12,6 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 SITIO = "https://gonzalopalomequemp.github.io"
 AUTOR = "Gonzalo Palomeque"
-FUENTES = ("https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;"
-           "0,800;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap")
 OG_POR_DEFECTO = {"src": "img/portada/hojeos-3-1280.jpg", "ancho": 1280, "alto": 720,
                   "alt": "Fotograma de Hojeos: un ojo dibujado con lápiz rojo"}
 
@@ -61,12 +59,19 @@ HOJAS_COMUNES = ["variables.css", "base.css", "componentes.css"]
 
 
 def cabeza_comun(base, hojas, ver):
-    """<link> a las fuentes, a las hojas comunes y a las propias de la página."""
+    """Íconos, fuentes propias (precargadas) y hojas de estilo comunes y propias de la página."""
     enlaces = "\n".join(f'<link rel="stylesheet" href="{base}css/{h}?v={ver}">' for h in HOJAS_COMUNES + hojas)
-    return f"""<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="{FUENTES}" rel="stylesheet">
+    return f"""{iconos(base)}
+<link rel="preload" href="{base}fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="{base}fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 {enlaces}"""
+
+
+def iconos(base):
+    """Favicon (SVG para navegadores modernos, ICO de respaldo) e ícono para la pantalla de inicio."""
+    return (f'<link rel="icon" href="{base}favicon.ico" sizes="48x48">\n'
+            f'<link rel="icon" href="{base}img/icono.svg" type="image/svg+xml">\n'
+            f'<link rel="apple-touch-icon" href="{base}img/apple-touch-icon.png">')
 
 
 def cabecera(base, activo):
@@ -124,7 +129,7 @@ def galeria(fotos, base, prefijo):
         an, al = medidas_jpg(f["src"])
         items.append(
             f'<li><button type="button" data-grande="{base}{e(f["src"])}" data-alt="{e(f["alt"])}" '
-            f'aria-label="Ampliar {prefijo.lower()} {n}: {e(f["alt"])}">'
+            f'aria-label="{n:02d}. Ampliar {prefijo.lower()}: {e(f["alt"])}">'
             f'<img src="{base}{e(f["src"])}" alt="" width="{an}" height="{al}" loading="lazy" decoding="async">'
             f'<span class="n" aria-hidden="true">{n:02d}</span></button></li>')
     return f'<ul class="galeria">{"".join(items)}</ul>'

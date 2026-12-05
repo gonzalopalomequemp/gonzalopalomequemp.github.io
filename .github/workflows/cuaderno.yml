@@ -40,13 +40,19 @@ jobs:
         with:
           python-version: "3.12"
 
+      - name: Instalar Pillow (para las versiones WebP de las imágenes)
+        run: pip install pillow
+
       - name: Generar el cuaderno
-        run: python3 herramientas/generar_cuaderno.py
+        run: |
+          python3 herramientas/generar_cuaderno.py
+          python3 herramientas/optimizar_imagenes.py cuaderno
+          python3 herramientas/seo.py
 
       - name: Guardar el HTML generado
         id: guardar
         run: |
-          git add cuaderno sitemap.xml img/cuaderno/og.jpg
+          git add cuaderno sitemap.xml img/cuaderno/og.jpg img/opt
           if git diff --cached --quiet; then
             echo "No hay cambios en el HTML del cuaderno."
             exit 0

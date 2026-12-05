@@ -264,6 +264,8 @@ def pagina_resena(it, anterior, siguiente, ver, og_general, favoritos):
     url = f"{SITIO}/{CARPETA}/resenas/{it['slug']}/"
     v = VALORES.get(it["nota"])
     titulo = f"{it['titulo']}" + (f" ({it['anio']})" if it["anio"] else "") + f" · Reseña · {NOMBRE}"
+    if len(titulo) > 70:   # los buscadores cortan los títulos largos: se resigna el nombre de la sección
+        titulo = titulo.rsplit(" · ", 1)[0]
     desc = recortar(" ".join(it["texto"]), 155)
     if it.get("portada"):
         src = it["portada"]["src"]
@@ -376,7 +378,7 @@ def pagina_portada(meses, items, por_id, conf, dest, ver, og):
         for m in meses)
     opciones_cat = "".join(f'<option value="{s}">{e(n)}</option>' for n, s in CATEGORIAS)
 
-    return f"""{cabeza(f"{NOMBRE} · Cine, series, música, juegos y lecturas · {AUTOR}",
+    return f"""{cabeza(f"{NOMBRE} · Cine, series, música, juegos y lecturas",
                  f"Lo que vi, leí y escuché cada mes, con mi valoración. {total} registros y {con} reseñas de {AUTOR}.",
                  url, og, base, ver, extra=f'<script src="datos.js?v={ver}" defer></script>{chr(10)}<script src="{base}js/fuera-de-guion.js?v={ver}" defer></script>{chr(10)}')}
 {submenu(base, "", bool(favoritos))}
@@ -536,9 +538,9 @@ def pagina_maestras(items, conf, ver, og):
 # Estas páginas calculan todo en el navegador a partir de descubrimientos.js (js/estadisticas.js):
 # cuando se agrega un registro, se actualizan solas. Acá solo se arma el esqueleto.
 def scripts_datos(base, ver):
-    return (f'<script src="{base}descubrimientos.js?v={version("descubrimientos.js")}"></script>\n'
-            f'<script src="{base}{CARPETA}/rutas.js?v={version(CARPETA + "/rutas.js")}"></script>\n'
-            f'<script src="{base}js/estadisticas.js?v={ver}"></script>')
+    return (f'<script src="{base}descubrimientos.js?v={version("descubrimientos.js")}" defer></script>\n'
+            f'<script src="{base}{CARPETA}/rutas.js?v={version(CARPETA + "/rutas.js")}" defer></script>\n'
+            f'<script src="{base}js/estadisticas.js?v={ver}" defer></script>')
 
 
 def pagina_numeros(meses, conf, ver, og):

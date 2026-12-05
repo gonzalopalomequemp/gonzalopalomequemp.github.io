@@ -66,13 +66,35 @@
  }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,800;0,900;1,400&family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../../css/variables.css?v=aee184ec">
-<link rel="stylesheet" href="../../css/base.css?v=aee184ec">
-<link rel="stylesheet" href="../../css/componentes.css?v=aee184ec">
-<link rel="stylesheet" href="../../css/sobre-mi.css?v=aee184ec">
+<link rel="icon" href="../../favicon.ico" sizes="48x48">
+<link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
+<link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../css/variables.css?v=a264312a">
+<link rel="stylesheet" href="../../css/base.css?v=a264312a">
+<link rel="stylesheet" href="../../css/componentes.css?v=a264312a">
+<link rel="stylesheet" href="../../css/sobre-mi.css?v=a264312a">
+<script type="application/ld+json" id="ld-migas">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Inicio",
+   "item": "https://gonzalopalomequemp.github.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Gonzalo Palomeque",
+   "item": "https://gonzalopalomequemp.github.io/en/about/"
+  }
+ ]
+}
+</script>
 </head>
 <body>
 <div lang="es"><a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -106,7 +128,7 @@
 
 <section class="envoltura perfil-intro" aria-label="Introduction">
   <figure class="retrato-ed grande">
-      <div class="retrato-marco"><img src="../../img/perfil.jpg" alt="Gonzalo Palomeque" width="800" height="800" loading="eager" decoding="async"></div>
+      <div class="retrato-marco"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/perfil-320.webp 320w, ../../img/opt/img/perfil-640.webp 640w, ../../img/opt/img/perfil-800.webp 800w" sizes="(max-width: 700px) 100vw, 50vw"><img src="../../img/perfil.jpg" alt="Gonzalo Palomeque" width="800" height="800" loading="eager" decoding="async"></picture></div>
       <figcaption><b>Gonzalo Palomeque</b><span>Montevideo, Uruguay</span></figcaption>
     </figure>
   <div class="perfil-intro-txt">
@@ -165,6 +187,6 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../js/comun.js?v=aee184ec" defer></script>
+<script src="../../js/comun.js?v=a264312a" defer></script>
 </body>
 </html>

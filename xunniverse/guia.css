@@ -209,3 +209,11 @@
   #zoomTxt{display:none}
   .xv-estado .xv-consejo{font-size:13px}
 }
+
+/* foco visible con teclado en los campos y botones de la pantalla de inicio y del constructor
+   (solo presentación: no cambia el funcionamiento del juego) */
+#lobby :is(input,select,button,a):focus-visible,#builder :is(input,select,button):focus-visible,#game :is(button,input):focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* avisos de inicio: el HTML los trae; una línea en <head> elige cuál se ve antes de pintar */
+#xvBienvenida,#xvInvitacion{display:none}
+.xv-nuevo #xvBienvenida,.xv-invitado #xvInvitacion{display:grid}

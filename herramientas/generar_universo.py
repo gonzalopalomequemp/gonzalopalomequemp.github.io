@@ -400,9 +400,45 @@ def submenu(base, activo):
             f'<ul>{lis}<li><a class="uni-jugar" href="{base}xunniverse/">Jugar</a></li></ul></div></nav>')
 
 
-def cabeza(titulo, desc, url, base, ver, og_img="", tipo="website", extra=""):
-    og_img = og_img or f"{base}xunniverse/img/logo.png"
+_OG = None
+
+
+def imagen_og():
+    """Imagen para compartir del universo (se crea una vez con Pillow, como las de las otras secciones)."""
+    global _OG
+    if _OG:
+        return _OG
+    ruta = "img/universo/og.jpg"
+    if not (RAIZ / ruta).exists():
+        try:
+            from PIL import Image, ImageDraw, ImageFont
+            fu = RAIZ / "herramientas/fuentes"
+            negra = ImageFont.truetype(str(fu / "Montserrat-Variable.ttf"), 150)
+            negra.set_variation_by_name("Black")
+            guion = ImageFont.truetype(str(fu / "CourierPrime-Bold.ttf"), 28)
+        except (ImportError, OSError):
+            _OG = "img/portada/hojeos-3-1280.jpg"
+            return _OG
+        img = Image.new("RGB", (1200, 630), (0, 0, 0))
+        d = ImageDraw.Draw(img)
+        d.rectangle((0, 0, 1200, 14), fill=(215, 40, 31))
+        d.text((72, 92), "INT. MESA DE JUEGO – NOCHE", font=guion, fill=(239, 91, 79))
+        d.text((64, 170), "XUNNIVERSE", font=negra, fill=(241, 238, 232))
+        d.line((72, 400, 560, 400), fill=(215, 40, 31), width=3)
+        d.text((72, 430), "Personajes · Mundos · Historias · Cartas", font=guion, fill=(241, 238, 232))
+        d.text((72, 480), "EL UNIVERSO DE GONZALO PALOMEQUE", font=guion, fill=(162, 157, 150))
+        (RAIZ / ruta).parent.mkdir(parents=True, exist_ok=True)
+        img.save(RAIZ / ruta, "JPEG", quality=86, optimize=True, progressive=True)
+        print("  creada", ruta)
+    _OG = ruta
+    return _OG
+
+
+def cabeza(titulo, desc, url, base, ver, og_img="", tipo="website", extra="", og_alt=""):
+    if not og_img:
+        og_img, og_alt = f"{base}{imagen_og()}", "Universo Xunniverse, de Gonzalo Palomeque"
     og_abs = SITIO + "/" + og_img.replace(base, "", 1) if og_img.startswith(base) else og_img
+    og_alt = og_alt or titulo
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head>
@@ -420,6 +456,7 @@ def cabeza(titulo, desc, url, base, ver, og_img="", tipo="website", extra=""):
 <meta property="og:description" content="{e(desc)}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{e(og_abs)}">
+<meta property="og:image:alt" content="{e(og_alt)}">
 <meta name="twitter:card" content="summary_large_image">
 {cabeza_comun(base, ["universo.css"], ver)}
 {extra}</head>
@@ -513,6 +550,11 @@ def pagina_ficha(f, anterior, siguiente, ctx, ver):
         desc = (f.get("logline") if es_hist else "") or next((sp.publico(x) for x in f.get("biografia", []) + f.get("descripcion", []) if sp.publico(x)), "") \
             or (por_id[f["cartas"][0]]["ds"] if f.get("cartas") else "")
     desc = desc or f"{etiqueta(f)} del universo {NOMBRE}, de {AUTOR}."
+    # la sinopsis de una historia es la misma que la de su página de proyecto: se aclara el contexto
+    if es_hist and NOMBRE not in desc:
+        desc = f"{NOMBRE}: {desc}"
+    if len(desc) < 70 and NOMBRE not in desc:
+        desc = f"{desc.rstrip('.')}. Ficha del universo {NOMBRE}, de {AUTOR}."
     if len(desc) > 160:
         desc = desc[:157].rsplit(" ", 1)[0] + "…"
 
@@ -604,7 +646,7 @@ def pagina_ficha(f, anterior, siguiente, ctx, ver):
           "author": {"@type": "Person", "name": AUTOR}}
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""{cabeza(f"{nombre} · {seccion} · {NOMBRE}", desc, url, base, ver, img if img and not f.get("spoiler") else "", "article",
-                 f'<script type="application/ld+json">{ld_json}</script>')}
+                 f'<script type="application/ld+json">{ld_json}</script>', og_alt=f"{nombre}, en el universo {NOMBRE}")}
 {submenu(base, carpeta + "/")}
 <main id="contenido" tabindex="-1">
 <article class="ficha-uni">
@@ -680,7 +722,7 @@ def pagina_entidades(ctx, ver):
     otras = [f for f in fichas.values() if f.get("categoria") != "entidad-primordial" and f.get("cartas")
              and re.search(r"\bentidad\b", por_id[f["cartas"][0]]["ds"], re.I) and not f.get("spoiler")]
     url = f"{SITIO}/{CARPETA}/entidades/"
-    return f"""{cabeza(f"Entidades primordiales · {NOMBRE} · {AUTOR}", "Las entidades primordiales del universo Xunniverse.", url, base, ver)}
+    return f"""{cabeza(f"Entidades primordiales · {NOMBRE} · {AUTOR}", "Las entidades primordiales del universo Xunniverse, el mundo compartido por las historias y el juego de cartas de Gonzalo Palomeque.", url, base, ver)}
 {submenu(base, "entidades/")}
 <main id="contenido" tabindex="-1">
 <header class="uni-cabecera chica cosmica"><div class="envoltura">
@@ -701,7 +743,7 @@ def pagina_historias(ctx, ver):
     items = "".join(
         f'<li class="historia-uni"><a href="{h["clave"]}/"><span class="uni-rot">{e(h["formato"])}{" · " + e(h["genero"]) if h.get("genero") else ""}</span>'
         f'<b>{e(h["titulo"])}</b><span class="hist-log">{e(h.get("logline", ""))}</span></a></li>' for h in historias.values())
-    return f"""{cabeza(f"Historias · {NOMBRE} · {AUTOR}", "Las historias que forman parte del universo Xunniverse.", url, base, ver)}
+    return f"""{cabeza(f"Historias · {NOMBRE} · {AUTOR}", "Las historias que forman parte del universo Xunniverse: novelas, películas, cómics y series de Gonzalo Palomeque que comparten personajes y mundos.", url, base, ver)}
 {submenu(base, "historias/")}
 <main id="contenido" tabindex="-1">
 <header class="uni-cabecera chica"><div class="envoltura">
@@ -731,7 +773,7 @@ def pagina_cronologia(ctx, ver):
     lista = (f'<ol class="cronologia">{"".join(items)}</ol>' if items else
              '<div class="uni-pendiente grande"><p><b>La cronología todavía no está escrita.</b></p>'
              '<p>Cuando cargues los acontecimientos en <code>datos/universo/cronologia.json</code>, aparecen acá en orden, con sus personajes, lugares e historias.</p></div>')
-    return f"""{cabeza(f"Cronología · {NOMBRE} · {AUTOR}", "La cronología del universo Xunniverse.", url, base, ver)}
+    return f"""{cabeza(f"Cronología · {NOMBRE} · {AUTOR}", "La cronología del universo Xunniverse: los acontecimientos de las historias de Gonzalo Palomeque, en orden.", url, base, ver)}
 {submenu(base, "cronologia/")}
 <main id="contenido" tabindex="-1">
 <header class="uni-cabecera chica"><div class="envoltura"><p class="uni-rot">{NOMBRE}</p><h1 class="uni-titulo">Cronología</h1></div></header>
@@ -769,7 +811,7 @@ def pagina_cartas(ver):
   <div class="vc-pie"><button class="visor-btn" type="button" id="vc-ant">← Anterior</button><button class="visor-btn" type="button" id="vc-sig">Siguiente →</button></div>
 </dialog>
 </main>
-{cierre(base, ver, f'<script src="../datos.js?v={ver}"></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>')}"""
+{cierre(base, ver, f'<script src="../datos.js?v={ver}" defer></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>')}"""
 
 
 def pagina_mapa(nodos, aristas, ver):
@@ -801,7 +843,7 @@ def pagina_mapa(nodos, aristas, ver):
   <details class="mapa-lista" id="mapa-lista"><summary>Ver las conexiones como lista</summary><div id="lista-conexiones"></div></details>
 </section>
 </main>
-{cierre(base, ver, f'<script src="../datos.js?v={ver}"></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>')}"""
+{cierre(base, ver, f'<script src="../datos.js?v={ver}" defer></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>')}"""
 
 
 def lista_conexiones_html(nodos, aristas):
@@ -854,7 +896,7 @@ def pagina_portada(ctx, nodos, ver):
                  ("mapa/", "Mapa", f"{len(nodos)} fichas conectadas", "Cómo se cruza todo.")]
     paneles = "".join(f'<li><a href="{r}"><span class="uni-rot">{c}</span><b>{t}</b><span>{d}</span></a></li>' for r, t, c, d in secciones)
     return f"""{cabeza(f"{NOMBRE} · El universo de {AUTOR}", "Xunniverse: el universo compartido de las historias de Gonzalo Palomeque y su juego de cartas. Personajes, entidades, mundos, historias y cartas.", url, base, ver,
-                 extra=f'<script src="datos.js?v={ver}"></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>{chr(10)}')}
+                 extra=f'<script src="datos.js?v={ver}" defer></script>{chr(10)}<script src="{base}js/universo.js?v={ver}" defer></script>{chr(10)}')}
 {submenu(base, "")}
 <main id="contenido" tabindex="-1">
 <header class="uni-portada">

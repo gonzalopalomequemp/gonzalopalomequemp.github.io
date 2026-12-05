@@ -14,22 +14,17 @@
 
   // ===================================================== Bienvenida (primera visita) o invitación (?sala=)
   function bienvenida() {
+    // Los dos avisos ya están en el HTML; una línea en <head> elige cuál se ve (así no empujan la pantalla).
     const sala = params.get('sala');
-    const lobby = q('#lobby'), grid = q('#lobby .lobby-grid');
+    const b = q('#xvBienvenida'), inv = q('#xvInvitacion');
     if (sala) {
-      const aviso = el(`<section class="xv-aviso" role="region" aria-label="Invitación">
-        <h2>Te invitaron a la sala <b>${esc(sala.toUpperCase())}</b></h2>
-        <ol><li>Escribí tu nombre.</li><li>Elegí un mazo (si no tenés, dejá «Mazo al azar»).</li><li>Tocá <b>Unirme</b>.</li></ol>
-        <p class="hint">¿Nunca jugaste? Podés hacer el tutorial antes: tu rival puede esperarte con la sala abierta.</p></section>`);
-      grid.before(aviso);
+      q('#xvSalaCodigo').textContent = sala.toUpperCase();
+      if (b) b.remove();
       return;
     }
-    if (LSg.get('xv_guia_vista', false)) return;
-    const b = el(`<section class="xv-aviso" id="xvBienvenida" role="region" aria-label="Bienvenida">
-      <h2>¿Es tu primera vez en Xunniverse?</h2>
-      <p>Es un juego de cartas para dos. Bajás cartas como Minerales, con ellos Invocás Personajes y atacás hasta dejar en 0 la Vida de tu rival.</p>
-      <div class="xv-aviso-acts"><button class="main" type="button" data-b="tuto">Aprender a jugar</button><button class="ghost" type="button" data-b="tour">Ver cómo se usa esta pantalla</button><button class="ghost" type="button" data-b="no">Ya sé jugar</button></div></section>`);
-    grid.before(b);
+    if (inv) inv.remove();
+    if (!b) return;
+    if (LSg.get('xv_guia_vista', false)) { b.remove(); return; }
     b.addEventListener('click', e => {
       const x = e.target.closest('[data-b]'); if (!x) return;
       LSg.set('xv_guia_vista', true); b.remove();

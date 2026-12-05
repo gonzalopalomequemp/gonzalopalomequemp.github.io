@@ -5,12 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Xunniverse · Juego online</title>
 <meta name="description" content="Xunniverse, juego de cartas para dos jugadores de Gonzalo Palomeque. Mesa virtual para jugar online.">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/xunniverse/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_UY">
+<meta property="og:site_name" content="Gonzalo Palomeque">
+<meta property="og:title" content="Xunniverse · Juego de cartas online">
+<meta property="og:description" content="Xunniverse, juego de cartas para dos jugadores de Gonzalo Palomeque. Mesa virtual para jugar online contra un amigo o contra Kotar, la IA del juego.">
+<meta property="og:url" content="https://gonzalopalomequemp.github.io/xunniverse/">
+<meta property="og:image" content="https://gonzalopalomequemp.github.io/img/universo/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Xunniverse, el universo y juego de cartas de Gonzalo Palomeque">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=46">
-<link rel="stylesheet" href="guia.css?v=50">
+<link rel="stylesheet" href="guia.css?v=52">
 <script src="js/mqtt.min.js"></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "VideoGame",
+ "name": "Xunniverse",
+ "url": "https://gonzalopalomequemp.github.io/xunniverse/",
+ "description": "Juego de cartas para dos jugadores. Mesa virtual para jugar online contra un amigo o contra Kotar, la IA del juego.",
+ "genre": "Juego de cartas",
+ "numberOfPlayers": {
+  "@type": "QuantitativeValue",
+  "value": 2
+ },
+ "playMode": [
+  "MultiPlayer",
+  "SinglePlayer"
+ ],
+ "gamePlatform": "Navegador web",
+ "inLanguage": "es",
+ "author": {
+  "@type": "Person",
+  "name": "Gonzalo Palomeque",
+  "url": "https://gonzalopalomequemp.github.io/"
+ }
+}
+</script>
+<script>/* decide antes de pintar qué aviso de inicio se ve (ver inicio.js) */try{var xq=new URLSearchParams(location.search).get('sala');document.documentElement.classList.add(xq?'xv-invitado':(localStorage.getItem('xv_guia_vista')==='true'?'xv-visto':'xv-nuevo'))}catch(e){}</script>
 </head>
 <body>
 <div id="stars"></div>
@@ -23,6 +61,17 @@
     <p>Juego de cartas para dos jugadores · mesa online</p>
   </header>
 
+  <!-- avisos de inicio (inicio.js): están en el HTML para que no empujen la pantalla al aparecer -->
+  <section class="xv-aviso" id="xvBienvenida" role="region" aria-label="Bienvenida">
+    <h2>¿Es tu primera vez en Xunniverse?</h2>
+    <p>Es un juego de cartas para dos. Bajás cartas como Minerales, con ellos Invocás Personajes y atacás hasta dejar en 0 la Vida de tu rival.</p>
+    <div class="xv-aviso-acts"><button class="main" type="button" data-b="tuto">Aprender a jugar</button><button class="ghost" type="button" data-b="tour">Ver cómo se usa esta pantalla</button><button class="ghost" type="button" data-b="no">Ya sé jugar</button></div>
+  </section>
+  <section class="xv-aviso" id="xvInvitacion" role="region" aria-label="Invitación">
+    <h2>Te invitaron a la sala <b id="xvSalaCodigo"></b></h2>
+    <ol><li>Escribí tu nombre.</li><li>Elegí un mazo (si no tenés, dejá «Mazo al azar»).</li><li>Tocá <b>Unirme</b>.</li></ol>
+    <p class="hint">¿Nunca jugaste? Podés hacer el tutorial antes: tu rival puede esperarte con la sala abierta.</p>
+  </section>
   <div class="lobby-grid">
     <div class="panel">
       <h2>1 · Tu nombre</h2>
@@ -162,7 +211,7 @@
 <script src="rules.js?v=46"></script>
 <script src="app.js?v=47"></script>
 <script src="guia.js?v=50"></script>
-<script src="inicio.js?v=48"></script>
+<script src="inicio.js?v=52"></script>
 <script src="ayuda-mazo.js?v=50"></script>
 <script src="bot.js?v=46"></script>
 </body>

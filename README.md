@@ -52,12 +52,18 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
   generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
   generar_sobre_mi.py      «Sobre mí» de index.html, sobre-mi/ y en/about/ ← datos/sobre-mi.json + cortos + proyectos
+  optimizar_imagenes.py    Versiones WebP en varios tamaños (img/opt/) y <picture> en todas las páginas
+  seo.py                   Datos estructurados del sitio, migas de pan en cada página y 404.html
   nueva_pagina.py          Crea una página nueva con el diseño del sitio
   comun.py                 Cabecera, menú, pie y sitemap compartidos
   leer_descubrimientos.py  Lee descubrimientos.js sin modificarlo
   fuentes/                 Montserrat y Courier Prime (licencia OFL) para las imágenes para compartir
 
 img/                       Imágenes (ver «Imágenes» más abajo)
+  opt/                     Versiones WebP generadas: no se editan, se rehacen solas
+  icono.svg, apple-touch-icon.png, icono-*.png   Íconos del sitio (favicon.ico está en la raíz)
+fuentes/                   Montserrat y Courier Prime en WOFF2, servidas por el propio sitio (licencia OFL)
+404.html                   Página «no encontrada» (generada por seo.py)
 
 obra/<corto>/              ┐
 proyectos/<proyecto>/      │
@@ -234,6 +240,19 @@ Crea `prensa/index.html` con la cabecera, el menú, los estilos y el pie del sit
 Están todos en `css/variables.css` (por ejemplo `--rojo`, `--hueso`, `--sans`, `--margen`). Cambiar una variable la cambia en todo el sitio; no hace falta tocar los demás CSS.
 
 ---
+
+## Rendimiento, SEO y accesibilidad (lo que hace solo el sitio)
+
+- **Imágenes:** `generar_sitio.py` termina con `optimizar_imagenes.py`. Cada JPG o PNG propio se sirve en WebP en el tamaño que necesita cada pantalla (`<picture>` + `srcset`), con el JPG como respaldo, y con ancho y alto declarados para que la página no salte. Las imágenes nuevas se procesan solas la primera vez (necesita Pillow: `pip install pillow`). Para excluir una imagen: atributo `data-sin-opt`.
+- **Fuentes:** Montserrat y Courier Prime están en `fuentes/` y se declaran al principio de `css/base.css`. Ya no se cargan desde Google Fonts. Cómo se armó el archivo de Montserrat: `herramientas/fuentes/LEEME.txt`.
+- **SEO:** cada página tiene título, descripción, URL canónica, Open Graph y tarjeta de Twitter. `seo.py` agrega los datos estructurados de la persona y del sitio en la portada y las migas de pan en todas las páginas, y escribe `404.html`.
+- **Accesibilidad:** enlace «Saltar al contenido», foco visible, contraste AA y áreas táctiles de 44 px. Las animaciones se apagan con «reducir movimiento».
+
+**Medir con Lighthouse la versión publicada:**
+1. Abrí la página en Chrome, en una ventana de incógnito (las extensiones alteran el resultado).
+2. Abrí las herramientas de desarrollo (F12) → pestaña **Lighthouse**, elegí **Móvil** o **Escritorio** y tocá **Analizar la carga de la página**.
+3. Repetilo tres veces y quedate con el valor del medio: el rendimiento varía de una medición a otra.
+4. También sirve <https://pagespeed.web.dev/>, que además muestra datos de visitantes reales (Core Web Vitals) cuando el sitio tiene suficiente tráfico.
 
 ## Probar antes de publicar
 

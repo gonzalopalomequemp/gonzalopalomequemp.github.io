@@ -12,6 +12,8 @@
   const norm = t => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
   const TIPOS = { P: 'Personaje', U: 'Ubicación', O: 'Objeto' };
   const img = id => `${RAIZ}xunniverse/img/ORG-${String(id).padStart(3, '0')}.jpg`;
+  // versiones WebP de las cartas (las crea herramientas/optimizar_imagenes.py en img/opt/)
+  const webp = id => { const n = `${RAIZ}img/opt/xunniverse/img/ORG-${String(id).padStart(3, '0')}`; return `${n}-320.webp 320w, ${n}-478.webp 478w`; };
 
   // =================================================== Índices con filtros (personajes, mundos)
   const formIndice = document.querySelector('form[data-filtro-de="indice"]');
@@ -92,8 +94,8 @@
     function pintar(reiniciar) {
       if (reiniciar) { vistos = 0; lista.innerHTML = ''; }
       const desde = vistos; vistos = Math.min(res.length, vistos + POR);
-      lista.insertAdjacentHTML('beforeend', res.slice(desde, vistos).map((c, k) => `<li><button type="button" data-i="${desde + k}" aria-label="Ver la carta ${esc(c.n)}">
-        <img src="${img(c.id)}" alt="" width="478" height="668" loading="lazy" decoding="async"><b>${esc(c.n)}</b><small>${TIPOS[c.t]}${c.af.length ? ' · ' + esc(c.af.join(', ')) : ''}${c.r ? ' · ' + esc(c.r) : ''}</small></button></li>`).join(''));
+      lista.insertAdjacentHTML('beforeend', res.slice(desde, vistos).map((c, k) => `<li><button type="button" data-i="${desde + k}"><span class="sr">Ver la carta </span>
+        <picture><source type="image/webp" srcset="${webp(c.id)}" sizes="auto, (max-width: 700px) 45vw, 220px"><img src="${img(c.id)}" alt="" width="478" height="668" loading="lazy" decoding="async"></picture><b>${esc(c.n)}</b><small>${TIPOS[c.t]}${c.af.length ? ' · ' + esc(c.af.join(', ')) : ''}${c.r ? ' · ' + esc(c.r) : ''}</small></button></li>`).join(''));
       cuenta.textContent = res.length ? `Mostrando ${vistos} de ${res.length} cartas` : 'Ninguna carta cumple esos filtros.';
       mas.hidden = vistos >= res.length;
       mas.textContent = `Mostrar más (${Math.min(POR, res.length - vistos)} de ${res.length - vistos})`;

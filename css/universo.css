@@ -205,7 +205,9 @@
 .mapa-uni{padding-top:36px;padding-bottom:64px}
 .leyenda{list-style:none;display:flex;flex-wrap:wrap;gap:8px 18px;font-size:var(--fs-chico);margin-bottom:10px}
 .leyenda li{display:flex;align-items:center;gap:6px}
-.mapa-lienzo{position:relative;border:3px solid var(--hueso);background:#05020C;box-shadow:8px 8px 0 var(--cosmos);min-height:200px}
+.mapa-lienzo{position:relative;border:3px solid var(--hueso);background:#05020C;box-shadow:8px 8px 0 var(--cosmos);min-height:200px;aspect-ratio:1/.62}
+/* el alto queda reservado con la misma proporción que usa js/universo.js: el mapa no empuja la página al dibujarse */
+@media (max-width:660px){.mapa-lienzo{aspect-ratio:1/1.05}}
 .mapa-lienzo svg{display:block;width:100%;height:auto}
 .n-personaje{fill:var(--n-personaje)}.n-entidad{fill:var(--n-entidad)}.n-lugar{fill:var(--n-lugar)}.n-objeto,.n-carta{fill:var(--n-objeto)}.n-historia{fill:var(--n-historia)}
 .leyenda svg *{stroke:#000;stroke-width:1}
@@ -219,7 +221,7 @@
 .mapa-lienzo .atenuado{opacity:.12}
 .mapa-lienzo .tip{position:absolute;pointer-events:none;background:var(--hueso);color:#000;font:700 var(--fs-mini) var(--sans);padding:6px 10px;box-shadow:3px 3px 0 var(--cosmos);max-width:280px}
 .mapa-lista{margin-top:26px}
-.mapa-lista>summary{cursor:pointer;font:700 var(--fs-chico) var(--guion);color:var(--cosmos-texto)}
+.mapa-lista>summary{cursor:pointer;min-height:var(--toque);display:flex;align-items:center;font:700 var(--fs-chico) var(--guion);color:var(--cosmos-texto)}
 .lista-conexiones{list-style:none;columns:2 340px;column-gap:40px;margin-top:16px}
 .lista-conexiones>li{break-inside:avoid;padding:10px 0;border-bottom:1px solid var(--linea)}
 .lista-conexiones>li[hidden]{display:none}
