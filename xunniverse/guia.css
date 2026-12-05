@@ -10,7 +10,7 @@
 .xv-fases{list-style:none;display:flex;flex-wrap:wrap;gap:4px;counter-reset:fase}
 .xv-fases li{counter-increment:fase;font-size:12.5px;font-weight:600;color:var(--mut);padding:3px 9px 3px 7px;border:1px solid transparent;border-radius:6px}
 .xv-fases li::before{content:counter(fase) " ";color:var(--vio2);font-weight:800}
-.xv-fases li.hecha{opacity:.55;text-decoration:line-through;text-decoration-thickness:1px}
+.xv-fases li.hecha{color:#9d90bd;text-decoration:line-through;text-decoration-thickness:1px}
 .xv-fases li.actual{color:#fff;border-color:var(--vio2);background:rgba(139,61,255,.22)}
 .xv-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
 .xv-chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line)}
@@ -138,3 +138,74 @@
   .xv-tuto-acts .main{flex:1}
 }
 :is(.xv-tuto,.xv-tour,.xv-aviso,.xv-modo) :focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* =========================================================
+   reglas.html
+   ========================================================= */
+.xv-reglas{font-size:15.5px;line-height:1.6}
+.xv-saltar{position:absolute;left:-9999px;top:8px;background:#fff;color:#000;padding:8px 12px;border-radius:6px;z-index:10}
+.xv-saltar:focus{left:8px}
+.xv-r-cab{max-width:1100px;margin:0 auto;padding:28px 18px 10px;display:grid;gap:8px}
+.xv-r-cab h1{font:400 clamp(28px,5vw,44px)/1.1 'Archivo Black',Inter,sans-serif;letter-spacing:.02em}
+.xv-r-cab p{color:var(--mut);max-width:70ch}
+.xv-reglas a{color:var(--vio2)}
+.xv-reglas a.main{color:#fff;text-decoration:none;display:inline-block}
+.xv-r-volver{font-weight:600;width:max-content}
+.xv-r-cuerpo{max-width:1100px;margin:0 auto;padding:10px 18px 40px;display:grid;grid-template-columns:220px minmax(0,1fr);gap:28px;align-items:start}
+.xv-r-indice{position:sticky;top:12px;padding:14px;border:1px solid var(--line);border-radius:10px;background:rgba(10,5,22,.8)}
+.xv-r-indice h2{font-size:12.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);margin-bottom:6px}
+.xv-r-indice ol{padding-left:20px;display:grid;gap:3px;font-size:14px}
+.xv-reglas main{display:grid;gap:26px;min-width:0}
+.xv-reglas main section{scroll-margin-top:12px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.xv-reglas main h2{font:400 22px/1.25 'Archivo Black',Inter,sans-serif;margin-bottom:10px}
+.xv-reglas main ul,.xv-reglas main ol{padding-left:22px;display:grid;gap:6px}
+.xv-reglas main p+p,.xv-reglas main p+ul,.xv-reglas main ul+p,.xv-reglas main dl+ul{margin-top:10px}
+.xv-reglas main b{color:#fff}
+.xv-r-dl{display:grid;gap:8px}
+.xv-r-dl>div{padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:rgba(10,5,22,.6)}
+.xv-r-dl dt{font-weight:800;color:var(--vio2)}
+.xv-r-dl>div:target{border-color:var(--red)}
+.xv-r-nota{padding:10px 12px;border-left:3px solid var(--red);background:rgba(10,5,22,.6);font-size:14.5px}
+.xv-r-glos{margin-top:8px}
+.xv-r-volver-pie{text-align:center}
+@media (max-width:820px){
+  .xv-r-cuerpo{grid-template-columns:1fr}
+  .xv-r-indice{position:static}
+}
+
+/* =========================================================
+   Constructor de mazos (ayuda-mazo.js)
+   ========================================================= */
+.xv-mazo-ayuda{margin:0 10px 8px;border:1px solid var(--line);border-radius:8px;background:rgba(7,4,15,.6);font-size:12.5px;line-height:1.45}
+.xv-mazo-ayuda summary{padding:8px 10px;cursor:pointer;font-weight:700;color:var(--vio2)}
+.xv-mazo-ayuda>div{padding:0 10px 10px;display:grid;gap:6px}
+.xv-mazo-ayuda a{color:var(--vio2)}
+.dl .c{background:#6a22d6}
+.xv-mazo-ayuda ul{padding-left:18px;display:grid;gap:4px}
+.xv-check{list-style:none;margin:0 10px 8px;display:grid;gap:4px;font-size:12px;line-height:1.4}
+.xv-check li{padding:5px 8px;border-radius:6px;border:1px solid var(--line)}
+.xv-check li.ok{border-color:rgba(61,220,132,.55)}
+.xv-check li.ok::before{content:"✔ ";color:var(--ok);font-weight:800}
+.xv-check li.ojo{border-color:rgba(255,182,31,.6)}
+.xv-check li.ojo::before{content:"! ";color:#ffb61f;font-weight:800}
+.pc .xv-pc-info{position:absolute;left:5px;top:24%;width:26px;height:26px;border-radius:50%;background:rgba(7,4,15,.85);border:1px solid var(--line2);color:#fff;font:700 13px/1 Inter,sans-serif;display:grid;place-items:center;z-index:2}
+.pc .xv-pc-info:hover{background:var(--vio)}
+.pc .xv-pc-info{cursor:zoom-in}
+.pc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+
+/* =========================================================
+   Mesa en celulares: mano y botones siempre a mano
+   ========================================================= */
+@media (max-width:900px){
+  #game .board{overflow:visible;min-width:0}   /* si no, la mano «pegajosa» queda atrapada dentro del tablero */
+  #game .infobar{flex-wrap:wrap;row-gap:6px}
+  #game .zone.field .slots{flex-wrap:wrap}
+  #game .row2{min-width:0}
+  #game .zone>label{letter-spacing:.4px}
+  #me>.infobar{position:sticky;bottom:calc(var(--hw)*1.4 + 22px);z-index:5;background:rgba(7,4,15,.94);padding:6px 4px;flex-wrap:wrap;border-top:1px solid var(--line)}
+  #me>.hand{position:sticky;bottom:0;z-index:5;background:rgba(7,4,15,.96);justify-content:flex-start;padding:6px 4px 10px;scroll-snap-type:x proximity}
+  #me>.hand .card{scroll-snap-align:start;flex:none}
+  #game{--hw:clamp(72px,21vw,104px)}
+  #zoomTxt{display:none}
+  .xv-estado .xv-consejo{font-size:13px}
+}

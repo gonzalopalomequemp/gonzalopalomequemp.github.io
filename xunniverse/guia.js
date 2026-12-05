@@ -146,6 +146,12 @@ const XGuia = (() => {
     toast('No se pudo completar esa acción. La partida sigue: revisá la mesa y probá de nuevo.', 4200);
   }
 
-  return { verCarta, glosario, errorAmable, render() { crearPanel(); pintarEstado() }, LSg, el };
+  function textosAlternativos() {
+    document.querySelectorAll('#game img:not([alt])').forEach(im => {
+      const c = im.closest('[data-id]'); const k = c && BY[c.dataset.id];
+      im.alt = k ? k.n : 'Carta boca abajo';
+    });
+  }
+  return { verCarta, glosario, errorAmable, render() { crearPanel(); pintarEstado(); textosAlternativos() }, LSg, el };
 })();
 window.XGuia = XGuia;   // app.js la busca como window.XGuia

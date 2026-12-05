@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Reglas y glosario · Xunniverse</title>
+<meta name="description" content="Reglamento completo de Xunniverse, el juego de cartas para dos jugadores de Gonzalo Palomeque: turno, Minerales, Invocación, Resonancia, combate, efectos y glosario.">
+<link rel="canonical" href="https://gonzalopalomequemp.github.io/xunniverse/reglas.html">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=46">
+<link rel="stylesheet" href="guia.css?v=50">
+</head>
+<body class="xv-reglas">
+<div id="stars"></div>
+<a class="xv-saltar" href="#contenido">Saltar al contenido</a>
+<header class="xv-r-cab">
+  <a href="./" class="xv-r-volver">← Volver al juego</a>
+  <h1>Reglas de Xunniverse</h1>
+  <p>Todo lo que aplica la mesa online, explicado paso a paso. Si es tu primera vez, el <a href="./">tutorial interactivo</a> del inicio es la forma más rápida de empezar.</p>
+</header>
+
+<div class="xv-r-cuerpo">
+<nav class="xv-r-indice" aria-label="Índice de las reglas">
+  <h2>Índice</h2>
+  <ol>
+    <li><a href="#objetivo">Objetivo y preparación</a></li>
+    <li><a href="#cartas">Tipos de carta</a></li>
+    <li><a href="#turno">El turno</a></li>
+    <li><a href="#minerales">Minerales</a></li>
+    <li><a href="#invocar">Invocar, Ubicaciones y Objetos</a></li>
+    <li><a href="#resonancia">Resonancia</a></li>
+    <li><a href="#combate">Combate</a></li>
+    <li><a href="#efectos">Efectos y zonas</a></li>
+    <li><a href="#fin">Fin de la partida</a></li>
+    <li><a href="#mazos">Armar un mazo</a></li>
+    <li><a href="#online">Jugar online</a></li>
+    <li><a href="#glosario">Glosario</a></li>
+  </ol>
+</nav>
+
+<main id="contenido">
+<section id="objetivo">
+  <h2>1. Objetivo y preparación</h2>
+  <ul>
+    <li>Juegan dos personas. Cada una empieza con <b>60 de Vida</b> y un mazo de <b>35 cartas</b>.</li>
+    <li>Al empezar, cada jugador roba <b>4 cartas</b>. El juego sortea quién empieza.</li>
+    <li><b>Mulligan:</b> una sola vez por partida, antes de jugar tu primera carta, podés devolver tu mano al mazo, barajar y robar 4 cartas nuevas.</li>
+    <li>Ganás cuando la Vida de tu rival llega a 0 o menos, o cuando tu rival tiene que robar y no le quedan cartas en el mazo.</li>
+  </ul>
+</section>
+
+<section id="cartas">
+  <h2>2. Tipos de carta</h2>
+  <dl class="xv-r-dl">
+    <div><dt>Personaje</dt><dd>Se Invoca al Campo de batalla pagando su Coste. Tiene Ataque y Defensa. Hay Personajes <b>sin efecto</b> y Personajes <b>con efecto</b> (con habilidades escritas en la carta).</dd></div>
+    <div><dt>Ubicación</dt><dd>Un lugar con efectos para tu lado de la mesa. Se juega pagando su Coste y va a tu Zona de ubicación.</dd></div>
+    <div><dt>Objeto</dt><dd>Se Equipa a uno de tus Personajes y le da bonos o habilidades.</dd></div>
+  </dl>
+  <p>Cada carta indica su <b>afinidad</b> (su color) y, si puede ser Mineral, el <b>color de Mineral</b> y cuánto aporta. Hay cuatro rarezas: Normal, Rara, SuperRara y UltraRara.</p>
+</section>
+
+<section id="turno">
+  <h2>3. El turno</h2>
+  <ol class="xv-r-fases">
+    <li><b>Inicio.</b> Tus Personajes Caídos se Reaniman, tus Minerales se Recargan y robás 1 carta. Quien empieza la partida no roba en su primer turno. También se aplican los efectos de inicio de turno.</li>
+    <li><b>Minerales e Invocación.</b> En cualquier orden: bajás cartas a Minerales, Invocás Personajes, jugás tu Ubicación y Equipás un Objeto.</li>
+    <li><b>Combate.</b> Tus Personajes En pie atacan, uno por vez. Cuando pasás a Combate ya no podés Invocar en ese turno.</li>
+    <li><b>Final.</b> Si tenés más de 6 cartas en la mano, descartás hasta quedarte con 6. Después le toca a tu rival.</li>
+  </ol>
+  <p class="xv-r-nota">En la mesa, el panel «Tu turno» marca la fase actual y qué acciones tenés disponibles. Las cartas de tu mano que podés jugar tienen borde verde.</p>
+</section>
+
+<section id="minerales">
+  <h2>4. Minerales</h2>
+  <ul>
+    <li>Los Minerales son la energía para pagar Costes. Se bajan desde la mano a tu Zona de minerales.</li>
+    <li>Solo pueden ser Mineral los <b>Personajes con efecto</b> y las <b>Ubicaciones</b>. Los Personajes sin efecto y los Objetos, no.</li>
+    <li>Podés bajar hasta <b>2 cartas por turno</b> a Minerales (algunas Ubicaciones permiten 3).</li>
+    <li>Cada Mineral aporta el valor que indica la carta y tiene uno o más colores.</li>
+    <li>Al pagar, los Minerales usados se <b>Agotan</b>. Se Recargan al inicio de tu siguiente turno.</li>
+  </ul>
+</section>
+
+<section id="invocar">
+  <h2>5. Invocar, Ubicaciones y Objetos</h2>
+  <ul>
+    <li><b>Invocar:</b> pagás el Coste del Personaje Agotando Minerales y lo ponés en tu Campo de batalla. El juego propone la combinación de Minerales que menos sobra, priorizando que la carta resuene, y te la muestra antes de confirmar.</li>
+    <li>Podés tener hasta <b>5 Personajes</b> en el Campo de batalla.</li>
+    <li><b>Ubicación:</b> tenés una sola. Si jugás otra, la anterior se Destruye.</li>
+    <li><b>Equipar:</b> un Objeto por turno, a uno de tus Personajes. Algunos Objetos piden un Personaje en particular o de cierto Coste. Si el Personaje queda Caído, sus Objetos se Destruyen.</li>
+    <li>Algunas cartas cambian estas reglas (por ejemplo, bajan Costes o limitan las Invocaciones): lo dice su efecto y el juego lo aplica solo.</li>
+  </ul>
+</section>
+
+<section id="resonancia">
+  <h2>6. Resonancia</h2>
+  <p>Si al pagar una carta usás al menos un Mineral de un color igual a la afinidad de la carta, la carta <b>resuena</b>. En ese caso se activa la línea de su efecto marcada «(Resonancia)».</p>
+  <p class="xv-r-nota">Ejemplo: un Personaje de afinidad Verde resuena si entre los Minerales que lo pagan hay al menos uno Verde.</p>
+</section>
+
+<section id="combate">
+  <h2>7. Combate</h2>
+  <ul>
+    <li>Cada Personaje En pie puede atacar una vez por turno, incluso el turno en que lo Invocaste.</li>
+    <li>En el <b>primer turno de cada jugador nadie ataca</b>.</li>
+    <li>Al atacar a un Personaje se compara el <b>Ataque</b> del que ataca con la <b>Defensa</b> del que defiende, con todos los bonos:
+      <ul><li>Ataque mayor que Defensa: el defensor queda <b>Caído</b>.</li><li>Ataque menor que Defensa: el que ataca queda <b>Caído</b>.</li><li>Empate: quedan Caídos los dos.</li></ul></li>
+    <li>Atacar a un Personaje que ya está Caído lo <b>Destruye</b>.</li>
+    <li>Un Personaje Caído no puede atacar. Al inicio de tu turno se Reanima.</li>
+    <li>Si tu rival no tiene Personajes En pie, podés atacar su <b>Vida</b> o su <b>Ubicación</b>.</li>
+  </ul>
+</section>
+
+<section id="efectos">
+  <h2>8. Efectos y zonas</h2>
+  <p>Los efectos empiezan con la zona donde funcionan, entre paréntesis:</p>
+  <dl class="xv-r-dl">
+    <div><dt>(Campo de batalla)</dt><dd>Funciona mientras el Personaje (o el Objeto Equipado) está en el Campo de batalla.</dd></div>
+    <div><dt>(Zona de ubicación)</dt><dd>Funciona mientras la carta es tu Ubicación.</dd></div>
+    <div><dt>(Resonancia)</dt><dd>Se activa si la carta resonó al pagarla.</dd></div>
+    <div><dt>(Zona de minerales)</dt><dd>Funciona mientras la carta es uno de tus Minerales. Si un efecto pide Agotarla, ese Mineral ya no paga en ese turno.</dd></div>
+    <div><dt>(Zona de descartes)</dt><dd>Funciona mientras la carta está en tu Zona de descartes.</dd></div>
+    <div><dt>(Mano)</dt><dd>Se usa o se aplica desde tu mano.</dd></div>
+  </dl>
+  <ul>
+    <li>Los efectos «Al Invocar», de inicio de turno, de Resonancia, «cuando ataca», «cuando deja Caído», los bonos y las protecciones se aplican solos. Si son opcionales, el juego te pregunta.</li>
+    <li>Los efectos «Una vez por turno» o «Una vez por partida» se usan desde el menú de la carta o el botón <b>Efectos</b>. El juego controla que no los repitas.</li>
+  </ul>
+</section>
+
+<section id="fin">
+  <h2>9. Fin de la partida</h2>
+  <ul>
+    <li>Pierde quien llega a 0 de Vida o menos.</li>
+    <li>Quien tiene que robar con el mazo vacío pierde al final de ese turno.</li>
+  </ul>
+</section>
+
+<section id="mazos">
+  <h2>10. Armar un mazo</h2>
+  <ul>
+    <li>El reglamento pide <b>35 cartas</b>.</li>
+    <li>Proporción recomendada (el juego te deja guardar el mazo igual si no la cumplís): Personajes sin efecto 12–15, Personajes con efecto 8–10, Objetos 5–7, Ubicaciones 3–5.</li>
+    <li>Los Personajes con efecto y las Ubicaciones son tus Minerales posibles: si tenés pocos, te va a costar pagar.</li>
+    <li>Para resonar, conviene que los colores de tus Minerales coincidan con las afinidades de tus Personajes.</li>
+    <li>Tus mazos se guardan en este navegador. Con el botón «Código» podés copiar un mazo para compartirlo o pegar uno que te pasaron.</li>
+  </ul>
+</section>
+
+<section id="online">
+  <h2>11. Jugar online</h2>
+  <ol>
+    <li>Uno de los dos toca <b>Crear sala</b>. Aparece un código de sala y un enlace para copiar o compartir.</li>
+    <li>El otro abre el enlace (o escribe el código), elige nombre y mazo, y toca <b>Unirme</b>.</li>
+    <li>Cuando se conectan, el juego sortea quién empieza. En la mesa hay chat y un registro de todo lo que pasa.</li>
+    <li>Los dos necesitan internet. Si no conecta, probá desde otra red.</li>
+    <li>No cierres ni recargues la pestaña durante la partida: si la sala se pierde, hay que volver a crearla.</li>
+  </ol>
+  <p class="xv-r-nota">¿Querés practicar solo? Tocá <b>Jugar contra la IA</b>: Kotar juega con las mismas reglas y usa los efectos de sus cartas.</p>
+</section>
+
+<section id="glosario">
+  <h2>12. Glosario</h2>
+  <label class="xv-lbl" for="glosBuscar">Buscar un término</label>
+  <input id="glosBuscar" class="xv-glos-buscar" type="search" autocomplete="off">
+  <dl class="xv-r-dl xv-r-glos">
+    <div id="g-afinidad"><dt>Afinidad</dt><dd>El color de una carta: Rojo, Verde, Azul, Amarillo, Negro o Blanco. Algunas no tienen.</dd></div>
+    <div id="g-agotar"><dt>Agotar</dt><dd>Usar un Mineral para pagar. Queda girado y no vuelve a pagar hasta que se Recarga.</dd></div>
+    <div id="g-ataque"><dt>Ataque</dt><dd>La fuerza de un Personaje cuando ataca. Se compara con la Defensa del que defiende.</dd></div>
+    <div id="g-caido"><dt>Caído</dt><dd>Personaje que perdió un combate (o quedó así por un efecto). No puede atacar; si lo atacan, se Destruye. Se Reanima al inicio del turno de su dueño.</dd></div>
+    <div id="g-campo"><dt>Campo de batalla</dt><dd>Zona donde están tus Personajes en juego. Máximo 5.</dd></div>
+    <div id="g-con-efecto"><dt>Con efecto / Sin efecto</dt><dd>Los Personajes con efecto tienen habilidades y pueden ser Mineral. Los sin efecto solo pelean con su Ataque y su Defensa.</dd></div>
+    <div id="g-coste"><dt>Coste</dt><dd>Cuánto Mineral hay que pagar para Invocar un Personaje o jugar una Ubicación.</dd></div>
+    <div id="g-defensa"><dt>Defensa</dt><dd>La resistencia de un Personaje cuando lo atacan.</dd></div>
+    <div id="g-descartar"><dt>Descartar</dt><dd>Mandar una carta de tu mano a la Zona de descartes.</dd></div>
+    <div id="g-destruir"><dt>Destruir</dt><dd>Mandar una carta del juego a la Zona de descartes de su dueño.</dd></div>
+    <div id="g-en-pie"><dt>En pie</dt><dd>Personaje que no está Caído: puede atacar y defender.</dd></div>
+    <div id="g-equipar"><dt>Equipar</dt><dd>Unir un Objeto de tu mano a uno de tus Personajes. Un Objeto por turno.</dd></div>
+    <div id="g-invocar"><dt>Invocar</dt><dd>Poner un Personaje de tu mano en el Campo de batalla pagando su Coste.</dd></div>
+    <div id="g-mazo"><dt>Mazo</dt><dd>Tus 35 cartas boca abajo. Robás de ahí.</dd></div>
+    <div id="g-mineral"><dt>Mineral</dt><dd>Carta en tu Zona de minerales que paga Costes. Solo pueden serlo los Personajes con efecto y las Ubicaciones. Hasta 2 por turno.</dd></div>
+    <div id="g-mulligan"><dt>Mulligan</dt><dd>Una vez por partida, antes de jugar tu primera carta: devolvés la mano, se baraja y robás 4 nuevas.</dd></div>
+    <div id="g-objeto"><dt>Objeto</dt><dd>Tipo de carta que se Equipa a un Personaje. Si el Personaje queda Caído, el Objeto se Destruye.</dd></div>
+    <div id="g-reanimar"><dt>Reanimar</dt><dd>Volver a poner En pie a un Personaje Caído. Pasa al inicio de tu turno o por efectos.</dd></div>
+    <div id="g-recargar"><dt>Recargar</dt><dd>Los Minerales Agotados vuelven a estar disponibles. Pasa al inicio de tu turno.</dd></div>
+    <div id="g-resonancia"><dt>Resonancia</dt><dd>Si pagás una carta con al menos un Mineral de su afinidad, resuena y se activa su línea «(Resonancia)».</dd></div>
+    <div id="g-robar"><dt>Robar</dt><dd>Pasar la primera carta del mazo a tu mano. Si tenés que robar y el mazo está vacío, perdés al final del turno.</dd></div>
+    <div id="g-ubicacion"><dt>Ubicación</dt><dd>Tipo de carta de lugar, con efectos para tu lado. Tenés una sola a la vez. También puede ser Mineral.</dd></div>
+    <div id="g-vida"><dt>Vida</dt><dd>Empieza en 60. Si llega a 0, perdés.</dd></div>
+    <div id="g-una-vez"><dt>Una vez por turno / por partida</dt><dd>Efectos que activás vos desde el menú de la carta o el botón Efectos. El juego controla que no se repitan.</dd></div>
+    <div id="g-zona-descartes"><dt>Zona de descartes</dt><dd>Donde van las cartas Destruidas o Descartadas.</dd></div>
+    <div id="g-zona-minerales"><dt>Zona de minerales</dt><dd>Donde están tus Minerales.</dd></div>
+    <div id="g-zona-ubicacion"><dt>Zona de ubicación</dt><dd>Donde está tu Ubicación.</dd></div>
+  </dl>
+  <p class="hint" id="glosVacio" hidden>No hay términos con esa palabra.</p>
+</section>
+<p class="xv-r-volver-pie"><a href="./" class="main">Volver al juego</a></p>
+</main>
+</div>
+<script>
+(() => {
+  const q = document.getElementById('glosBuscar'), items = [...document.querySelectorAll('.xv-r-glos > div')], vacio = document.getElementById('glosVacio');
+  const norm = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+  q.addEventListener('input', () => { let n = 0; items.forEach(it => { const ok = norm(it.textContent).includes(norm(q.value)); it.hidden = !ok; n += ok }); vacio.hidden = n > 0 });
+})();
+</script>
+</body>
+</html>

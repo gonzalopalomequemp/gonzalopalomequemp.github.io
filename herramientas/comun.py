@@ -155,6 +155,7 @@ def escribir_sitemap():
             ruta = pagina.parent.relative_to(RAIZ).as_posix()
             urls.append(f"{SITIO}/{ruta}/")
     urls.append(f"{SITIO}/xunniverse/")
+    urls.append(f"{SITIO}/xunniverse/reglas.html")
     mapa = ['<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     mapa += [f"  <url><loc>{u}</loc></url>" for u in urls]
