@@ -21,6 +21,7 @@ datos/                     ← CONTENIDO EDITABLE
   portada.js               Showreel, fotogramas de fondo y novedades de la portada
   cuaderno.json            Textos y categorías del «Cuaderno de guionista»
   servicios.json           Servicios, «Cómo trabajo», preguntas frecuentes, contacto, redes y Formspree
+  sobre-mi.json            Biografías (castellano e inglés), áreas, formación, reconocimientos académicos y campos opcionales
 
 css/                       ← ESTILOS
   variables.css            Colores, tipografías, márgenes y tamaños (único lugar donde se definen)
@@ -32,6 +33,7 @@ css/                       ← ESTILOS
   fuera-de-guion.css       Revista, catálogo y reseñas
   cuaderno.css             Portada editorial y lectura del «Cuaderno de guionista»
   servicios.css            Servicios, «Cómo trabajo», preguntas frecuentes y formulario de contacto
+  sobre-mi.css             Retrato, biografía, trayectoria y reconocimientos (portada, /sobre-mi/ y /en/about/)
 
 js/                        ← COMPORTAMIENTO
   comun.js                 Menú móvil, visor de imágenes, compartir enlace (todas las páginas)
@@ -49,6 +51,7 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
   generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
+  generar_sobre_mi.py      «Sobre mí» de index.html, sobre-mi/ y en/about/ ← datos/sobre-mi.json + cortos + proyectos
   nueva_pagina.py          Crea una página nueva con el diseño del sitio
   comun.py                 Cabecera, menú, pie y sitemap compartidos
   leer_descubrimientos.py  Lee descubrimientos.js sin modificarlo
@@ -99,6 +102,34 @@ Las secciones Servicios y Contacto de la portada se arman desde `datos/servicios
 4. Mandá un mensaje de prueba desde la web. La primera vez, Formspree te pide confirmar el formulario por correo.
 
 Con el endpoint, el botón dice «Enviar consulta» y muestra «Tu consulta se envió» solo cuando Formspree responde que la recibió. Si falla, lo dice, conserva lo escrito y ofrece abrir el mensaje en el programa de correo. Si el valor no tiene la forma de un endpoint de Formspree, el script lo avisa y el formulario sigue usando el correo. Para volver al correo, dejá `"formspree": ""`. El endpoint no es una clave secreta: Formspree lo diseña para estar en páginas públicas.
+
+### Sobre mí (`datos/sobre-mi.json`)
+
+«Sobre mí» tiene tres lugares:
+- el bloque de la portada, entre las marcas `<!-- SOBRE-MI:INICIO -->` … `<!-- SOBRE-MI:FIN -->`;
+- la página completa `/sobre-mi/`;
+- la versión en inglés `/en/about/`.
+
+Los tres se arman desde `datos/sobre-mi.json` con `python3 herramientas/generar_sitio.py`.
+
+Lo que sale solo de otros archivos (no hace falta repetirlo):
+- **Obras y premios de cine:** de `datos/cortos.json`. Un corto o un premio nuevo ahí aparece solo en la trayectoria y en «Reconocimientos cinematográficos».
+- **Proyectos en desarrollo:** de `datos/proyectos.json`.
+- **Correo y redes:** de `datos/servicios.json`.
+
+Campos de `datos/sobre-mi.json`. Todo campo vacío o lista vacía simplemente no se muestra:
+
+| Campo | Para qué |
+|---|---|
+| `es` / `en` | Biografía breve (`breve`), ampliada (`ampliada`, un párrafo por elemento), texto de la portada (`portada`), cita y áreas creativas. Lo que esté en `en` es la versión en inglés. |
+| `en.roles`, `en.premios`, `en.festivales`, `en.materias`, `en.generos` | Traducciones de lo que viene de `cortos.json`. Si agregás un premio o un rol nuevo, el script avisa qué falta traducir. |
+| `retrato` | Foto principal, texto alternativo y `credito` (nombre de quien sacó la foto, opcional). |
+| `curriculum` | Rutas de los PDF en castellano (`es`) e inglés (`en`). El botón «Descargar currículum» aparece solo cuando el archivo existe. Guardalos en `docs/` con esos nombres. |
+| `formacion` | Título, institución y `anio` (opcional: si está vacío no se muestra ningún año). |
+| `reconocimientos_academicos` | Año, premio, quién lo otorga, detalle y enlace, en los dos idiomas. Se muestran separados de los de cine. |
+| `experiencia` | Opcional, para trabajos: `anio`, `rol`, `rol_en`, `organizacion`, `descripcion`, `descripcion_en`. Con al menos uno aparece la sección «Experiencia profesional». |
+| `hitos` | Opcional, para la trayectoria: `anio`, `texto`, `texto_en`, `tipo`, `tipo_en` (por ejemplo, una publicación o un taller). |
+| `galeria_rodajes` | Opcional: fotos de rodaje `{"src": "img/rodajes/foto.jpg", "alt": "…", "alt_en": "…"}`. Con al menos una aparece la galería «En rodaje», con visor. |
 
 ### Cuaderno de guionista (`/cuaderno/`)
 
@@ -232,5 +263,5 @@ GitHub Pages publica la rama `main` tal cual. La única excepción opcional es e
 ## Qué no tocar
 
 - `xunniverse/`: el juego tiene su propio código y sus propias dependencias.
-- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `sitemap.xml`) y lo que está entre las marcas SERVICIOS y CONTACTO de `index.html`: se pisan al regenerar.
+- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `sitemap.xml`) `sobre-mi/`, `en/` y lo que está entre las marcas SERVICIOS, CONTACTO y SOBRE-MI de `index.html`: se pisan al regenerar.
 - No guardes claves ni contraseñas en el repositorio: todo lo que está acá es público.

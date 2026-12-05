@@ -1,0 +1,96 @@
+/* =========================================================
+   Sobre mí: bloque de la portada y páginas /sobre-mi/ y /en/about/
+   (las arma herramientas/generar_sobre_mi.py).
+   Estética: créditos de cine y perfil de autor de revista cultural.
+   Requiere variables.css, base.css y componentes.css.
+
+   1. Retrato editorial
+   2. Bloque de la portada
+   3. Listas de reconocimientos
+   4. Página: cabecera tipo créditos y presentación
+   5. Biografía, áreas (créditos) y trayectoria
+   6. Enlaces
+   ========================================================= */
+
+/* ---------- 1. Retrato editorial ---------- */
+.retrato-ed{position:relative;margin:0}
+/* filete de lámina de revista, corrido respecto de la foto */
+.retrato-marco{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--carbon);box-shadow:14px 14px 0 -1px var(--negro),14px 14px 0 0 var(--borde-fuerte);overflow:clip;overflow-clip-margin:20px}
+.retrato-marco img{width:100%;height:100%;object-fit:cover;object-position:center 30%;filter:grayscale(1) contrast(1.12) brightness(.96)}
+.retrato-marco::after{content:"";position:absolute;inset:0;background:var(--rojo);mix-blend-mode:multiply;opacity:.42;pointer-events:none}
+.retrato-ed figcaption{display:grid;gap:2px;margin-top:30px;padding-top:10px;border-top:2px solid var(--rojo);font:400 var(--fs-chico)/1.4 var(--guion);color:var(--texto-suave)}
+.retrato-ed figcaption b{font-family:var(--sans);font-weight:900;text-transform:uppercase;letter-spacing:.06em;color:var(--hueso);font-size:var(--fs-medio)}
+.retrato-cred{color:var(--gris);font-size:var(--fs-mini)}
+
+/* ---------- 2. Bloque de la portada ---------- */
+.sobre-grilla{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);gap:72px;align-items:start}
+.sobre-txt p{max-width:58ch;color:var(--texto-alto)}
+.sobre-txt p+p{margin-top:16px}
+.sobre-linea{font:700 var(--fs-chico)/1.5 var(--guion);text-transform:uppercase;color:var(--rojo-texto)!important;margin:-6px 0 22px}
+.sobre-acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+@media (max-width:880px){.sobre-grilla{grid-template-columns:1fr;gap:48px}.sobre-grilla .retrato-ed{max-width:420px}}
+
+/* ---------- 3. Reconocimientos ---------- */
+.premios-t{font-weight:800;font-size:18px;margin:34px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.premios{list-style:none;border-top:2px solid var(--borde-fuerte)}
+.premios.cine{border-top-color:var(--rojo)}
+.premios li{padding:12px 0;border-bottom:1px solid var(--linea);color:var(--texto-alto);max-width:62ch;font-size:15px;display:grid;grid-template-columns:52px 1fr;gap:14px}
+.premios li.sin-anio{grid-template-columns:1fr}
+.premios .anio{font-weight:800;color:var(--rojo-texto)}
+.premios.acad .anio{color:var(--texto-suave)}
+.premios a{color:var(--hueso);font-weight:600}
+.premios a:hover{color:var(--rojo-texto)}
+
+/* ---------- 4. Página: cabecera tipo créditos ---------- */
+.perfil-cab{padding-top:40px;padding-bottom:56px;text-align:center;display:grid;justify-items:center;gap:10px}
+.perfil-cab .volver{padding:0 0 30px;justify-self:stretch;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;text-align:left}
+.perfil-idioma a{font:700 var(--fs-chico) var(--guion);color:var(--hueso);border:1px solid var(--borde-fuerte);padding:8px 12px;text-decoration:none;display:inline-block}
+.perfil-idioma a:hover{border-color:var(--hueso)}
+.perfil-cab .slug{justify-content:center}
+.perfil-cab .slug::before{content:"";flex:1;max-width:120px;height:1px;background:currentColor;opacity:.6}
+.perfil-cab .slug::after{max-width:120px}
+.perfil-presenta{font:400 var(--fs-chico) var(--guion);text-transform:uppercase;letter-spacing:.3em;color:var(--gris);margin-top:18px}
+.perfil-nombre{font-weight:900;text-transform:uppercase;font-size:clamp(40px,9vw,124px);line-height:.9;letter-spacing:-.03em;overflow-wrap:break-word}
+.perfil-linea{font:700 clamp(13px,.6vw + 10px,16px)/1.6 var(--guion);text-transform:uppercase;letter-spacing:.14em;color:var(--rojo-texto);max-width:60ch}
+.perfil-intro{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:72px;align-items:center;padding-bottom:var(--bloque)}
+.perfil-breve{font-weight:600;font-size:clamp(21px,1.4vw + 14px,30px);line-height:1.35;color:var(--hueso);max-width:30ch}
+.perfil-cita{margin-top:32px;padding-top:18px;border-top:3px solid var(--rojo);max-width:34ch}
+.perfil-cita p{font-weight:800;font-style:italic;font-size:clamp(19px,1vw + 14px,24px);line-height:1.3;color:var(--texto-alto)}
+.perfil-nota{margin-top:20px;font:400 var(--fs-mini)/1.5 var(--guion);color:var(--gris);max-width:52ch}
+@media (max-width:880px){.perfil-intro{grid-template-columns:1fr;gap:56px}.perfil-intro .retrato-ed{max-width:440px}}
+
+/* ---------- 5. Biografía, áreas y trayectoria ---------- */
+.perfil-bio-txt{column-count:2;column-gap:56px;max-width:1040px}
+.perfil-bio-txt p{color:var(--texto-alto);break-inside:avoid-column}
+.perfil-bio-txt p+p{margin-top:16px}
+@media (max-width:880px){.perfil-bio-txt{column-count:1;max-width:66ch}}
+
+/* las áreas como bloque de créditos: rubro chico arriba, nombres grandes, todo centrado */
+.creditos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:44px 32px;text-align:center}
+.cred-grupo h3{font:700 var(--fs-mini) var(--guion);text-transform:uppercase;letter-spacing:.22em;color:var(--rojo-texto);margin-bottom:14px}
+.cred-grupo ul{list-style:none;display:grid;gap:6px}
+.cred-grupo li{font-weight:600;font-size:clamp(17px,.5vw + 14px,20px);line-height:1.35;color:var(--hueso)}
+
+.tl{list-style:none;border-top:2px solid var(--rojo)}
+.tl-anio{display:grid;grid-template-columns:150px minmax(0,1fr);gap:24px;padding:22px 0;border-bottom:1px solid var(--linea)}
+.tl-a{font-weight:900;font-size:clamp(30px,3vw + 10px,48px);line-height:1;letter-spacing:-.02em;color:var(--hueso)}
+.tl-anio ul{list-style:none;display:grid;gap:12px}
+.tl-anio li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;color:var(--texto-alto);font-size:var(--fs-medio);line-height:1.55;max-width:80ch}
+.tl-tipo{font:700 12px/1.9 var(--guion);text-transform:uppercase;color:var(--gris)}
+.tl-anio a{color:var(--hueso);text-decoration-color:var(--rojo);text-underline-offset:3px}
+.tl-anio a:hover{color:var(--rojo-texto)}
+.tl-hoy .tl-a{color:var(--rojo-texto)}
+@media (max-width:700px){
+  .tl-anio{grid-template-columns:1fr;gap:12px}
+  .tl-anio li{grid-template-columns:1fr;gap:2px}
+}
+
+.perfil-dos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:56px}
+.perfil-dos .premios-t:first-of-type{margin-top:0}
+@media (max-width:880px){.perfil-dos{grid-template-columns:1fr}}
+
+/* ---------- 6. Enlaces ---------- */
+.perfil-links{list-style:none;border-top:1px solid var(--linea)}
+.perfil-links a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:var(--toque);padding:12px 0;border-bottom:1px solid var(--linea);text-decoration:none;font-weight:700;overflow-wrap:anywhere}
+.perfil-links a::after{content:"→";font-family:var(--guion);color:var(--rojo-texto);flex:none}
+.perfil-links a:hover{color:var(--rojo-texto)}

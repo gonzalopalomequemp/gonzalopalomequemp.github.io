@@ -11,7 +11,7 @@ Hace, en orden:
   3. fuera-de-guion/← descubrimientos.js + datos/fuera-de-guion.json
   4. universo/      ← datos/universo/*.json + xunniverse/data/cards.json (solo lectura)
   5. cuaderno/      ← contenido/cuaderno/articulos/*.md + datos/cuaderno.json
-  6. Servicios y Contacto de la portada ← datos/servicios.json
+  6. Servicios, Contacto y Sobre mí (portada, /sobre-mi/ y /en/about/) ← datos/servicios.json, datos/sobre-mi.json
   7. sitemap.xml y las versiones (?v=) de los CSS y JS que carga index.html
 
 No toca xunniverse/. Solo usa la biblioteca estándar de Python (Pillow es opcional:
@@ -27,6 +27,7 @@ import generar_fuera_de_guion  # noqa: E402
 import generar_obras  # noqa: E402
 import generar_proyectos  # noqa: E402
 import generar_servicios  # noqa: E402
+import generar_sobre_mi  # noqa: E402
 import generar_universo  # noqa: E402
 
 if __name__ == "__main__":
@@ -36,6 +37,7 @@ if __name__ == "__main__":
         modulo.main([]) if modulo is generar_cuaderno else modulo.main()
     print("\n== Portada")
     generar_servicios.main()
+    generar_sobre_mi.main()
     comun.actualizar_versiones_portada()
     comun.escribir_sitemap()
     print("\nListo. Revisá los cambios y publicalos con commit y push.")
