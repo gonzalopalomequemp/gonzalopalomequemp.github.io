@@ -1,0 +1,70 @@
+/* Xunniverse · capa de ayuda para principiantes (guia.js). Solo presentación. */
+
+/* ---------- estado del turno: quién juega, fase y acciones ---------- */
+.xv-estado{display:grid;gap:8px;margin:6px 0 10px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:rgba(10,5,22,.72)}
+.xv-estado:empty{display:none}
+.xv-quien{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.xv-quien b{font:400 15px/1.2 'Archivo Black',Inter,sans-serif;letter-spacing:.02em;color:var(--mut)}
+.xv-quien.mio b{color:var(--ok)}
+.xv-quien span{font-size:12.5px;color:var(--mut)}
+.xv-fases{list-style:none;display:flex;flex-wrap:wrap;gap:4px;counter-reset:fase}
+.xv-fases li{counter-increment:fase;font-size:12.5px;font-weight:600;color:var(--mut);padding:3px 9px 3px 7px;border:1px solid transparent;border-radius:6px}
+.xv-fases li::before{content:counter(fase) " ";color:var(--vio2);font-weight:800}
+.xv-fases li.hecha{opacity:.55;text-decoration:line-through;text-decoration-thickness:1px}
+.xv-fases li.actual{color:#fff;border-color:var(--vio2);background:rgba(139,61,255,.22)}
+.xv-chips{list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.xv-chip{font-size:12.5px;font-weight:600;padding:3px 9px;border-radius:6px;border:1px solid var(--line)}
+.xv-chip.si{border-color:rgba(61,220,132,.7);color:#bff5d6}
+.xv-chip.si::before{content:"● ";color:var(--ok)}
+.xv-chip.no{color:var(--mut)}
+.xv-chip.no::before{content:"○ "}
+.xv-consejo{font-size:13.5px;line-height:1.45;max-width:72ch}
+.xv-consejo b{color:var(--vio2)}
+.xv-ayudas{display:flex;flex-wrap:wrap;gap:6px}
+.xv-ayudas a.mini{text-decoration:none;color:var(--txt)}
+.xv-ayudas .mini{min-height:32px;display:inline-flex;align-items:center}
+
+/* ---------- mesa: que la mano entre en pantalla en escritorio ----------
+   Ajusta el tamaño de las cartas al alto de la ventana (antes la mano quedaba
+   debajo del borde a 1366×800). No cambia nada del juego. */
+@media (min-width:901px){
+  #game{--cw:min(clamp(58px,6.4vw,104px),calc((100vh - 250px)/7.6));--hw:min(clamp(60px,6.6vw,110px),calc((100vh - 250px)/7));--mw:min(clamp(44px,4.6vw,76px),calc((100vh - 250px)/9.5))}
+  .sidebar .xv-estado{margin:0}
+  .sidebar .xv-consejo{font-size:13px}
+}
+
+/* ---------- vista ampliada de una carta ---------- */
+.xv-carta{margin:auto;max-width:min(880px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:16px;border:1px solid var(--line2);border-radius:12px;background:#0d0719;color:var(--txt)}
+.xv-carta::backdrop{background:rgba(3,1,8,.82)}
+.xvc-in{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:18px;align-items:start}
+.xvc-in img{width:100%;height:auto;border-radius:10px;display:block}
+.xvc-tipo{font-size:12.5px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em}
+.xv-carta h2{font:400 22px/1.2 'Archivo Black',Inter,sans-serif;margin:2px 0 10px}
+.xv-carta dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px;margin-bottom:12px}
+.xv-carta dl div{padding:6px 8px;border:1px solid var(--line);border-radius:6px}
+.xv-carta dt{font-size:11.5px;color:var(--mut)}
+.xv-carta dd{font-weight:700}
+.xv-carta h3{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--vio2);margin-bottom:6px}
+.xv-carta ul{padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.5}
+.xvc-zona{display:inline-block;font-size:11.5px;font-weight:700;padding:1px 6px;border-radius:4px;background:rgba(139,61,255,.25);color:#e5d6ff}
+.xvc-ds{margin-top:10px;font-size:13px;color:var(--mut);font-style:italic}
+.xvc-ayuda{margin-top:10px;font-size:13px}
+.xvc-ayuda a,.xv-glos+.hint a{color:var(--vio2)}
+#xvc-cerrar{display:block;margin:14px 0 0 auto}
+@media (max-width:640px){
+  .xvc-in{grid-template-columns:1fr}
+  .xvc-in img{max-width:260px;margin:0 auto}
+}
+
+/* ---------- glosario rápido ---------- */
+.xv-glos-buscar{width:100%;margin:8px 0 10px;padding:8px 10px;border:1px solid var(--line2);border-radius:8px;background:rgba(255,255,255,.04)}
+.xv-glos{display:grid;gap:8px;max-height:min(60vh,520px);overflow:auto;padding-right:4px}
+.xv-glos dt{font-weight:800;color:var(--vio2)}
+.xv-glos dd{font-size:13.5px;line-height:1.45}
+
+/* foco visible en todo lo nuevo */
+.xv-estado :focus-visible,.xv-carta :focus-visible,.xv-glos-buscar:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .xv-estado *,.xv-carta *{transition:none!important;animation:none!important}
+}

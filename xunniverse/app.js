@@ -217,7 +217,7 @@ function onMsg(m) {
   if (m.t === 'state') { G.O = m.pub; G.opName = m.pub.name; $('#oName').textContent = m.pub.name; render(); return }
   if (m.t === 'log') { addLog(m.text, m.cls || 'op', false); return }
   if (m.t === 'chat') { addLog(`<b>${esc(G.opName)}:</b> ${esc(m.text)}`, 'chat op', false); return }
-  G.q = G.q.then(() => handle(m)).catch(e => { console.error(e); toast('Error: ' + esc(e.message)) })
+  G.q = G.q.then(() => handle(m)).catch(e => { if (window.XGuia) XGuia.errorAmable(e); else { console.error(e); toast('Error: ' + esc(e.message)) } })
 }
 async function handle(m) {
   switch (m.t) {
@@ -291,7 +291,7 @@ function numModal(title, def = 1) {
 
 /* ---------------- acciones del jugador ---------------- */
 let busy = false;
-async function act(fn) { if (busy) { toast('Esperá a que termine la acción anterior.'); return } busy = true; try { await fn() } catch (e) { console.error(e); toast('Error: ' + esc(e.message)) } finally { busy = false; sync() } }
+async function act(fn) { if (busy) { toast('Esperá a que termine la acción anterior.'); return } busy = true; try { await fn() } catch (e) { if (window.XGuia) XGuia.errorAmable(e); else { console.error(e); toast('Error: ' + esc(e.message)) } } finally { busy = false; sync() } }
 
 function payModal(c) {
   const P = G.P, k = CB(c.id); const cost = XR.costOf(P, G.O, k); const avail = P.mins.filter(x => !x.tap);
@@ -432,6 +432,7 @@ function render() {
     $('#oMins').innerHTML = O.mins.map(x => `<div class="card min ${x.tap ? 'tap' : ''}" data-id="${x.id}" data-z="omins"><img src="${IMG(x.id)}"></div>`).join('');
     $('#oDisc').innerHTML = O.disc.length ? `<div class="card back-stack" data-z="odisc" data-id="${O.disc[O.disc.length - 1]}"><img src="${IMG(O.disc[O.disc.length - 1])}"><span class="num">${O.disc.length}</span></div>` : ghosts(1);
   }
+  if (window.XGuia) XGuia.render();   // ayuda para principiantes (solo lee el estado)
 }
 function ghosts(n) { return Array.from({ length: Math.max(0, n) }, () => '<div class="ghostslot"></div>').join('') }
 function fieldCard(F, mine, s, target) {
@@ -458,6 +459,7 @@ $('#game').addEventListener('click', e => {
   if (z === 'hand') {
     const c = P.hand.find(x => x.u === u); const wI = XR.canInvoke(P, G.O, c, G.myTurn), wM = XR.canMineral(P, c, G.myTurn), wE = XR.canEquip(P, c, null, G.myTurn);
     menu(e, k.n, [
+      ['🔍 Ver carta grande', () => XGuia.verCarta(id)],
       k.t !== 'O' && [k.t === 'U' ? `Jugar Ubicación (coste ${XR.costOf(P, G.O, k)})` : `Invocar (coste ${XR.costOf(P, G.O, k)})`, () => act(() => doInvoke(c)), wI ? 'off' : '', wI],
       ((k.t === 'P' && k.cl === 'Con efecto') || k.t === 'U') && [`Bajar a Minerales (+${k.m})`, () => act(() => doMineral(c)), wM ? 'off' : '', wM],
       k.t === 'O' && ['Equipar a un Personaje', () => act(() => doEquip(c)), wE ? 'off' : '', wE],
@@ -465,11 +467,11 @@ $('#game').addEventListener('click', e => {
   } else if (z === 'field') {
     const F = P.field.find(x => x.u === u); const opt = XR.attackOptions(P, G.O, F);
     const fx = effectsOf(x => x.s.F === F);
-    menu(e, k.n, [[`⚔ Atacar`, () => startAttack(F), opt.why ? 'off' : '', opt.why], ...(fx.length ? ['-'] : []), ...effectItems(fx)]);
+    menu(e, k.n, [[`⚔ Atacar`, () => startAttack(F), opt.why ? 'off' : '', opt.why], ...(fx.length ? ['-'] : []), ...effectItems(fx), '-', ['🔍 Ver carta grande', () => XGuia.verCarta(id)]]);
   } else if (z === 'loc') {
-    const fx = effectsOf(x => x.s.src === 'loc'); menu(e, k.n, fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]);
+    const fx = effectsOf(x => x.s.src === 'loc'); menu(e, k.n, [...(fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]), ['🔍 Ver carta grande', () => XGuia.verCarta(id)]]);
   } else if (z === 'mins') {
-    const fx = effectsOf(x => x.s.src === 'mins' && x.s.entry.u === u); menu(e, k.n, fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]);
+    const fx = effectsOf(x => x.s.src === 'mins' && x.s.entry.u === u); menu(e, k.n, [...(fx.length ? effectItems(fx) : [['Sin efectos para usar', () => { }, 'off', '']]), ['🔍 Ver carta grande', () => XGuia.verCarta(id)]]);
   } else if (z === 'disc') viewPile('Tus descartes', P.disc.map(c => c.id).reverse(), effectsOf(x => x.s.src === 'disc'));
   else if (z === 'odisc') viewPile(`Descartes de ${G.opName}`, [...G.O.disc].reverse(), []);
   else if (z === 'deck') toast(`Tu mazo tiene ${P.deck.length} cartas. Solo se Roba al empezar el turno o por un efecto.`);
