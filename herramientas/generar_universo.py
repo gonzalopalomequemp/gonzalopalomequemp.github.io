@@ -705,7 +705,7 @@ def pagina_indice(tipo, ctx, ver):
   <p class="uni-bajada">{bajada} {len(lista)} fichas.</p>
 </div></header>
 <section class="envoltura uni-indice" aria-label="{titulo}">
-  <form class="controles-uni" data-filtro-de="indice" role="search" hidden>
+  <form class="solo-js controles-uni" data-filtro-de="indice" role="search">
     <div class="campo buscar"><label for="f-q">Buscar</label><input id="f-q" name="q" type="search" autocomplete="off" placeholder="Nombre, alias, texto…"></div>
     {selects}
   </form>
@@ -797,7 +797,7 @@ def pagina_cartas(ver):
   <p class="uni-bajada">Las cartas se leen directamente del juego: siempre están al día con lo que se juega en <a href="{base}xunniverse/">la mesa online</a>.</p>
 </div></header>
 <section class="envoltura uni-indice" aria-label="Catálogo de cartas">
-  <form class="controles-uni" id="filtros-cartas" role="search" hidden>
+  <form class="solo-js controles-uni" id="filtros-cartas" role="search">
     <div class="campo buscar"><label for="c-q">Buscar</label><input id="c-q" name="q" type="search" autocomplete="off" placeholder="Nombre, efecto, descripción…"></div>
     <div class="campo"><label for="c-tipo">Tipo</label><select id="c-tipo" name="tipo"><option value="">Todos</option><option value="P">Personajes</option><option value="U">Ubicaciones</option><option value="O">Objetos</option></select></div>
     <div class="campo"><label for="c-afinidad">Afinidad</label><select id="c-afinidad" name="afinidad"><option value="">Todas</option></select></div>
@@ -829,7 +829,7 @@ def pagina_mapa(nodos, aristas, ver):
   <p class="uni-bajada">Elegí una ficha para ver con qué se conecta. Las líneas llenas son relaciones del canon; las punteadas, cartas del juego que se nombran entre sí (el juego no es canon).</p>
 </div></header>
 <section class="envoltura mapa-uni" aria-label="Mapa">
-  <form class="controles-uni" id="mapa-controles" hidden>
+  <form class="solo-js controles-uni" id="mapa-controles">
     <div class="campo buscar"><label for="m-foco">Ver las conexiones de</label><select id="m-foco"><option value="">Todo el mapa</option></select></div>
     <div class="campo"><label for="m-tipo">Conexiones</label><select id="m-tipo"><option value="">Todas</option><option value="relacion">Relaciones del canon</option><option value="historia">Apariciones en historias</option><option value="mencion">Menciones en cartas</option></select></div>
   </form>
@@ -918,7 +918,7 @@ def pagina_portada(ctx, nodos, ver):
 
 <section class="envoltura uni-buscador" aria-labelledby="t-buscar">
   <h2 class="uni-h" id="t-buscar">Buscar en el universo</h2>
-  <form id="buscador-uni" role="search" hidden><label class="sr" for="b-q">Buscar personajes, lugares e historias</label>
+  <form class="solo-js" id="buscador-uni" role="search"><label class="sr" for="b-q">Buscar personajes, lugares e historias</label>
     <input id="b-q" type="search" autocomplete="off" placeholder="Un nombre, un alias, un lugar…"></form>
   <ul class="resultados-uni" id="resultados-uni" aria-live="polite"></ul>
 </section>

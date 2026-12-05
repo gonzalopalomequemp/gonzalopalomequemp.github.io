@@ -114,3 +114,7 @@
 .ra-compartir p{color:var(--texto-suave);margin-bottom:6px}
 
 @media (prefers-reduced-motion:reduce){.columnas .col path{transition:none}}
+/* Espacio reservado para lo que calcula el navegador: evita saltos de diseño (CLS) al cargar */
+.est-actualizado{min-height:1.6em;min-height:1lh}
+#panel.est-grilla{min-height:100vh}
+.reco-opciones{min-height:1.6em;min-height:1lh}

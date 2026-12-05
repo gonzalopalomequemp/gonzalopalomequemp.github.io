@@ -415,7 +415,7 @@ def pagina_portada(meses, items, por_id, conf, dest, ver, og):
     <div>
       <h2 class="fdg-h" id="t-azar">¿No sabés qué ver?</h2>
       <p class="fdg-txt">Una recomendación al azar entre lo que valoré 🎖️ o 👍.</p>
-      <form class="azar-form" id="azar-form" hidden>
+      <form class="solo-js azar-form" id="azar-form">
         <label for="azar-cat">Categoría</label>
         <select id="azar-cat"><option value="">Cualquiera</option>{opciones_cat}</select>
         <label class="check"><input type="checkbox" id="azar-resena"> Solo con reseña</label>
@@ -587,7 +587,7 @@ def pagina_recomendador(conf, ver, og):
   </div>
 </header>
 <div class="envoltura reco">
-  <form class="reco-form" id="recomendador" hidden>
+  <form class="solo-js reco-form" id="recomendador">
     <div class="campo"><label for="r-categoria">Categoría</label><select id="r-categoria" name="categoria"><option value="">Todas</option></select></div>
     <div class="campo"><label for="r-anio">Año de estreno</label><select id="r-anio" name="anio"><option value="">Cualquiera</option></select></div>
     <div class="campo"><label for="r-valoracion">Valoración</label><select id="r-valoracion" name="valoracion"><option value="">🎖️ o 👍</option>{vals}</select></div>

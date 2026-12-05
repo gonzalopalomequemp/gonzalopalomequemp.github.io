@@ -27,7 +27,7 @@
 
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 8px)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--barra) + 8px);scrollbar-gutter:stable} /* gutter: el ancho no cambia cuando aparece la barra de desplazamiento (evita saltos de diseño) */
 body{background:var(--negro);color:var(--hueso);font-family:var(--sans);font-size:var(--fs-base);line-height:1.65;font-weight:400}
 a{color:inherit}
 img{max-width:100%;display:block}

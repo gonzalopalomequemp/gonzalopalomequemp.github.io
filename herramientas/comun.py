@@ -64,7 +64,8 @@ def cabeza_comun(base, hojas, ver):
     return f"""{iconos(base)}
 <link rel="preload" href="{base}fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-{enlaces}"""
+{enlaces}
+<noscript><style>.solo-js{{display:none!important}}</style></noscript>"""
 
 
 def iconos(base):

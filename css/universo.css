@@ -233,3 +233,5 @@
 .lc-sp{font:700 11px var(--guion);color:var(--amarillo-comic)}
 
 @media (prefers-reduced-motion:reduce){.cromo-img,.naipes img{transition:none}.cromo a:hover .cromo-img{transform:none}}
+/* Espacio reservado mientras el catálogo lee las cartas del juego: evita saltos de diseño (CLS) */
+#cartas:empty{min-height:100vh}
