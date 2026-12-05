@@ -1,0 +1,67 @@
+# Cuaderno de guionista: arma el HTML de los artículos en GitHub, sin instalar nada en la computadora.
+#
+# Se ejecuta solo cuando llega a «main» un cambio en los artículos, sus imágenes o la configuración,
+# una vez por día (para publicar los artículos con fecha programada) o a mano desde la pestaña Actions.
+# Si el HTML cambia, lo guarda con un commit en la misma rama y le pide a GitHub Pages que publique.
+# (GitHub no publica solo los commits hechos por Actions; por eso el último paso lo pide explícitamente.)
+# No cambia la configuración de GitHub Pages ni toca otras secciones del sitio.
+name: Cuaderno de guionista
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "contenido/cuaderno/**"
+      - "img/cuaderno/**"
+      - "datos/cuaderno.json"
+      - "herramientas/generar_cuaderno.py"
+      - "herramientas/markdown_simple.py"
+      - "css/cuaderno.css"
+      - "js/cuaderno.js"
+  schedule:
+    - cron: "17 9 * * *"     # todos los días a las 6:17 de Montevideo
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write      # solo para pedirle a GitHub Pages que vuelva a publicar (ver el último paso)
+
+concurrency:
+  group: cuaderno
+  cancel-in-progress: false
+
+jobs:
+  generar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generar el cuaderno
+        run: python3 herramientas/generar_cuaderno.py
+
+      - name: Guardar el HTML generado
+        id: guardar
+        run: |
+          git add cuaderno sitemap.xml img/cuaderno/og.jpg
+          if git diff --cached --quiet; then
+            echo "No hay cambios en el HTML del cuaderno."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Cuaderno: regenerar páginas"
+          git push
+          echo "hubo_cambios=si" >> "$GITHUB_OUTPUT"
+
+      - name: Pedir a GitHub Pages que publique
+        if: steps.guardar.outputs.hubo_cambios == 'si'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" \
+            || echo "::warning::No se pudo pedir la publicación. Se publicará con el próximo cambio que subas, o hacé un commit vacío."

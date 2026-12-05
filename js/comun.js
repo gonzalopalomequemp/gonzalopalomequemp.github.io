@@ -27,7 +27,7 @@
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); }
     });
-    window.matchMedia('(min-width:1081px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('abierto')) abrirMenu(false); });
+    window.matchMedia('(min-width:1201px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('abierto')) abrirMenu(false); });
   }
 
   // ===== Portadas: si una imagen no carga, queda el marcador tipográfico =====

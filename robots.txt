@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+# Fuentes en Markdown del Cuaderno de guionista: lo publicado está en /cuaderno/
+Disallow: /contenido/
 
 Sitemap: https://gonzalopalomequemp.github.io/sitemap.xml

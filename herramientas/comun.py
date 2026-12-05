@@ -71,11 +71,14 @@ def cabeza_comun(base, hojas, ver):
 
 def cabecera(base, activo):
     """Barra de navegación igual a la de la portada. `activo` es el ancla de la sección actual."""
-    items = [("obra", "Obra"), ("desarrollo", "En desarrollo"), ("juegos", "Xunniverse"),
-             ("servicios", "Servicios"), ("descubriendo", "Fuera de guion"), ("sobre-mi", "Sobre mí")]
+    # (clave, texto, destino): las anclas llevan a secciones de la portada; «cuaderno/» es una página propia
+    items = [("obra", "Obra", "#obra"), ("desarrollo", "En desarrollo", "#desarrollo"), ("juegos", "Xunniverse", "#juegos"),
+             ("servicios", "Servicios", "#servicios"), ("descubriendo", "Fuera de guion", "#descubriendo"),
+             ("cuaderno", "Cuaderno", "cuaderno/"), ("sobre-mi", "Sobre mí", "#sobre-mi")]
+    actual = ' aria-current="true"'
     lis = "\n".join(
-        f'        <li><a href="{base}#{a}"{" aria-current=\"true\"" if a == activo else ""}>{t}</a></li>'
-        for a, t in items)
+        f'        <li><a href="{base}{destino}"{actual if a == activo else ""}>{t}</a></li>'
+        for a, t, destino in items)
     return f"""<a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra">
   <div class="envoltura barra-in">

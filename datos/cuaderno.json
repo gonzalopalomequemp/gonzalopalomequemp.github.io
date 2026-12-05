@@ -1,0 +1,18 @@
+{
+  "nombre": "Cuaderno de guionista",
+  "rotulo": "INT. ESCRITORIO – NOCHE",
+  "intro": "Artículos sobre cine, escritura, guion, personajes, estructura narrativa, proceso creativo, videojuegos y creación de universos.",
+  "vacio": "Todavía no hay artículos publicados.",
+  "palabras_por_minuto": 200,
+  "destacado": "",
+  "categorias": [
+    {"nombre": "Cine", "slug": "cine"},
+    {"nombre": "Escritura", "slug": "escritura"},
+    {"nombre": "Guion", "slug": "guion"},
+    {"nombre": "Personajes", "slug": "personajes"},
+    {"nombre": "Estructura narrativa", "slug": "estructura-narrativa"},
+    {"nombre": "Proceso creativo", "slug": "proceso-creativo"},
+    {"nombre": "Videojuegos", "slug": "videojuegos"},
+    {"nombre": "Creación de universos", "slug": "creacion-de-universos"}
+  ]
+}

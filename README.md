@@ -11,6 +11,7 @@ Es HTML, CSS y JavaScript sin frameworks, sin dependencias y sin un paso de comp
 ```
 index.html                 Portada (una sola página con secciones y anclas: #obra, #desarrollo, #juegos…)
 descubrimientos.js         Registros y reseñas de «Fuera de guion» (fuente original; se edita a mano)
+contenido/cuaderno/        Artículos del «Cuaderno de guionista» en Markdown (ver su LEEME.md)
 
 datos/                     ← CONTENIDO EDITABLE
   cortos.json              Cortometrajes: fichas, sinopsis, premios, créditos, fotogramas
@@ -18,6 +19,7 @@ datos/                     ← CONTENIDO EDITABLE
   universo/                Personajes, lugares, historias, cronología y spoilers de Xunniverse
   fuera-de-guion.json      Reseña destacada, favoritos, portadas de «Fuera de guion»
   portada.js               Showreel, fotogramas de fondo y novedades de la portada
+  cuaderno.json            Textos y categorías del «Cuaderno de guionista»
 
 css/                       ← ESTILOS
   variables.css            Colores, tipografías, márgenes y tamaños (único lugar donde se definen)
@@ -27,18 +29,22 @@ css/                       ← ESTILOS
   obra.css                 Páginas de cortometraje
   proyecto.css             Páginas de proyectos en desarrollo
   fuera-de-guion.css       Revista, catálogo y reseñas
+  cuaderno.css             Portada editorial y lectura del «Cuaderno de guionista»
 
 js/                        ← COMPORTAMIENTO
   comun.js                 Menú móvil, visor de imágenes, compartir enlace (todas las páginas)
   portada.js               Lógica de la portada (sección activa, escena, novedades, filtros…)
   portada-foto.js          Fotograma de fondo al azar
   fuera-de-guion.js        Buscador, filtros y recomendación al azar del catálogo
+  cuaderno.js              Buscador y filtros del Cuaderno, barra de progreso de lectura
 
 herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo biblioteca estándar)
   generar_sitio.py         Regenera todo en un paso (es el que hay que usar)
   generar_obras.py         obra/ ← datos/cortos.json
   generar_proyectos.py     proyectos/ ← datos/proyectos.json
   generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
+  generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
+  markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
   nueva_pagina.py          Crea una página nueva con el diseño del sitio
   comun.py                 Cabecera, menú, pie y sitemap compartidos
   leer_descubrimientos.py  Lee descubrimientos.js sin modificarlo
@@ -49,7 +55,8 @@ img/                       Imágenes (ver «Imágenes» más abajo)
 obra/<corto>/              ┐
 proyectos/<proyecto>/      │
 universo/…                 ├ PÁGINAS GENERADAS: no se editan a mano, se pisan al regenerar
-fuera-de-guion/…           ┘
+fuera-de-guion/…           │
+cuaderno/…                 ┘
 sitemap.xml, robots.txt    Para buscadores (sitemap.xml también es generado)
 
 xunniverse/                El juego online. Es independiente: no se toca desde acá.
@@ -68,6 +75,12 @@ y se publica. Nunca hace falta editar a mano lo que está dentro de `obra/`, `pr
 ---
 
 ## Cómo actualizar
+
+### Cuaderno de guionista (`/cuaderno/`)
+
+Cada artículo es un archivo Markdown en `contenido/cuaderno/articulos/`. El paso a paso completo (encabezado, formato, imágenes, vista previa, publicación local o con GitHub Actions, programar y despublicar) está en **[`contenido/cuaderno/LEEME.md`](contenido/cuaderno/LEEME.md)**.
+
+Resumen: copiar `contenido/cuaderno/plantilla.md` a `articulos/`, completar el encabezado, escribir, revisar con `python3 herramientas/generar_cuaderno.py --vista-previa`, y publicar con `python3 herramientas/generar_sitio.py` y push. Los ejemplos de `contenido/cuaderno/ejemplos/` nunca se publican.
 
 ### Reseñas y registros de «Fuera de guion»
 
@@ -179,7 +192,7 @@ y abrí <http://localhost:8000/>. Así se ve igual que en GitHub Pages, incluida
 
 ## Publicar
 
-GitHub Pages publica la rama `main` tal cual (no hay compilación en GitHub).
+GitHub Pages publica la rama `main` tal cual. La única excepción opcional es el Cuaderno: si subís un artículo en Markdown sin generar su HTML, el flujo `.github/workflows/cuaderno.yml` lo genera en GitHub (ver `contenido/cuaderno/LEEME.md`).
 
 **Con GitHub Desktop:**
 1. Ejecutá `python3 herramientas/generar_sitio.py` si cambiaste datos.
@@ -195,5 +208,5 @@ GitHub Pages publica la rama `main` tal cual (no hay compilación en GitHub).
 ## Qué no tocar
 
 - `xunniverse/`: el juego tiene su propio código y sus propias dependencias.
-- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `sitemap.xml`): se pisan al regenerar.
+- Las páginas generadas (`obra/`, `proyectos/`, `fuera-de-guion/`, `universo/`, `cuaderno/`, `sitemap.xml`): se pisan al regenerar.
 - No guardes claves ni contraseñas en el repositorio: todo lo que está acá es público.
