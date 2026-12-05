@@ -29,6 +29,8 @@ CARPETA = "universo"
 NOMBRE = "Xunniverse"
 # Avisos para quien edita el sitio: se muestran en la consola al generar, nunca en la página pública.
 AVISOS_EDITOR = []
+# Fichas sin contenido canónico: se publican con noindex y quedan fuera del sitemap hasta que se completen.
+FICHAS_SIN_INDEXAR = []
 DATOS = RAIZ / "datos" / "universo"
 CARTAS = RAIZ / "xunniverse" / "data" / "cards.json"
 TIPO_CARTA = {"P": "Personaje", "U": "Ubicación", "O": "Objeto"}
@@ -633,6 +635,11 @@ def pagina_ficha(f, anterior, siguiente, ctx, ver):
 
     contenido = "\n".join(x for x in cuerpo if x)
     vacia = not any([f.get("biografia"), f.get("descripcion"), f.get("poderes"), f.get("origen"), f.get("en_el_universo"), f.get("relaciones")])
+    # Sin contenido canónico propio, la ficha no se indexa ni entra en el sitemap (se publica igual, con sus datos del juego).
+    # Para las historias cuentan su lugar en el universo y sus personajes o lugares; el logline solo repite el de su proyecto.
+    sustancial = (any([f.get("en_el_universo"), f.get("personajes"), f.get("lugares"), f.get("relaciones")]) if es_hist else not vacia)
+    if not sustancial:
+        FICHAS_SIN_INDEXAR.append(url_de(f, ""))
     pendiente = ('<p class="uni-pendiente">Esta ficha todavía no tiene contenido canónico: por ahora muestra solo los datos del juego.</p>'
                  if vacia and not es_hist else "")
     if f.get("spoiler") and sp.modo == "advertir":
@@ -648,7 +655,7 @@ def pagina_ficha(f, anterior, siguiente, ctx, ver):
           "author": {"@type": "Person", "name": AUTOR}}
     ld_json = json.dumps(ld, ensure_ascii=False).replace("</", "<\\/")
     return f"""{cabeza(f"{nombre} · {seccion} · {NOMBRE}", desc, url, base, ver, img if img and not f.get("spoiler") else "", "article",
-                 f'<script type="application/ld+json">{ld_json}</script>', og_alt=f"{nombre}, en el universo {NOMBRE}")}
+                 ('' if sustancial else '<meta name="robots" content="noindex, follow">\n') + f'<script type="application/ld+json">{ld_json}</script>', og_alt=f"{nombre}, en el universo {NOMBRE}")}
 {submenu(base, carpeta + "/")}
 <main id="contenido" tabindex="-1">
 <article class="ficha-uni">
@@ -777,7 +784,9 @@ def pagina_cronologia(ctx, ver):
              '<p>Los acontecimientos van a aparecer acá en orden, con sus personajes, lugares e historias.</p></div>')
     if not items:
         AVISOS_EDITOR.append("Cronología vacía: cargá los acontecimientos en datos/universo/cronologia.json.")
-    return f"""{cabeza(f"Cronología · {NOMBRE} · {AUTOR}", "La cronología del universo Xunniverse: los acontecimientos de las historias de Gonzalo Palomeque, en orden.", url, base, ver)}
+    # Vacía: se publica igual, pero sin indexar y fuera del sitemap hasta que tenga acontecimientos.
+    robots = "" if items else '<meta name="robots" content="noindex, follow">'
+    return f"""{cabeza(f"Cronología · {NOMBRE} · {AUTOR}", "La cronología del universo Xunniverse: los acontecimientos de las historias de Gonzalo Palomeque, en orden.", url, base, ver, extra=robots)}
 {submenu(base, "cronologia/")}
 <main id="contenido" tabindex="-1">
 <header class="uni-cabecera chica"><div class="envoltura"><p class="uni-rot">{NOMBRE}</p><h1 class="uni-titulo">Cronología</h1></div></header>
@@ -1003,6 +1012,8 @@ def main():
                                                      f'<div id="lista-conexiones">{lista_conexiones_html(nodos, aristas)}</div>')
     escribir("mapa/index.html", mapa)
     print(f"escrito {CARPETA}/: {total} fichas, {len(nodos)} nodos y {len(aristas)} conexiones en el mapa (spoilers: {sp.modo})")
+    if FICHAS_SIN_INDEXAR:
+        print(f"  (aviso) {len(FICHAS_SIN_INDEXAR)} fichas sin contenido canónico quedan fuera del sitemap y con noindex hasta que se completen")
     for aviso in dict.fromkeys(AVISOS_EDITOR):
         print(f"  (aviso) {aviso}")
     escribir_sitemap()

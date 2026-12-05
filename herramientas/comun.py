@@ -160,7 +160,7 @@ def escribir_sitemap():
         if pagina.relative_to(RAIZ).parts[0] in excluidas:
             continue
         if True:
-            if 'name="robots" content="noindex"' in pagina.read_text(encoding="utf-8"):
+            if re.search(r'<meta name="robots" content="[^"]*noindex', pagina.read_text(encoding="utf-8")):
                 continue
             ruta = pagina.parent.relative_to(RAIZ).as_posix()
             urls.append(f"{SITIO}/{ruta}/")
