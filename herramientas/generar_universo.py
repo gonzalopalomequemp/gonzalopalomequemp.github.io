@@ -27,6 +27,8 @@ from comun import (AUTOR, RAIZ, SITIO, actualizar_versiones_portada, cabecera,  
 
 CARPETA = "universo"
 NOMBRE = "Xunniverse"
+# Avisos para quien edita el sitio: se muestran en la consola al generar, nunca en la página pública.
+AVISOS_EDITOR = []
 DATOS = RAIZ / "datos" / "universo"
 CARTAS = RAIZ / "xunniverse" / "data" / "cards.json"
 TIPO_CARTA = {"P": "Personaje", "U": "Ubicación", "O": "Objeto"}
@@ -772,7 +774,9 @@ def pagina_cronologia(ctx, ver):
         items.append(f'<li class="cr-evento"><p class="cr-cuando">{e(ev.get("cuando", ""))}</p><div>{cuerpo}</div></li>')
     lista = (f'<ol class="cronologia">{"".join(items)}</ol>' if items else
              '<div class="uni-pendiente grande"><p><b>La cronología todavía no está escrita.</b></p>'
-             '<p>Cuando cargues los acontecimientos en <code>datos/universo/cronologia.json</code>, aparecen acá en orden, con sus personajes, lugares e historias.</p></div>')
+             '<p>Los acontecimientos van a aparecer acá en orden, con sus personajes, lugares e historias.</p></div>')
+    if not items:
+        AVISOS_EDITOR.append("Cronología vacía: cargá los acontecimientos en datos/universo/cronologia.json.")
     return f"""{cabeza(f"Cronología · {NOMBRE} · {AUTOR}", "La cronología del universo Xunniverse: los acontecimientos de las historias de Gonzalo Palomeque, en orden.", url, base, ver)}
 {submenu(base, "cronologia/")}
 <main id="contenido" tabindex="-1">
@@ -878,7 +882,8 @@ def pagina_portada(ctx, nodos, ver):
         # Sin destacados elegidos: las cartas de Personaje UltraRara (dato del juego, no un ranking propio).
         dest = [f for f in pers if f.get("cartas") and por_id[f["cartas"][0]]["r"] == "UltraRara"][:8]
         titulo_dest = "Las cartas más raras del juego"
-        nota_dest = "Personajes con carta UltraRara. Para elegir otros, completá «destacados» en datos/universo/config.json."
+        nota_dest = "Personajes con carta UltraRara."
+        AVISOS_EDITOR.append("Portada del universo: se muestran las cartas UltraRara. Para elegir otros personajes, completá «destacados» en datos/universo/config.json.")
     else:
         titulo_dest, nota_dest = "Destacados", ""
     present = "".join(sp.html(p) for p in conf.get("presentacion", []))
@@ -998,6 +1003,8 @@ def main():
                                                      f'<div id="lista-conexiones">{lista_conexiones_html(nodos, aristas)}</div>')
     escribir("mapa/index.html", mapa)
     print(f"escrito {CARPETA}/: {total} fichas, {len(nodos)} nodos y {len(aristas)} conexiones en el mapa (spoilers: {sp.modo})")
+    for aviso in dict.fromkeys(AVISOS_EDITOR):
+        print(f"  (aviso) {aviso}")
     escribir_sitemap()
     actualizar_versiones_portada()
 
