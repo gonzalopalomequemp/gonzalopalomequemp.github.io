@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css?v=46">
-<link rel="stylesheet" href="guia.css?v=47">
+<link rel="stylesheet" href="guia.css?v=48">
 <script src="js/mqtt.min.js"></script>
 </head>
 <body>
@@ -33,18 +33,39 @@
       <button class="ghost" id="btnBuilder">Armar o editar mazos</button>
     </div>
     <div class="panel">
-      <h2>3 · Jugar</h2>
-      <button class="main" id="btnCreate">Crear sala</button>
-      <p class="hint">Te da un código para pasarle a tu rival.</p>
-      <div class="or">o</div>
-      <div class="row"><input id="inCode" maxlength="6" placeholder="CÓDIGO" class="code-in"><button class="main" id="btnJoin">Unirme</button></div>
-      <p class="status" id="lobbyStatus"></p>
-      <div class="or">o</div>
-      <button class="ghost" id="btnAI">Jugar contra la IA</button>
-      <p class="hint">Practicá solo contra Kotar, la IA del juego. Juega con las mismas reglas y usa los efectos de sus cartas.</p>
+      <h2>3 · Elegí cómo jugar</h2>
+      <div class="xv-modo">
+        <h3>Aprender a jugar</h3>
+        <p class="hint">Un recorrido paso a paso con cartas reales y ejercicios cortos. Unos 5 minutos.</p>
+        <button class="ghost" id="btnTuto" type="button">Empezar el tutorial</button>
+      </div>
+      <div class="xv-modo">
+        <h3>Practicar contra Kotar</h3>
+        <p class="hint">Practicá solo contra Kotar, la IA del juego. Juega con las mismas reglas y usa los efectos de sus cartas.</p>
+        <button class="main" id="btnAI">Jugar contra la IA</button>
+      </div>
+      <div class="xv-modo" id="xvAmigo">
+        <h3>Jugar con un amigo</h3>
+        <button class="main" id="btnCreate">Crear sala</button>
+        <p class="hint">Te da un código y un enlace para pasarle a tu rival.</p>
+        <div class="or">o</div>
+        <label class="xv-lbl" for="inCode">¿Te pasaron un código?</label>
+        <div class="row"><input id="inCode" maxlength="6" placeholder="CÓDIGO" class="code-in" autocomplete="off"><button class="main" id="btnJoin">Unirme</button></div>
+        <p class="status" id="lobbyStatus" aria-live="polite"></p>
+        <details class="xv-sala-guia">
+          <summary>¿Cómo funciona una sala?</summary>
+          <ol>
+            <li>Uno de los dos toca <b>Crear sala</b> y le pasa al otro el código o el enlace.</li>
+            <li>El otro abre el enlace (o escribe el código), elige su nombre y su mazo, y toca <b>Unirme</b>.</li>
+            <li>Cuando se conectan, el juego sortea quién empieza y los dos pasan a la mesa.</li>
+            <li>Los dos necesitan conexión a internet. Si no conecta, probá desde otra red.</li>
+            <li>No cierres ni recargues la pestaña durante la partida: si la sala se pierde, hay que volver a crearla.</li>
+          </ol>
+        </details>
+      </div>
     </div>
   </div>
-  <p class="foot">El juego aplica el reglamento: fases, costes, Resonancia, combates y los efectos de las cartas. <a href="#" id="lnkRules">Reglas rápidas</a></p>
+  <p class="foot">El juego aplica el reglamento: fases, costes, Resonancia, combates y los efectos de las cartas. <a href="#" id="lnkRules">Reglas rápidas</a> · <a href="reglas.html">Reglas completas y glosario</a> · <button type="button" class="xv-link" id="btnTour">Recorrer esta pantalla</button></p>
 </section>
 
 <!-- ===================== ARMADO DE MAZO ===================== -->
@@ -140,7 +161,8 @@
 <script src="engine.js?v=46"></script>
 <script src="rules.js?v=46"></script>
 <script src="app.js?v=47"></script>
-<script src="guia.js?v=47"></script>
+<script src="guia.js?v=48"></script>
+<script src="inicio.js?v=48"></script>
 <script src="bot.js?v=46"></script>
 </body>
 </html>
