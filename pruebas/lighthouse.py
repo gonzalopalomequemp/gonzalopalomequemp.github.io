@@ -35,7 +35,7 @@ def medir(lh, url, disp, env):
         subprocess.run(cmd, env=env, capture_output=True, timeout=240)
         j = json.loads(Path(salida).read_text(encoding="utf-8"))
         a, c = j["audits"], j["categories"]
-        culp = [it["node"].get("selector", "")[:70] for it in a.get("layout-shifts", {}).get("details", {}).get("items", [])][:2]
+        culp = [(it.get("node") or {}).get("selector", "")[:70] for it in a.get("layout-shifts", {}).get("details", {}).get("items", [])][:2]
         return {"P": round(c["performance"]["score"] * 100), "A": round(c["accessibility"]["score"] * 100),
                 "BP": round(c["best-practices"]["score"] * 100), "SEO": round(c["seo"]["score"] * 100),
                 "LCP_s": round(a["largest-contentful-paint"]["numericValue"] / 1000, 2),
