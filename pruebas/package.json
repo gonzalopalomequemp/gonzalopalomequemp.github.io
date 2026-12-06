@@ -1,0 +1,9 @@
+{
+  "name": "pruebas-web-gonzalo-palomeque",
+  "private": true,
+  "description": "Herramientas de las pruebas automatizadas (no se usan en el sitio publicado)",
+  "devDependencies": {
+    "axe-core": "4.11.1",
+    "lighthouse": "12.8.2"
+  }
+}

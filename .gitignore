@@ -4,3 +4,7 @@ cuaderno-vista-previa/
 
 # Copias de ediciones manuales que generar_sitio.py --forzar guarda antes de sobrescribir
 ediciones-manuales-respaldo/
+
+# Pruebas: dependencias de Node y resultados locales
+pruebas/node_modules/
+pruebas/resultados/

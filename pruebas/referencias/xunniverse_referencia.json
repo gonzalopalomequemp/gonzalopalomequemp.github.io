@@ -1,0 +1,108 @@
+{
+ "_origen": "Generada el 2026-12-06 con python3 pruebas/xunniverse.py --referencia sirviendo la versión original del sitio (commit ee9f115, antes de cualquier cambio en el juego).",
+ "motor": [
+  {
+   "ganador": "A",
+   "turnos": 11,
+   "lineas": 77,
+   "huella": "426b58ae2c5c",
+   "errores": []
+  },
+  {
+   "ganador": "B",
+   "turnos": 9,
+   "lineas": 79,
+   "huella": "d36cff3930ac",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 18,
+   "lineas": 174,
+   "huella": "b30a685a8c65",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 8,
+   "lineas": 63,
+   "huella": "c7f7446ee6e0",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 24,
+   "lineas": 204,
+   "huella": "cb5a74332c8d",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 11,
+   "lineas": 92,
+   "huella": "e95be6448189",
+   "errores": []
+  },
+  {
+   "ganador": "B",
+   "turnos": 19,
+   "lineas": 152,
+   "huella": "d3b04a73720e",
+   "errores": []
+  },
+  {
+   "ganador": "B",
+   "turnos": 57,
+   "lineas": 532,
+   "huella": "edce31a6d033",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 63,
+   "lineas": 600,
+   "huella": "8b04916f7a5f",
+   "errores": []
+  },
+  {
+   "ganador": "B",
+   "turnos": 13,
+   "lineas": 126,
+   "huella": "3763d472ed77",
+   "errores": []
+  },
+  {
+   "ganador": "B",
+   "turnos": 42,
+   "lineas": 433,
+   "huella": "268117703222",
+   "errores": []
+  },
+  {
+   "ganador": "A",
+   "turnos": 20,
+   "lineas": 135,
+   "huella": "eae969e1afa1",
+   "errores": []
+  }
+ ],
+ "constructor": {
+  "cartas_al_guardar": "35",
+  "codigo_recarga": "35",
+  "opciones": [
+   "Prueba (35)",
+   "Mazo al azar (se arma al empezar)"
+  ],
+  "forma_guardada": [
+   [
+    "ids",
+    "name"
+   ]
+  ],
+  "cantidad_ids": [
+   35
+  ],
+  "sala_desde_enlace": "ABCDE",
+  "errores": []
+ }
+}

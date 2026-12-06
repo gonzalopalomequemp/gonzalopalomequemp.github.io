@@ -1,0 +1,132 @@
+"""Pruebas en navegador (Chromium con Playwright) de las plantillas del sitio:
+desborde horizontal, errores de JavaScript y de carga, accesibilidad (axe-core, después de recorrer la página),
+saltos de diseño (CLS), teclado, foco visible, movimiento reducido y menú móvil.
+
+    python3 pruebas/navegador.py            # 7 anchos (320 a 1920)
+    python3 pruebas/navegador.py --rapido   # solo 375 y 1440
+"""
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import entorno  # noqa: E402
+
+ANCHOS = [375, 1440] if "--rapido" in sys.argv else [320, 375, 390, 768, 1024, 1440, 1920]
+PLANTILLAS = ["", "obra/hojeos/", "proyectos/pienso-en-ti/", "fuera-de-guion/", "fuera-de-guion/catalogo/",
+              "fuera-de-guion/en-numeros/", "fuera-de-guion/obras-maestras/", "fuera-de-guion/recomendame/", "fuera-de-guion/resumen/2026/",
+              "fuera-de-guion/resenas/hamnet-2025/", "universo/", "universo/personajes/", "universo/personajes/kotar/", "universo/mundos/",
+              "universo/historias/", "universo/historias/el-portal/", "universo/cronologia/", "universo/mapa/", "universo/cartas/",
+              "universo/entidades/", "cuaderno/", "laboratorio/", "laboratorio/ideas/", "laboratorio/personajes/", "laboratorio/escaleta/",
+              "sobre-mi/", "en/about/", "404.html", "xunniverse/", "xunniverse/reglas.html"]
+# Servicios de terceros que el entorno de prueba puede no alcanzar (se informan aparte: no son fallas del sitio)
+EXTERNOS = ("fonts.googleapis", "fonts.gstatic", "youtube", "formspree", "hivemq", "emqx", "mosquitto")
+CLS_JS = """window.__cls=0;window.__clsSrc=[];new PerformanceObserver(l=>{for(const e of l.getEntries()){if(e.hadRecentInput)continue;
+window.__cls+=e.value;(e.sources||[]).forEach(s=>s.node&&s.node.nodeType===1&&window.__clsSrc.push(s.node.tagName.toLowerCase()+(s.node.id?'#'+s.node.id:'')+'.'+String(s.node.className).split(' ')[0]))}})
+.observe({type:'layout-shift',buffered:true});"""
+# Foco visible: contorno o sombra en el elemento, en ::before/::after (tarjetas con enlace extendido),
+# en un contenedor cercano (:focus-within) o, en SVG, un trazo en sus hijos.
+FOCO_JS = """()=>{const e=document.activeElement;if(!e||e===document.body)return null;
+const vis=(cs)=>cs&&((cs.outlineStyle!=='none'&&parseFloat(cs.outlineWidth)>0)||(cs.boxShadow&&cs.boxShadow!=='none'));
+let ok=vis(getComputedStyle(e))||vis(getComputedStyle(e,'::after'))||vis(getComputedStyle(e,'::before'));
+let p=e.parentElement;for(let i=0;i<3&&p&&!ok;i++,p=p.parentElement){ok=vis(getComputedStyle(p))}
+if(!ok&&e instanceof SVGElement){ok=[...e.querySelectorAll('*')].some(x=>{const c=getComputedStyle(x);return c.stroke&&c.stroke!=='none'&&parseFloat(c.strokeWidth)>=2})}
+const r=e.getBoundingClientRect();
+return {id:(e.id?'#'+e.id:e.tagName.toLowerCase())+' «'+(e.textContent||e.value||'').trim().slice(0,30)+'»',ok,oculto:r.width===0||r.height===0}}"""
+
+
+def recorrer(pg):
+    h = pg.evaluate("document.documentElement.scrollHeight")
+    for y in range(0, min(h, 40000), 500):
+        pg.evaluate(f"scrollTo(0,{y})")
+        pg.wait_for_timeout(25)
+    pg.wait_for_timeout(500)
+    pg.evaluate("scrollTo(0,0)")
+
+
+def main():
+    r = entorno.Resultado("navegador")
+    base = entorno.base()
+    axe = entorno.axe_js()
+    if not axe:
+        r.aviso("accesibilidad con axe-core", "falta pruebas/node_modules (ejecutá: cd pruebas && npm install)")
+    externos_fallidos = set()
+    sync_playwright = entorno.playwright()
+    with sync_playwright() as p:
+        # sin --hide-scrollbars: las barras de desplazamiento ocupan lugar, como en Windows (importa para el CLS)
+        b = p.chromium.launch(ignore_default_args=["--hide-scrollbars"])
+        for w in ANCHOS:
+            ctx = b.new_context(viewport={"width": w, "height": 900 if w > 800 else 780})
+            ctx.add_init_script(CLS_JS)
+            pg = ctx.new_page()
+            err = []
+
+            def registrar(texto, url=""):
+                if any(x in (url or texto) for x in EXTERNOS):
+                    externos_fallidos.add((url or texto)[:90])
+                else:
+                    err.append(texto[:160])
+            pg.on("pageerror", lambda e: err.append("JS: " + str(e)[:160]))
+            pg.on("console", lambda m: m.type == "error" and "Failed to load resource" not in m.text and registrar(m.text))
+            pg.on("requestfailed", lambda q: registrar("no cargó " + q.url, q.url))
+            pg.on("response", lambda q: q.status >= 400 and not q.url.endswith("404.html") and registrar(f"{q.status} {q.url}", q.url))
+            for u in PLANTILLAS:
+                err.clear()
+                pg.goto(base + u, wait_until="networkidle", timeout=45000)
+                pg.wait_for_timeout(300)
+                cls = pg.evaluate("window.__cls")
+                src = pg.evaluate("[...new Set(window.__clsSrc)].slice(0,3)")
+                ancho = pg.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth]")
+                r.ok(f"{u or '/'} @{w}: sin desborde horizontal", ancho[0] <= ancho[1], f"{ancho[0]} > {ancho[1]}")
+                r.ok(f"{u or '/'} @{w}: sin errores de JavaScript ni de carga", not err, str(err[:2]))
+                if not u.startswith("xunniverse"):
+                    r.ok(f"{u or '/'} @{w}: CLS de carga < 0,1", cls < 0.1, f"{cls:.3f} {src}")
+                if axe and w in (375, 1440):
+                    recorrer(pg)
+                    pg.add_script_tag(content=axe)
+                    v = pg.evaluate("axe.run(document,{runOnly:['wcag2a','wcag2aa','wcag21a','wcag21aa','wcag22aa']})"
+                                    ".then(r=>r.violations.map(v=>v.id+' ('+v.nodes.length+'): '+v.nodes[0].target.join(' ')))")
+                    r.ok(f"{u or '/'} @{w}: sin violaciones WCAG 2.2 AA (axe)", not v, str(v[:3]))
+                if w == 1440 and not u.startswith("xunniverse"):
+                    pg.goto(base + u, wait_until="networkidle")
+                    pg.keyboard.press("Tab")
+                    primero = pg.evaluate("document.activeElement.getAttribute('href')")
+                    r.ok(f"{u or '/'}: el primer Tab lleva a «Saltar al contenido»", primero == "#contenido", str(primero))
+                    sin = []
+                    for _ in range(40):
+                        pg.keyboard.press("Tab")
+                        d = pg.evaluate(FOCO_JS)
+                        if not d:
+                            break
+                        if not d["ok"] and not d["oculto"]:
+                            sin.append(d["id"])
+                    r.ok(f"{u or '/'}: foco visible en los primeros 40 elementos", not sin, str(sorted(set(sin))[:4]))
+            ctx.close()
+        # movimiento reducido
+        ctx = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+        pg = ctx.new_page()
+        for u in ["", "obra/hojeos/", "universo/", "universo/mapa/", "laboratorio/", "sobre-mi/", "xunniverse/"]:
+            pg.goto(base + u, wait_until="networkidle")
+            pg.wait_for_timeout(600)
+            anim = pg.evaluate("document.getAnimations().filter(a=>a.playState==='running'&&(a.effect.getTiming().iterations===Infinity||a.effect.getTiming().duration>400)).length")
+            r.ok(f"{u or '/'}: sin animaciones largas con «reducir movimiento»", anim == 0, f"{anim} animaciones")
+        ctx.close()
+        # menú móvil
+        ctx = b.new_context(viewport={"width": 375, "height": 760})
+        pg = ctx.new_page()
+        pg.goto(base + "obra/hojeos/", wait_until="networkidle")
+        pg.click("#boton-menu")
+        pg.wait_for_timeout(250)
+        r.ok("menú móvil: abre y marca aria-expanded", pg.is_visible("#menu") and pg.get_attribute("#boton-menu", "aria-expanded") == "true")
+        r.ok("menú móvil: el foco entra al menú", pg.evaluate("document.getElementById('menu').contains(document.activeElement)"))
+        pg.keyboard.press("Escape")
+        pg.wait_for_timeout(250)
+        r.ok("menú móvil: Escape cierra y devuelve el foco al botón", not pg.is_visible("#menu") and pg.evaluate("document.activeElement.id") == "boton-menu")
+        ctx.close()
+        b.close()
+    for x in sorted(externos_fallidos):
+        r.aviso("servicio de terceros no alcanzado desde el entorno de prueba", x)
+    return r.fin()
+
+
+if __name__ == "__main__":
+    sys.exit(main())
