@@ -23,10 +23,11 @@
 <link rel="apple-touch-icon" href="../../../img/apple-touch-icon.png">
 <link rel="preload" href="../../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../../css/variables.css?v=3f404cb7">
-<link rel="stylesheet" href="../../../css/base.css?v=3f404cb7">
-<link rel="stylesheet" href="../../../css/componentes.css?v=3f404cb7">
-<link rel="stylesheet" href="../../../css/universo.css?v=3f404cb7">
+<link rel="stylesheet" href="../../../css/variables.css?v=95648de1">
+<link rel="stylesheet" href="../../../css/base.css?v=95648de1">
+<link rel="stylesheet" href="../../../css/componentes.css?v=95648de1">
+<link rel="stylesheet" href="../../../css/universo.css?v=95648de1">
+<script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{display:none!important}</style></noscript>
 <meta name="robots" content="noindex, follow">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Thing", "name": "Lowlos", "url": "https://gonzalopalomequemp.github.io/universo/personajes/lowlos/", "description": "Héroe, hijo de Petra que devuelve la libertad a los planetas sometidos por su padre y repara a Spartan.", "isPartOf": {"@type": "CreativeWork", "name": "Xunniverse", "url": "https://gonzalopalomequemp.github.io/universo/"}, "author": {"@type": "Person", "name": "Gonzalo Palomeque"}}</script><script type="application/ld+json" id="ld-migas">
@@ -64,23 +65,24 @@
 </head>
 <body class="universo">
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="barra">
+<header class="barra" id="barra">
   <div class="envoltura barra-in">
-    <a class="firma" href="../../../">Gonzalo <i>Palomeque</i></a>
-    <nav aria-label="Principal">
-      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
-      <ul class="menu" id="menu">
-        <li><a href="../../../#obra">Obra</a></li>
-        <li><a href="../../../#desarrollo">En desarrollo</a></li>
-        <li><a href="../../../#juegos" aria-current="true">Xunniverse</a></li>
-        <li><a href="../../../#servicios">Servicios</a></li>
-        <li><a href="../../../#descubriendo">Fuera de guion</a></li>
-        <li><a href="../../../cuaderno/">Cuaderno</a></li>
-        <li><a href="../../../laboratorio/">Laboratorio</a></li>
-        <li><a href="../../../#sobre-mi">Sobre mí</a></li>
-        <li><a class="menu-cta" href="../../../#contacto">Contacto</a></li>
-        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+    <a class="firma" href="../../../">Gonzalo Palomeque<span class="firma-punto" aria-hidden="true">.</span></a>
+    <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <ul class="nav-lista">
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-obra"><span class="nav-num" aria-hidden="true">01</span>Obra<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-obra"><li><a href="../../../#obra">Cortometrajes</a></li><li><a href="../../../#desarrollo">Proyectos en desarrollo</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="../../../fuera-de-guion/"><span class="nav-num" aria-hidden="true">02</span>Fuera de guion</a></li>
+        <li class="nav-item activo"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-xunniverse"><span class="nav-num" aria-hidden="true">03</span>Xunniverse<span class="sr"> (sección actual)</span><span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-xunniverse"><li><a href="../../../universo/" aria-current="true">Universo narrativo</a></li><li><a href="../../../xunniverse/">Juego de cartas</a></li></ul></li>
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-escritura"><span class="nav-num" aria-hidden="true">04</span>Escritura<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-escritura"><li><a href="../../../cuaderno/">Cuaderno</a></li><li><a href="../../../laboratorio/">Laboratorio</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="../../../sobre-mi/"><span class="nav-num" aria-hidden="true">05</span>Sobre mí</a></li>
+        <li class="nav-item nav-cta"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-contacto"><span class="nav-num" aria-hidden="true">06</span>Contacto<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-contacto"><li><a href="../../../#servicios">Servicios</a></li><li><a href="../../../#contacto">Contacto</a></li></ul></li>
       </ul>
+      <p class="menu-pie" aria-hidden="true">Fundido a negro.</p>
     </nav>
   </div>
 </header>
@@ -124,6 +126,6 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../../js/comun.js?v=3f404cb7" defer></script>
+<script src="../../../js/comun.js?v=95648de1" defer></script>
 </body>
 </html>

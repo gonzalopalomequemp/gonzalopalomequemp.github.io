@@ -48,10 +48,11 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/variables.css?v=8e1aee30">
-<link rel="stylesheet" href="../../css/base.css?v=8e1aee30">
-<link rel="stylesheet" href="../../css/componentes.css?v=8e1aee30">
-<link rel="stylesheet" href="../../css/laboratorio.css?v=8e1aee30">
+<link rel="stylesheet" href="../../css/variables.css?v=bf9ba1f0">
+<link rel="stylesheet" href="../../css/base.css?v=bf9ba1f0">
+<link rel="stylesheet" href="../../css/componentes.css?v=bf9ba1f0">
+<link rel="stylesheet" href="../../css/laboratorio.css?v=bf9ba1f0">
+<script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{display:none!important}</style></noscript>
 <script type="application/ld+json" id="ld-migas">
 {
@@ -82,23 +83,24 @@
 </head>
 <body>
 <a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="barra">
+<header class="barra" id="barra">
   <div class="envoltura barra-in">
-    <a class="firma" href="../../">Gonzalo <i>Palomeque</i></a>
-    <nav aria-label="Principal">
-      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
-      <ul class="menu" id="menu">
-        <li><a href="../../#obra">Obra</a></li>
-        <li><a href="../../#desarrollo">En desarrollo</a></li>
-        <li><a href="../../#juegos">Xunniverse</a></li>
-        <li><a href="../../#servicios">Servicios</a></li>
-        <li><a href="../../#descubriendo">Fuera de guion</a></li>
-        <li><a href="../../cuaderno/">Cuaderno</a></li>
-        <li><a href="../../laboratorio/" aria-current="true">Laboratorio</a></li>
-        <li><a href="../../#sobre-mi">Sobre mí</a></li>
-        <li><a class="menu-cta" href="../../#contacto">Contacto</a></li>
-        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+    <a class="firma" href="../../">Gonzalo Palomeque<span class="firma-punto" aria-hidden="true">.</span></a>
+    <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <ul class="nav-lista">
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-obra"><span class="nav-num" aria-hidden="true">01</span>Obra<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-obra"><li><a href="../../#obra">Cortometrajes</a></li><li><a href="../../#desarrollo">Proyectos en desarrollo</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="../../fuera-de-guion/"><span class="nav-num" aria-hidden="true">02</span>Fuera de guion</a></li>
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-xunniverse"><span class="nav-num" aria-hidden="true">03</span>Xunniverse<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-xunniverse"><li><a href="../../universo/">Universo narrativo</a></li><li><a href="../../xunniverse/">Juego de cartas</a></li></ul></li>
+        <li class="nav-item activo"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-escritura"><span class="nav-num" aria-hidden="true">04</span>Escritura<span class="sr"> (sección actual)</span><span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-escritura"><li><a href="../../cuaderno/">Cuaderno</a></li><li><a href="../../laboratorio/" aria-current="true">Laboratorio</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="../../sobre-mi/"><span class="nav-num" aria-hidden="true">05</span>Sobre mí</a></li>
+        <li class="nav-item nav-cta"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-contacto"><span class="nav-num" aria-hidden="true">06</span>Contacto<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-contacto"><li><a href="../../#servicios">Servicios</a></li><li><a href="../../#contacto">Contacto</a></li></ul></li>
       </ul>
+      <p class="menu-pie" aria-hidden="true">Fundido a negro.</p>
     </nav>
   </div>
 </header>
@@ -183,9 +185,9 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../js/comun.js?v=8e1aee30" defer></script>
+<script src="../../js/comun.js?v=bf9ba1f0" defer></script>
 <script type="application/json" id="lab-listas">{"generos": ["Drama", "Comedia", "Thriller", "Terror", "Ciencia ficción", "Fantasía", "Western", "Policial", "Romance", "Comedia negra", "Aventura", "Misterio", "Drama de época", "Road movie", "Relato de iniciación", "Realismo mágico"], "protagonistas": ["una sonidista que perdió la audición de un oído", "un repartidor nocturno de Montevideo", "una abuela que acaba de jubilarse", "un guionista que no puede terminar nada", "una adolescente que transmite en vivo todo lo que hace", "un ex boxeador que maneja un taxi", "una científica que no cree en lo que descubrió", "un niño que habla con su sombra", "una actriz de doblaje", "un cuidacoches del Centro", "una arquitecta que diseña cárceles", "un cura que perdió la fe", "una piloto de avionetas de fumigación", "un gemelo que se hace pasar por su hermano", "una periodista recién despedida", "un mago de cumpleaños infantiles", "una pescadora de Punta del Diablo", "un chofer de ómnibus interdepartamental", "una enfermera del turno noche", "un estudiante de cine sin cámara", "una cantante de murga", "un detective jubilado", "una programadora que odia la tecnología", "un hombre que no puede mentir"], "objetivos": ["recuperar algo que vendió por necesidad", "cumplir una promesa hecha a alguien que ya murió", "ganar un concurso que todos dan por perdido", "encontrar a quien le escribe cartas anónimas", "volver a su pueblo antes de que lo inunden", "terminar una película en una sola noche", "demostrar su inocencia", "salvar el cine de su barrio", "decir la verdad en público una sola vez", "cruzar el país sin que nadie lo sepa", "reconciliar a dos hermanos enfrentados", "escapar de una vida que eligió", "descubrir quién es en realidad su padre", "proteger un secreto ajeno", "conseguir dinero antes del amanecer", "entregar un paquete sin abrirlo", "aprender a nadar antes del verano", "devolver un objeto robado sin que nadie lo note", "ser recordado por algo", "encontrar el final de una historia que empezó otra persona"], "conflictos": ["el tiempo corre en su contra", "la única persona que puede ayudarle es quien más daño le hizo", "nadie le cree", "para lograrlo tiene que mentir", "su familia depende de que fracase", "está perdiendo la memoria", "una tormenta deja la ciudad aislada", "lo que busca ya no existe", "tiene que enfrentar exactamente lo que más miedo le da", "alguien más está haciendo lo mismo, y mejor", "tiene que elegir entre dos personas que ama", "cada paso que da genera más sospechas", "las reglas cambian a mitad de camino", "su propio cuerpo se lo impide", "hay una cámara que registra todo lo que hace", "el dinero no alcanza", "tiene que hacerlo junto a su peor enemigo", "si tiene éxito, pierde su identidad", "descubre que está del lado equivocado", "nadie puede saber que lo intentó"]}</script>
-<script src="../../js/laboratorio.js?v=8e1aee30" defer></script>
-<script src="../../js/lab-ideas.js?v=8e1aee30" defer></script>
+<script src="../../js/laboratorio.js?v=bf9ba1f0" defer></script>
+<script src="../../js/lab-ideas.js?v=bf9ba1f0" defer></script>
 </body>
 </html>

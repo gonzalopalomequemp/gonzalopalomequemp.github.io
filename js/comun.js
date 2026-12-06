@@ -1,6 +1,6 @@
 /* =========================================================
    Comportamiento común a todas las páginas del sitio:
-   menú móvil, visor accesible de imágenes, botón «Compartir enlace»
+   navegación principal (menús desplegables y panel móvil), visor accesible de imágenes, botón «Compartir enlace»
    y marcador de reemplazo cuando una portada no carga.
    No depende de ninguna biblioteca.
    ========================================================= */
@@ -8,26 +8,75 @@
   'use strict';
   document.documentElement.classList.add('js');
 
-  // ===== Menú móvil =====
+  // ===== Navegación principal =====
+  // Escritorio (≥1024 px): los grupos (Obra, Xunniverse, Escritura, Contacto) abren un menú con clic, Enter o Espacio;
+  // flechas para moverse, Escape para cerrar (el foco vuelve al botón), clic afuera o Tab fuera del grupo también cierran.
+  // Menos de 1024 px: «Menú» abre un panel a pantalla completa con todos los grupos desplegados.
   const botonMenu = document.getElementById('boton-menu');
   const menu = document.getElementById('menu');
   const textoMenu = document.getElementById('boton-menu-txt');
+  const grupos = menu ? [...menu.querySelectorAll('.nav-boton')] : [];
+  const escritorio = window.matchMedia('(min-width:1024px)');
+  const subDe = b => document.getElementById(b.getAttribute('aria-controls'));
+  const enlacesDe = b => [...subDe(b).querySelectorAll('a')];
+  function grupo(b, abrir) { b.setAttribute('aria-expanded', abrir ? 'true' : 'false'); }
+  function cerrarGrupos(excepto) { grupos.forEach(b => { if (b !== excepto) grupo(b, false); }); }
+  grupos.forEach(b => {
+    b.addEventListener('click', () => {
+      const abrir = b.getAttribute('aria-expanded') !== 'true';
+      if (escritorio.matches) cerrarGrupos(b);
+      grupo(b, abrir);
+    });
+    b.addEventListener('keydown', e => {
+      if (!escritorio.matches) return;
+      if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+        e.preventDefault(); cerrarGrupos(b); grupo(b, true);
+        const l = enlacesDe(b); (e.key === 'ArrowDown' ? l[0] : l[l.length - 1]).focus();
+      }
+    });
+    subDe(b).addEventListener('keydown', e => {
+      if (!escritorio.matches) return;
+      const l = enlacesDe(b), i = l.indexOf(document.activeElement);
+      const ir = n => { e.preventDefault(); l[(n + l.length) % l.length].focus(); };
+      if (e.key === 'ArrowDown') ir(i + 1);
+      else if (e.key === 'ArrowUp') ir(i - 1);
+      else if (e.key === 'Home') ir(0);
+      else if (e.key === 'End') ir(l.length - 1);
+    });
+    // Tab fuera del grupo: se cierra (solo escritorio)
+    b.parentElement.addEventListener('focusout', e => {
+      if (escritorio.matches && !b.parentElement.contains(e.relatedTarget)) grupo(b, false);
+    });
+  });
+  document.addEventListener('click', e => { if (escritorio.matches && menu && !menu.contains(e.target)) cerrarGrupos(); });
+
   function abrirMenu(abrir) {
     menu.classList.toggle('abierto', abrir);
-    botonMenu.setAttribute('aria-expanded', abrir);
+    botonMenu.setAttribute('aria-expanded', abrir ? 'true' : 'false');
     textoMenu.textContent = abrir ? 'Cerrar' : 'Menú';
     document.body.classList.toggle('menu-abierto', abrir);
-    // Mientras el menú está abierto, el resto de la página no recibe foco.
+    // Mientras el panel está abierto, el resto de la página no recibe foco.
     [document.getElementById('contenido'), document.querySelector('.pie')].forEach(el => el && (el.inert = abrir));
-    if (abrir) { const a = menu.querySelector('a'); if (a) a.focus(); }
+    if (abrir) { grupos.forEach(b => grupo(b, true)); const a = menu.querySelector('a, button'); if (a) a.focus(); }
   }
   if (botonMenu && menu) {
     botonMenu.addEventListener('click', () => abrirMenu(botonMenu.getAttribute('aria-expanded') !== 'true'));
-    menu.addEventListener('click', e => { if (e.target.closest('a') && menu.classList.contains('abierto')) abrirMenu(false); });
-    document.addEventListener('keydown', e => {
-      if (e.key === 'Escape' && menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); }
+    menu.addEventListener('click', e => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (menu.classList.contains('abierto')) abrirMenu(false);
+      else cerrarGrupos();
     });
-    window.matchMedia('(min-width:1201px)').addEventListener('change', e => { if (e.matches && menu.classList.contains('abierto')) abrirMenu(false); });
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const abierto = grupos.find(b => b.getAttribute('aria-expanded') === 'true');
+      if (escritorio.matches && abierto) { grupo(abierto, false); abierto.focus(); }
+      else if (menu.classList.contains('abierto')) { abrirMenu(false); botonMenu.focus(); }
+    });
+    escritorio.addEventListener('change', e => {
+      if (e.matches && menu.classList.contains('abierto')) abrirMenu(false);
+      cerrarGrupos();
+    });
   }
 
   // ===== Portadas: si una imagen no carga, queda el marcador tipográfico =====

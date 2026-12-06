@@ -54,6 +54,7 @@ if __name__ == "__main__":
     optimizar_imagenes.main([])
     print("\n== SEO (datos estructurados, migas de pan, 404)")
     seo.main()
+    comun.actualizar_cabecera_portada()
     comun.actualizar_versiones_portada()
     comun.escribir_sitemap()
     proteccion.registrar()

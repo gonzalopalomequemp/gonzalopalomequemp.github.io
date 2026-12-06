@@ -4,7 +4,7 @@
    ========================================================= */
 
 /* Submenú de la plataforma */
-.fdg-sub{border-bottom:1px solid var(--linea);background:#000}
+.fdg-sub{border-bottom:1px solid var(--linea);background:var(--fondo)}
 .fdg-sub .envoltura{display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;min-height:52px;padding-top:6px;padding-bottom:6px}
 .fdg-marca{font:700 15px var(--guion);text-transform:uppercase;text-decoration:none;color:var(--rojo-texto);letter-spacing:.02em}
 .fdg-sub ul{display:flex;flex-wrap:wrap;gap:2px 4px;list-style:none}
@@ -41,9 +41,9 @@
 .tapa.cat-cine{background:var(--rojo);border-color:var(--rojo);color:#fff}
 .tapa.cat-series{background:var(--carbon);border-top:6px solid var(--rojo)}
 .tapa.cat-musica{background:var(--hueso);border-color:var(--hueso);color:#000}
-.tapa.cat-juegos{background:#000 radial-gradient(var(--rojo) 1px,transparent 1.4px) 0 0/7px 7px;border-color:var(--hueso)}
-.tapa.cat-juegos .tapa-tit,.tapa.cat-juegos .tapa-cat,.tapa.cat-juegos .tapa-pie{background:#000;align-self:flex-start;padding:0 3px}
-.tapa.cat-comics{background:#000;border:2px solid var(--hueso);box-shadow:inset 0 0 0 5px #000,inset 0 0 0 6px var(--hueso)}
+.tapa.cat-juegos{background:var(--fondo) radial-gradient(var(--rojo) 1px,transparent 1.4px) 0 0/7px 7px;border-color:var(--hueso)}
+.tapa.cat-juegos .tapa-tit,.tapa.cat-juegos .tapa-cat,.tapa.cat-juegos .tapa-pie{background:var(--fondo);align-self:flex-start;padding:0 3px}
+.tapa.cat-comics{background:var(--fondo);border:2px solid var(--hueso);box-shadow:inset 0 0 0 5px #000,inset 0 0 0 6px var(--hueso)}
 .tapa.cat-libros{background:var(--carbon) repeating-linear-gradient(0deg,transparent 0 11px,#2A2A2A 11px 12px)}
 .tapa.cat-libros .tapa-tit{text-transform:none;letter-spacing:-.02em}
 
@@ -134,7 +134,7 @@
 .barra-res{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;padding:18px 0 26px}
 .cuenta-res{font:700 14px var(--guion);color:var(--texto-suave);margin-right:auto}
 .vista{display:flex}
-.vista button{min-height:44px;padding:0 14px;background:#000;color:var(--hueso);border:1px solid var(--borde-fuerte);font:700 14px var(--sans);cursor:pointer}
+.vista button{min-height:44px;padding:0 14px;background:var(--fondo);color:var(--hueso);border:1px solid var(--borde-fuerte);font:700 14px var(--sans);cursor:pointer}
 .vista button+button{border-left:0}
 .vista button[aria-pressed="true"]{background:var(--hueso);color:#000;border-color:var(--hueso)}
 .sin-res{border:2px dashed var(--linea);padding:28px;font-family:var(--guion);color:var(--texto-suave)}

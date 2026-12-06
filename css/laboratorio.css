@@ -32,7 +32,7 @@
 .lab-herr{padding-bottom:var(--bloque)}
 .lab-campo{display:grid;gap:6px;min-width:0}
 .lab-campo label,.lab-slot label{font:700 12px var(--guion);text-transform:uppercase;letter-spacing:.04em;color:var(--texto-suave)}
-.lab-herr input:not([type=file]),.lab-herr select,.lab-herr textarea{width:100%;min-height:46px;background:#000;color:var(--hueso);border:1px solid var(--borde-fuerte);font:500 var(--fs-medio)/1.5 var(--sans);padding:9px 12px;border-radius:0}
+.lab-herr input:not([type=file]),.lab-herr select,.lab-herr textarea{width:100%;min-height:46px;background:var(--fondo);color:var(--hueso);border:1px solid var(--borde-fuerte);font:500 var(--fs-medio)/1.5 var(--sans);padding:9px 12px;border-radius:0}
 .lab-herr textarea{resize:vertical}
 .lab-herr :is(input,select,textarea):hover{border-color:var(--hueso)}
 .lab-ayuda{font:400 var(--fs-mini)/1.45 var(--guion);color:var(--gris);margin-top:-2px}

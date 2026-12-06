@@ -110,18 +110,65 @@ def main():
             anim = pg.evaluate("document.getAnimations().filter(a=>a.playState==='running'&&(a.effect.getTiming().iterations===Infinity||a.effect.getTiming().duration>400)).length")
             r.ok(f"{u or '/'}: sin animaciones largas con «reducir movimiento»", anim == 0, f"{anim} animaciones")
         ctx.close()
-        # menú móvil
-        ctx = b.new_context(viewport={"width": 375, "height": 760})
+        # ---- navegación principal: destinos, menús desplegables (escritorio) y panel (móvil) ----
+        DESTINOS = {"#obra", "#desarrollo", "fuera-de-guion/", "universo/", "xunniverse/", "cuaderno/", "laboratorio/",
+                    "sobre-mi/", "#servicios", "#contacto"}
+        ctx = b.new_context(viewport={"width": 1024, "height": 768})
+        pg = ctx.new_page()
+        pg.goto(base + "obra/hojeos/", wait_until="networkidle")
+        hrefs = pg.evaluate("[...document.querySelectorAll('#menu a')].map(a=>a.getAttribute('href').replace(/^(\\.\\.\\/)+/,''))")
+        r.ok("navegación: el menú lleva a todos los destinos (obra, proyectos, Fuera de guion, universo, juego, Cuaderno, Laboratorio, Sobre mí, servicios, contacto)",
+             DESTINOS <= set(hrefs), str(sorted(DESTINOS - set(hrefs))))
+        r.ok("navegación: a 1024 px se ve completa, sin botón «Menú»", pg.is_visible("#menu .nav-lista") and not pg.is_visible("#boton-menu"))
+        ancho = pg.evaluate("[document.querySelector('.barra-in').scrollWidth, document.querySelector('.barra-in').clientWidth]")
+        r.ok("navegación: a 1024 px entra en una línea", ancho[0] <= ancho[1], str(ancho))
+        r.ok("navegación: la sección activa (Obra) tiene indicador", pg.evaluate("document.querySelector('.nav-item.activo .nav-boton')?.textContent.includes('Obra')"))
+        boton = "button[aria-controls=sub-obra]"
+        pg.click(boton)
+        r.ok("desplegable: clic abre (aria-expanded=true y lista visible)", pg.get_attribute(boton, "aria-expanded") == "true" and pg.is_visible("#sub-obra"))
+        pg.mouse.click(900, 600)
+        r.ok("desplegable: clic afuera cierra", pg.get_attribute(boton, "aria-expanded") == "false" and not pg.is_visible("#sub-obra"))
+        pg.focus(boton)
+        pg.keyboard.press("Enter")
+        r.ok("desplegable: Enter abre", pg.get_attribute(boton, "aria-expanded") == "true")
+        pg.keyboard.press("Escape")
+        r.ok("desplegable: Escape cierra y devuelve el foco al botón",
+             pg.get_attribute(boton, "aria-expanded") == "false" and pg.evaluate("document.activeElement.getAttribute('aria-controls')") == "sub-obra")
+        pg.keyboard.press("ArrowDown")
+        r.ok("desplegable: flecha abajo abre y enfoca el primer enlace", pg.evaluate("document.activeElement.textContent") == "Cortometrajes")
+        pg.keyboard.press("ArrowDown")
+        r.ok("desplegable: flechas recorren los enlaces", pg.evaluate("document.activeElement.textContent") == "Proyectos en desarrollo")
+        pg.keyboard.press("Tab")
+        r.ok("desplegable: Tab fuera del grupo lo cierra", pg.get_attribute(boton, "aria-expanded") == "false")
+        pg.click("button[aria-controls=sub-xunniverse]")
+        pg.click("button[aria-controls=sub-escritura]")
+        r.ok("desplegable: abrir otro cierra el anterior", pg.get_attribute("button[aria-controls=sub-xunniverse]", "aria-expanded") == "false"
+             and pg.is_visible("#sub-escritura"))
+        ctx.close()
+        ctx = b.new_context(viewport={"width": 390, "height": 844})
         pg = ctx.new_page()
         pg.goto(base + "obra/hojeos/", wait_until="networkidle")
         pg.click("#boton-menu")
         pg.wait_for_timeout(250)
-        r.ok("menú móvil: abre y marca aria-expanded", pg.is_visible("#menu") and pg.get_attribute("#boton-menu", "aria-expanded") == "true")
+        r.ok("menú móvil: abre a pantalla completa y marca aria-expanded",
+             pg.is_visible("#menu") and pg.get_attribute("#boton-menu", "aria-expanded") == "true"
+             and pg.evaluate("Math.round(document.getElementById('menu').getBoundingClientRect().width) >= document.documentElement.clientWidth"))
         r.ok("menú móvil: el foco entra al menú", pg.evaluate("document.getElementById('menu').contains(document.activeElement)"))
+        r.ok("menú móvil: todos los grupos desplegados y la firma «Fundido a negro.»",
+             pg.evaluate("[...document.querySelectorAll('#menu .nav-sub')].every(u=>u.offsetParent)") and pg.locator("#menu .menu-pie").count() == 1)
+        r.ok("menú móvil: el resto de la página queda inerte", pg.evaluate("document.getElementById('contenido').inert"))
         pg.keyboard.press("Escape")
         pg.wait_for_timeout(250)
         r.ok("menú móvil: Escape cierra y devuelve el foco al botón", not pg.is_visible("#menu") and pg.evaluate("document.activeElement.id") == "boton-menu")
         ctx.close()
+        # portada: los dos botones visibles sin desplazar a 390 × 844
+        for w, h in ((390, 844), (1440, 900), (1024, 768)):
+            ctx = b.new_context(viewport={"width": w, "height": h})
+            pg = ctx.new_page()
+            pg.goto(base, wait_until="networkidle")
+            abajo = pg.evaluate("[...document.querySelectorAll('.portada .acciones a')].map(a=>a.getBoundingClientRect().bottom)")
+            r.ok(f"portada {w}×{h}: «Explorar mi obra» y «Trabajemos juntos» visibles sin desplazar", len(abajo) == 2 and max(abajo) <= h, str(abajo))
+            ctx.close()
         b.close()
     for x in sorted(externos_fallidos):
         r.aviso("servicio de terceros no alcanzado desde el entorno de prueba", x)

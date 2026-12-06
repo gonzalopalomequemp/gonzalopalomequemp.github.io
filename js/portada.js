@@ -10,6 +10,8 @@
     const reducir = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     // ===== Navegación: sección activa =====
+    // Las anclas de la portada están dentro de los grupos del menú (Obra → #obra, #desarrollo; Contacto → #servicios, #contacto…).
+    // Se marca el enlace (aria-current) y su grupo (clase «activo»: línea roja bajo la entrada principal).
     const menu = document.getElementById('menu');
     const enlaces = menu ? [...menu.querySelectorAll('a[href^="#"]')] : [];
     const secciones = enlaces.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
@@ -18,7 +20,12 @@
       const marcar = () => {
         let activa = null;
         secciones.forEach(s => { if (vistas.get(s)) activa = activa || s; });
-        enlaces.forEach(a => a.getAttribute('href') === '#' + (activa && activa.id) ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+        menu.querySelectorAll('.nav-item.activo').forEach(li => li.classList.remove('activo'));
+        enlaces.forEach(a => {
+          const es = activa && a.getAttribute('href') === '#' + activa.id;
+          if (es) { a.setAttribute('aria-current', 'true'); a.closest('.nav-item').classList.add('activo'); }
+          else a.removeAttribute('aria-current');
+        });
       };
       const obs = new IntersectionObserver(es => { es.forEach(e => vistas.set(e.target, e.isIntersecting)); marcar(); }, { rootMargin: '-45% 0px -50% 0px' });
       secciones.forEach(s => obs.observe(s));
@@ -64,7 +71,11 @@
         if (i <= texto.length) { maquina.textContent = texto.slice(0, i); i += 1; setTimeout(escribir, paso); }
         else { cursor.remove(); resto.forEach((el, n) => setTimeout(() => el.classList.add('visto'), 180 * (n + 1))); }
       };
-      setTimeout(escribir, 450);
+      const hoja = maquina.closest('.pagina');
+      if ('IntersectionObserver' in window && hoja) {
+        const ver = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { ver.disconnect(); setTimeout(escribir, 250); } }, { rootMargin: '0px 0px -20% 0px' });
+        ver.observe(hoja);
+      } else setTimeout(escribir, 450);
     }
 
     // ===== Fuera de guion en la portada: meses, filtros y reseñas (datos en descubrimientos.js) =====

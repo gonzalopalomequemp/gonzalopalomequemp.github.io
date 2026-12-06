@@ -21,11 +21,12 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/variables.css?v=bdf34f5b">
+<link rel="stylesheet" href="css/variables.css?v=5c3b0af7">
 <link rel="stylesheet" href="css/base.css?v=a6f94f05">
-<link rel="stylesheet" href="css/componentes.css?v=0312a166">
-<link rel="stylesheet" href="css/portada.css?v=16f16c22">
+<link rel="stylesheet" href="css/componentes.css?v=64fe9d44">
+<link rel="stylesheet" href="css/portada.css?v=5253fa10">
 <link rel="stylesheet" href="css/sobre-mi.css?v=f175db31">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/servicios.css?v=f41bb9f2">
 <script type="application/ld+json" id="ld-sitio">
 {
@@ -81,27 +82,30 @@
 </head>
 <body>
 
+<!-- CABECERA:INICIO (generado por herramientas/comun.py → cabecera(); no editar a mano) -->
 <a class="saltar" href="#contenido">Saltar al contenido</a>
 <header class="barra" id="barra">
   <div class="envoltura barra-in">
-    <a class="firma" href="#inicio">Gonzalo <i>Palomeque</i></a>
-    <nav aria-label="Principal">
-      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
-      <ul class="menu" id="menu">
-        <li><a href="#obra">Obra</a></li>
-        <li><a href="#desarrollo">En desarrollo</a></li>
-        <li><a href="#juegos">Xunniverse</a></li>
-        <li><a href="#servicios">Servicios</a></li>
-        <li><a href="#descubriendo">Fuera de guion</a></li>
-        <li><a href="cuaderno/">Cuaderno</a></li>
-        <li><a href="laboratorio/">Laboratorio</a></li>
-        <li><a href="#sobre-mi">Sobre mí</a></li>
-        <li><a class="menu-cta" href="#contacto">Contacto</a></li>
-        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
+    <a class="firma" href="#inicio">Gonzalo Palomeque<span class="firma-punto" aria-hidden="true">.</span></a>
+    <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <ul class="nav-lista">
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-obra"><span class="nav-num" aria-hidden="true">01</span>Obra<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-obra"><li><a href="#obra">Cortometrajes</a></li><li><a href="#desarrollo">Proyectos en desarrollo</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="fuera-de-guion/"><span class="nav-num" aria-hidden="true">02</span>Fuera de guion</a></li>
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-xunniverse"><span class="nav-num" aria-hidden="true">03</span>Xunniverse<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-xunniverse"><li><a href="universo/">Universo narrativo</a></li><li><a href="xunniverse/">Juego de cartas</a></li></ul></li>
+        <li class="nav-item"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-escritura"><span class="nav-num" aria-hidden="true">04</span>Escritura<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-escritura"><li><a href="cuaderno/">Cuaderno</a></li><li><a href="laboratorio/">Laboratorio</a></li></ul></li>
+        <li class="nav-item"><a class="nav-enlace" href="sobre-mi/"><span class="nav-num" aria-hidden="true">05</span>Sobre mí</a></li>
+        <li class="nav-item nav-cta"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-contacto"><span class="nav-num" aria-hidden="true">06</span>Contacto<span class="nav-flecha" aria-hidden="true"></span></button>
+          <ul class="nav-sub" id="sub-contacto"><li><a href="#servicios">Servicios</a></li><li><a href="#contacto">Contacto</a></li></ul></li>
       </ul>
+      <p class="menu-pie" aria-hidden="true">Fundido a negro.</p>
     </nav>
   </div>
 </header>
+<!-- CABECERA:FIN -->
 
 <main id="contenido" tabindex="-1">
 <!-- PORTADA -->
@@ -118,7 +122,7 @@
   <div class="envoltura portada-in">
     <div class="portada-texto">
       <p class="rotulo" aria-hidden="true">FADE IN:</p>
-      <h1 class="nombre" id="nombre"><span>Gonzalo</span><span>Palomeque</span></h1>
+      <h1 class="nombre" id="nombre"><span>Gonzalo</span><span>Palomeque<span class="punto" aria-hidden="true">.</span></span></h1>
       <p class="lema">Distintos mundos. Una misma pasión: contar historias.</p>
       <p class="presentacion">Guionista, realizador audiovisual y creador de universos narrativos. Escribo cine, cómic, novela y juegos desde Montevideo.</p>
       <div class="acciones">
@@ -126,8 +130,14 @@
         <a class="boton linea" href="#contacto">Trabajemos juntos</a>
         <button class="boton linea" type="button" id="ver-showreel" hidden>Ver showreel</button>
       </div>
-      <p class="laureles"><span><b>Hojeos</b> (2021), guion y dirección de sonido: Fenacies de Oro y mejor ficción universitaria nacional. Premiado en Ponte los Cortos, Puerto Rico. <a href="obra/hojeos/">Ver la obra</a></span></p>
     </div>
+  </div>
+</section>
+
+<!-- ESCENA DE PRESENTACIÓN: la hoja de guion, debajo de la primera pantalla (se escribe al aparecer; js/portada.js) -->
+<section class="escena-intro" aria-label="Escena de presentación">
+  <div class="envoltura escena-in">
+    <p class="escena-nota"><b>Escena 1</b>Presentación, en formato de guion.</p>
     <div class="pagina" role="group" aria-label="Escena de presentación, en formato de guion">
       <span class="num" aria-hidden="true">1.</span>
       <p class="escena"><mark>EXT. RAMBLA DE MONTEVIDEO – ATARDECER</mark></p>
@@ -140,10 +150,13 @@
   </div>
 </section>
 
-<!-- ÚLTIMAS NOVEDADES (se arma con datos reales: descubrimientos.js y la lista NOVEDADES del script) -->
+<!-- NOVEDADES: bloque propio (se arma con datos reales: datos/portada.js y descubrimientos.js; js/portada.js) -->
 <section class="novedades" id="novedades" aria-labelledby="novedades-t" hidden>
-  <div class="envoltura">
-    <h2 class="nov-titulo" id="novedades-t">Últimas novedades</h2>
+  <div class="envoltura nov-in">
+    <div class="nov-cab">
+      <p class="rotulo">Bitácora</p>
+      <h2 class="nov-titulo" id="novedades-t">Novedades</h2>
+    </div>
     <ul class="nov-lista" id="nov-lista"></ul>
   </div>
 </section>
@@ -487,8 +500,8 @@
 
 <script src="descubrimientos.js?v=0eef6fc2" defer></script>
 <script src="fuera-de-guion/rutas.js?v=1ad10752" defer></script>
-<script src="js/comun.js?v=e3344d7e" defer></script>
-<script src="js/portada.js?v=67d1490b" defer></script>
+<script src="js/comun.js?v=066740cf" defer></script>
+<script src="js/portada.js?v=4832010a" defer></script>
 <script src="js/contacto.js?v=e89406d1" defer></script>
 </body>
 </html>

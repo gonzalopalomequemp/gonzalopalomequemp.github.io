@@ -13,14 +13,14 @@
 .panel.roja .proy-genero{color:#fff}
 .panel .rotulo{margin-bottom:10px}
 .panel.trama .proy-titulo{line-height:1.02}
-.panel.trama .rotulo{display:inline-block;background:#000;padding:2px 6px}
+.panel.trama .rotulo{display:inline-block;background:var(--fondo);padding:2px 6px}
 .proy-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(44px,9vw,128px);line-height:.86;letter-spacing:-.045em;overflow-wrap:break-word;max-width:14ch}
 .proy-genero{font-weight:600;font-size:clamp(16px,1.6vw,19px);color:var(--texto-suave);margin-top:16px}
-.panel .trama-txt{background:#000;display:inline;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.panel .trama-txt{background:var(--fondo);display:inline;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .metas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}
-.metas li{font:700 13px/1 var(--guion);text-transform:uppercase;border:1px solid currentColor;padding:8px 10px;background:#000;color:var(--hueso)}
+.metas li{font:700 13px/1 var(--guion);text-transform:uppercase;border:1px solid currentColor;padding:8px 10px;background:var(--fondo);color:var(--hueso)}
 .metas .estado-proy{background:var(--hueso);color:#000;border-color:var(--hueso)}
-.portada-proy{border:2px solid var(--hueso);background:#000}
+.portada-proy{border:2px solid var(--hueso);background:var(--fondo)}
 .portada-proy img{width:100%;height:auto}
 
 /* Logline: globo de diálogo, como en el catálogo */
@@ -54,7 +54,7 @@
 .colabora h2.grande{font-weight:900;text-transform:uppercase;font-size:clamp(32px,5vw,64px);line-height:.92;letter-spacing:-.035em}
 .colabora p.disp{margin-top:16px;font-size:18px;max-width:52ch}
 .colabora .acciones{margin-top:0;justify-content:flex-start}
-.colabora .boton{background:#000;border-color:#000;color:#fff}
+.colabora .boton{background:var(--fondo);border-color:#000;color:#fff}
 .colabora .boton:hover{background:transparent;border-color:#fff}
 .colabora .boton.linea{background:transparent;border-color:#fff}
 .colabora .boton.linea:hover{background:#fff;color:#000}

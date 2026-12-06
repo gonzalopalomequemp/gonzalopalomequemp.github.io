@@ -4,9 +4,11 @@
    en todas las páginas.
    ========================================================= */
 :root{
-  /* ---- Paleta: negro, carbón, rojo y blanco hueso ---- */
-  --negro:#000;
-  --carbon:#141414;          /* superficies sobre negro */
+  /* ---- Paleta «Narrativa esencial» (fase 2): fondo, superficies, marfil, gris y un solo acento rojo ---- */
+  --fondo:#101010;           /* fondo de todas las páginas */
+  --superficie:#1C1C1C;      /* paneles, menús desplegables y bloques sobre el fondo */
+  --negro:var(--fondo);      /* nombre anterior del fondo: se conserva para no romper hojas existentes */
+  --carbon:var(--superficie);
   --linea:#2A2A2A;           /* filetes y bordes finos */
   --rojo:#D7281F;            /* el rojo del afiche de Hojeos (fondos y botones) */
   --rojo-osc:#8E1712;        /* rojo sobre papel claro */

@@ -65,6 +65,7 @@ def cabeza_comun(base, hojas, ver):
 <link rel="preload" href="{base}fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="{base}fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
 {enlaces}
+<script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{{display:none!important}}</style></noscript>"""
 
 
@@ -75,31 +76,72 @@ def iconos(base):
             f'<link rel="apple-touch-icon" href="{base}img/apple-touch-icon.png">')
 
 
+# Navegación principal (fase 2, «Narrativa esencial»): seis entradas; cuatro abren un menú.
+# (clave del grupo, texto, [(clave de sección, texto, destino)]); las anclas llevan a secciones de la portada.
+NAVEGACION = [
+    ("obra", "Obra", [("obra", "Cortometrajes", "#obra"), ("desarrollo", "Proyectos en desarrollo", "#desarrollo")]),
+    ("fuera-de-guion", "Fuera de guion", "fuera-de-guion/"),
+    ("xunniverse", "Xunniverse", [("juegos", "Universo narrativo", "universo/"), ("juego", "Juego de cartas", "xunniverse/")]),
+    ("escritura", "Escritura", [("cuaderno", "Cuaderno", "cuaderno/"), ("laboratorio", "Laboratorio", "laboratorio/")]),
+    ("sobre-mi", "Sobre mí", "sobre-mi/"),
+    ("contacto", "Contacto", [("servicios", "Servicios", "#servicios"), ("contacto", "Contacto", "#contacto")]),
+]
+# Claves de sección que usan las páginas (cabecera(base, activo)) → grupo del menú que se marca como activo
+GRUPO_DE = {"obra": "obra", "desarrollo": "obra", "descubriendo": "fuera-de-guion", "fuera-de-guion": "fuera-de-guion",
+            "juegos": "xunniverse", "juego": "xunniverse", "cuaderno": "escritura", "laboratorio": "escritura",
+            "sobre-mi": "sobre-mi", "servicios": "contacto", "contacto": "contacto"}
+
+
 def cabecera(base, activo):
-    """Barra de navegación igual a la de la portada. `activo` es el ancla de la sección actual."""
-    # (clave, texto, destino): las anclas llevan a secciones de la portada; «cuaderno/» es una página propia
-    items = [("obra", "Obra", "#obra"), ("desarrollo", "En desarrollo", "#desarrollo"), ("juegos", "Xunniverse", "#juegos"),
-             ("servicios", "Servicios", "#servicios"), ("descubriendo", "Fuera de guion", "#descubriendo"),
-             ("cuaderno", "Cuaderno", "cuaderno/"),
-             ("laboratorio", "Laboratorio", "laboratorio/"), ("sobre-mi", "Sobre mí", "#sobre-mi")]
-    actual = ' aria-current="true"'
-    lis = "\n".join(
-        f'        <li><a href="{base}{destino}"{actual if a == activo else ""}>{t}</a></li>'
-        for a, t, destino in items)
+    """Cabecera fija con la navegación principal. `activo` es la clave de la sección actual
+    (obra, desarrollo, descubriendo, juegos, cuaderno, laboratorio, sobre-mi, servicios, contacto; vacía en la portada).
+    En escritorio (desde 1024 px) los grupos abren menús desplegables con clic o teclado; en pantallas más chicas,
+    el botón «Menú» abre un panel a pantalla completa (js/comun.js)."""
+    grupo_activo = GRUPO_DE.get(activo, "")
+    actual = '<span class="sr"> (sección actual)</span>'
+    items = []
+    for n, (clave, texto, destino) in enumerate(NAVEGACION, 1):
+        clase = "nav-item" + (" activo" if clave == grupo_activo else "") + (" nav-cta" if clave == "contacto" else "")
+        num = f'<span class="nav-num" aria-hidden="true">{n:02d}</span>'
+        if isinstance(destino, str):
+            cur = ' aria-current="true"' if clave == grupo_activo else ""
+            items.append(f'        <li class="{clase}"><a class="nav-enlace" href="{base}{destino}"{cur}>{num}{texto}</a></li>')
+            continue
+        subs = "".join(
+            f'<li><a href="{base}{d}"{" aria-current=\"true\"" if k == activo else ""}>{t}</a></li>' for k, t, d in destino)
+        items.append(
+            f'        <li class="{clase}"><button class="nav-boton" type="button" aria-expanded="false" aria-controls="sub-{clave}">'
+            f'{num}{texto}{actual if clave == grupo_activo else ""}<span class="nav-flecha" aria-hidden="true"></span></button>\n'
+            f'          <ul class="nav-sub" id="sub-{clave}">{subs}</ul></li>')
+    lis = "\n".join(items)
+    inicio = base or "#inicio"
     return f"""<a class="saltar" href="#contenido">Saltar al contenido</a>
-<header class="barra">
+<header class="barra" id="barra">
   <div class="envoltura barra-in">
-    <a class="firma" href="{base}">Gonzalo <i>Palomeque</i></a>
-    <nav aria-label="Principal">
-      <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
-      <ul class="menu" id="menu">
+    <a class="firma" href="{inicio}">Gonzalo Palomeque<span class="firma-punto" aria-hidden="true">.</span></a>
+    <button class="boton-menu" id="boton-menu" type="button" aria-expanded="false" aria-controls="menu"><span class="hamb" aria-hidden="true"></span><span id="boton-menu-txt">Menú</span></button>
+    <nav class="nav" id="menu" aria-label="Principal">
+      <ul class="nav-lista">
 {lis}
-        <li><a class="menu-cta" href="{base}#contacto">Contacto</a></li>
-        <li class="menu-pie" aria-hidden="true">EXT. MONTEVIDEO – AHORA</li>
       </ul>
+      <p class="menu-pie" aria-hidden="true">Fundido a negro.</p>
     </nav>
   </div>
 </header>"""
+
+
+def actualizar_cabecera_portada():
+    """Escribe en index.html la misma cabecera que usan las páginas generadas (bloque CABECERA),
+    para que la portada y el resto del sitio no se desincronicen."""
+    indice = RAIZ / "index.html"
+    html = indice.read_text(encoding="utf-8")
+    bloque = ("<!-- CABECERA:INICIO (generado por herramientas/comun.py → cabecera(); no editar a mano) -->\n"
+              + cabecera("", "") + "\n<!-- CABECERA:FIN -->")
+    if "<!-- CABECERA:INICIO" in html:
+        html = re.sub(r"<!-- CABECERA:INICIO.*?<!-- CABECERA:FIN -->", lambda m: bloque, html, flags=re.S)
+    else:
+        html = re.sub(r'<a class="saltar".*?</header>', lambda m: bloque, html, count=1, flags=re.S)
+    indice.write_text(html, encoding="utf-8")
 
 
 def visor(titulo):
