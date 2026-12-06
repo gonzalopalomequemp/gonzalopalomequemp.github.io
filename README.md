@@ -304,6 +304,10 @@ python3 -m http.server 8000
 
 y abrí <http://localhost:8000/>. Así se ve igual que en GitHub Pages, incluidas las direcciones de las páginas internas.
 
+Atajo: `python3 herramientas/vista_previa.py` hace lo mismo y abre el navegador. Con `--red` también se ve desde el celular en la misma red wifi (sirve para probar el multijugador de Xunniverse entre dos dispositivos). Con `--exportar ../vista-previa` prepara una copia marcada con `noindex` para publicarla en **otro** repositorio de GitHub Pages como vista previa, sin tocar la página real.
+
+Pruebas automatizadas: ver [`pruebas/LEEME.md`](pruebas/LEEME.md) (`python3 pruebas/correr.py --rapido`).
+
 ## Publicar
 
 GitHub Pages publica la rama `main` tal cual. La única excepción opcional es el Cuaderno: si subís un artículo en Markdown sin generar su HTML, el flujo `.github/workflows/cuaderno.yml` lo genera en GitHub (ver `contenido/cuaderno/LEEME.md`).
