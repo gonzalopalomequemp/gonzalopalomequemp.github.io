@@ -51,7 +51,7 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
   generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
-  imagenes.py              Versiones responsive de los fotogramas (sin ampliar ni recortar), compartidas por portada y obra
+  imagenes.py              Versiones responsive (sin ampliar ni recortar) de fotogramas y arte conceptual, compartidas por portada, obra y proyectos
   generar_portada.py       Filmoteca de la primera pantalla de index.html ← datos/cortos.json (y sus imágenes en img/portada/filmoteca/)
   generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
   generar_sobre_mi.py      «Sobre mí» de index.html, sobre-mi/ y en/about/ ← datos/sobre-mi.json + cortos + proyectos
@@ -239,8 +239,12 @@ Cada corto tiene título, año, género, participación, afiche, sinopsis, premi
 ### Proyectos en desarrollo (`datos/proyectos.json`)
 
 - Para sumar uno: copiá un bloque de `proyectos`, cambiale la clave (será su dirección: `proyectos/<clave>/`) y agregá la clave en `orden`.
-- `formato` define el filtro: `largometraje`, `cortometraje`, `serie`, `novela`, `comic` u `otros`.
-- `tamano` (`grande`, `media`, `chica`) y `estilo` (`''`, `roja`, `trama`) definen la viñeta en la portada.
+- **Galería conceptual (fase 2E).** La sección «En desarrollo» de la portada es el catálogo: todas las historias con la misma jerarquía (arte conceptual 3:2 + hoja de papel con número, título, formato, género, estado si existe y logline), en dos columnas (una en móvil). `orden` es el orden editorial (01, 02…: no es un ranking) y define «anterior / siguiente» en las fichas.
+- `formato` define el filtro: `largometraje`, `cortometraje`, `serie`, `novela`, `comic` u `otros`. Solo aparecen botones de los formatos que tienen proyectos; con un solo formato, no hay filtros.
+- `portada`: `{ "src": "img/proyectos/concepto/originales/<clave>-concepto.png", "alt": "…", "tipo": "Arte conceptual" }`. El PNG original no se toca: `generar_sitio.py` crea en `img/proyectos/concepto/` las versiones WebP y JPG de 400, 800, 1280 px y el ancho original, sin ampliar ni recortar. `tipo` se muestra como rótulo sobre la imagen. Si un proyecto no tiene imagen, su tarjeta muestra el título en tipografía (nunca un espacio vacío ni una imagen de muestra).
+- `universo_compartido` (arriba del archivo): la clave del proyecto que se presenta aparte, como universo compartido (hoy Xunniverse). No entra en la grilla ni en los filtros.
+- Opcionales para la ficha: `premisa` (texto) y `vision_autor` (lista de párrafos). Igual que `sinopsis`, `referencias`, `galeria`, `descargables` y `estado`: si están vacíos, el bloque no aparece.
+- `tamano` ya no se usa (todas las tarjetas tienen la misma jerarquía); `estilo` (`''`, `roja`, `trama`) solo define la imagen para compartir y la miniatura de un proyecto sin imagen.
 - Todo campo vacío (`""` o `[]`) se oculta. Las instrucciones completas están al principio del archivo.
 - La imagen para compartir en redes de un proyecto nuevo se crea sola si está instalado Pillow (`pip install pillow`). Sin Pillow, se usa la imagen general.
 
@@ -283,7 +287,8 @@ Este archivo no necesita regenerar nada: alcanza con guardarlo y publicar. Si qu
 | Imagen para compartir (redes) | `img/portada/hojeos-3-1280.jpg` | 1280 × 720: el fotograma de Hojeos reducido en proporción (1280 × 718) con 1 px de negro arriba y abajo (fase 2D; antes estaba estirado). Las demás de `img/portada/` son del fondo anterior: se conservan, ya no se usan |
 | Catálogo de obra | `img/obra/<fotograma>-800/-1280/-1400` | Se crean solas desde el JPG original |
 | Portadas de «Fuera de guion» | `img/fuera-de-guion/` | JPG vertical (2:3) |
-| Imágenes de proyectos | `img/proyectos/` | JPG |
+| Arte conceptual de proyectos | `img/proyectos/concepto/originales/<clave>-concepto.png` | Original horizontal 3:2 (hoy 1536 × 1024). Las versiones web (`img/proyectos/concepto/<clave>-concepto-400/-800/-1280/-1536`) se crean solas |
+| Imágenes para compartir de proyectos | `img/proyectos/og/<clave>.jpg` | 1200 × 630, tipográficas; se crean solas si faltan |
 
 Toda imagen lleva un texto alternativo (`alt`) que describa lo que se ve. Antes de subir una foto, conviene achicarla (menos de 300 KB es ideal).
 

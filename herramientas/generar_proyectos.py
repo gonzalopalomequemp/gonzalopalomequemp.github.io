@@ -8,6 +8,8 @@ Escribe:
   - proyectos/<slug>/index.html   una página por proyecto
   - proyectos/index.html          redirige a la sección «En desarrollo» de la portada
   - img/proyectos/og/<slug>.jpg   imagen para compartir en redes (solo si falta y hay Pillow)
+  - img/proyectos/concepto/       versiones web (WebP + JPG, 400/800/1280/ancho original) del arte conceptual
+                                  de «portada»; el PNG original de img/proyectos/concepto/originales/ no se toca
   - index.html                    solo el bloque entre <!-- PROYECTOS:INICIO --> y <!-- PROYECTOS:FIN -->
   - sitemap.xml
 
@@ -21,18 +23,13 @@ from pathlib import Path
 from urllib.parse import quote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import imagenes  # noqa: E402
 from comun import (actualizar_versiones_portada, AUTOR, OG_POR_DEFECTO, RAIZ, SITIO, cabecera, cabeza_comun,  # noqa: E402
                    compartir, descargas, e, escribir_sitemap, fecha_larga, galeria,
                    medidas_jpg, pie, version, visor)
 
 FILTROS = [("largometraje", "Largometraje"), ("cortometraje", "Cortometraje"), ("serie", "Serie"),
            ("novela", "Novela"), ("comic", "Cómic"), ("otros", "Otros formatos")]
-TAMANOS = {"grande": "ancha", "media": "media", "chica": "chica"}
-
-
-def etiqueta(p):
-    """«Largometraje. Drama romántico de época» (como estaba en la portada)."""
-    return f"{p['formato_texto']}. {p['genero']}" if p.get("genero") else p["formato_texto"]
 
 
 def inicial(titulo):
@@ -120,9 +117,52 @@ def imagen_og(slug, p):
     return ruta
 
 
-# ------------------------------------------------------------ página de proyecto
-def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
+# ------------------------------------------------------------ arte conceptual (fase 2E)
+CARPETA_CONCEPTO = "img/proyectos/concepto"
+ANCHOS_CONCEPTO = (400, 800, 1280, 1920)  # 400: miniatura de «anterior / siguiente»; nunca se amplía el original
+TAM_TARJETA = "(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"  # hasta 560 px: 800 y 1280 alcanzan (también en 2x)
+TAM_FICHA = "(min-width: 1200px) 660px, (min-width: 1024px) 56vw, calc(100vw - 40px)"
+TAM_MINI = "96px"
+
+
+def concepto(p):
+    """[(ancho, alto, ruta_sin_ext)] del arte conceptual del proyecto, o [] si no tiene imagen."""
+    if not p.get("portada"):
+        return []
+    return imagenes.versiones(p["portada"]["src"], CARPETA_CONCEPTO, ANCHOS_CONCEPTO)
+
+
+def imagen_proyecto(p, sizes, base="", carga="lazy", minima=0, maxima=10**6, alt=None):
+    vers = [v for v in concepto(p) if minima <= v[0] <= maxima] or concepto(p)
+    w, h = imagenes.medidas(p["portada"]["src"])
+    return imagenes.picture(vers, p["portada"]["alt"] if alt is None else alt, w, h, sizes, base, carga)
+
+
+def mayor(p, ext="webp"):
+    return f'{concepto(p)[-1][2]}.{ext}'
+
+
+def datos_linea(p):
+    """«Largometraje · Drama romántico de época»"""
+    return " · ".join(x for x in (p["formato_texto"], p.get("genero")) if x)
+
+
+def estado_html(p):
+    if not p.get("estado"):
+        return ""
+    return f'<p class="sv-estado"><span class="sr">Estado: </span>{e(p["estado"])}</p>'
+
+
+def historias(fuente):
+    """Proyectos de la grilla (todos menos el universo compartido), en el orden editorial."""
+    universo = fuente.get("universo_compartido")
+    return [s for s in fuente["orden"] if s != universo]
+
+
+# ------------------------------------------------------------ página de proyecto (DESIGN-006)
+def pagina(slug, p, anterior, siguiente, todos, fuente, ver):
     base = "../../"
+    general, contacto = fuente["colaboracion_general"], fuente["contacto"]
     url = f"{SITIO}/proyectos/{slug}/"
     titulo_doc = f"{p['titulo']} · {p['formato_texto']} en desarrollo · {AUTOR}"
     desc = p["logline"] if len(p["logline"]) <= 160 else p["logline"][:157].rsplit(" ", 1)[0] + "…"
@@ -132,8 +172,8 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
         og_src, (og_an, og_al) = og, medidas_jpg(og)
         og_alt = f"{p['titulo']}: {p['formato_texto'].lower()} en desarrollo de {AUTOR}"
     elif p.get("portada"):
-        og_src = p["portada"]["src"]
-        og_an, og_al = medidas_jpg(og_src)
+        og_src = mayor(p, "jpg")
+        og_an, og_al = imagenes.medidas(og_src)
         og_alt = p["portada"]["alt"]
     else:
         og_src, og_an, og_al, og_alt = (OG_POR_DEFECTO[k] for k in ("src", "ancho", "alto", "alt"))
@@ -153,68 +193,94 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
     if p.get("actualizado"):
         ld["dateModified"] = p["actualizado"]
     if p.get("portada"):
-        ld["image"] = f"{SITIO}/{p['portada']['src']}"
+        ld["image"] = f"{SITIO}/{[r for w, _, r in concepto(p) if w >= 1280][0]}.jpg"
     ld_json = json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
-    estilo = p.get("estilo", "")
+    universo = fuente.get("universo_compartido")
+    lista = historias(fuente)
+    if slug in lista:
+        ubicacion = (f'Proyectos en desarrollo · <span aria-label="Proyecto {lista.index(slug) + 1} de {len(lista)}">'
+                     f'{lista.index(slug) + 1:02d} / {len(lista):02d}</span>')
+    else:
+        ubicacion = f"Proyectos en desarrollo · {e(p['formato_texto'])}"
+
+    # B. Presentación visual: arte conceptual protagonista (ampliable en el visor) + título y datos
+    imagen = ""
+    if p.get("portada"):
+        pic = imagen_proyecto(p, TAM_FICHA, base, carga="eager", minima=800)
+        tipo = e(p["portada"].get("tipo") or "Imagen del proyecto")
+        imagen = (f'<figure class="proy-hero-imagen"><ul class="galeria galeria-concepto"><li>'
+                  f'<button type="button" data-grande="{base}{e(mayor(p))}" data-alt="{e(p["portada"]["alt"])}" '
+                  f'aria-label="Ampliar: {tipo.lower()} de {e(p["titulo"])}">{pic}</button></li></ul>'
+                  f'<figcaption class="proy-tipo">{tipo}</figcaption></figure>')
     metas = []
     if p.get("estado"):
-        metas.append(f'<li class="estado-proy"><span class="sr">Estado: </span>{e(p["estado"])}</li>')
+        metas.append(estado_html(p))
     if p.get("actualizado"):
-        metas.append(f'<li>Actualizado el <time datetime="{e(p["actualizado"])}">'
-                     f'{fecha_larga(p["actualizado"])}</time></li>')
-    metas_html = f'<ul class="metas">{"".join(metas)}</ul>' if metas else ""
+        metas.append(f'<p class="sv-t-meta">Actualizado el <time datetime="{e(p["actualizado"])}">'
+                     f'{fecha_larga(p["actualizado"])}</time></p>')
 
-    genero = ""
-    if p.get("genero"):
-        g = e(p["genero"])
-        genero = f'<p class="proy-genero">{f"<span class=trama-txt>{g}</span>" if estilo == "trama" else g}</p>'
-    titulo_h1 = e(p["titulo"])
-    if estilo == "trama":
-        titulo_h1 = f'<span class="trama-txt">{titulo_h1}</span>'
-
-    portada = ""
-    if p.get("portada"):
-        an, al = medidas_jpg(p["portada"]["src"])
-        portada = (f'<figure class="portada-proy"><img src="{base}{e(p["portada"]["src"])}" '
-                   f'alt="{e(p["portada"]["alt"])}" width="{an}" height="{al}" fetchpriority="high"></figure>')
+    # C. Información narrativa (solo lo que existe)
+    narrativa = [f'<div class="proy-logline"><h2 class="proy-rotulo" id="t-logline">Logline</h2><p>{e(p["logline"])}</p></div>']
+    if p.get("premisa"):
+        narrativa.append(f'<h3 class="ficha-sub">Premisa</h3><p class="proy-texto">{e(p["premisa"])}</p>')
+    if p.get("sinopsis"):
+        narrativa.append('<h3 class="ficha-sub">Sinopsis</h3><div class="proy-texto">'
+                         + "".join(f"<p>{e(x)}</p>" for x in p["sinopsis"]) + "</div>")
+    if p.get("vision_autor"):
+        vis = p["vision_autor"] if isinstance(p["vision_autor"], list) else [p["vision_autor"]]
+        narrativa.append('<h3 class="ficha-sub">Visión del autor</h3><div class="proy-texto">'
+                         + "".join(f"<p>{e(x)}</p>" for x in vis) + "</div>")
 
     bloques = []
-    if p.get("sinopsis"):
-        parrafos = "".join(f"<p>{e(x)}</p>" for x in p["sinopsis"])
-        bloques.append(("", "Sinopsis", "sinopsis", f'<div class="texto largo">{parrafos}</div>'))
+    # D. Universo visual: galería conceptual adicional, referencias y relacionados (si hay)
+    if p.get("galeria"):
+        bloques.append(("carbon", "Galería conceptual", "galeria", galeria(p["galeria"], base, "Imagen conceptual")))
     if p.get("referencias"):
         items = "".join(
             f'<li><b>{e(r["titulo"])}</b>'
             + (f'<span class="autor">{e(r["autor"])}</span>' if r.get("autor") else "")
             + (f'<p>{e(r["nota"])}</p>' if r.get("nota") else "") + "</li>"
             for r in p["referencias"])
-        bloques.append(("carbon", "Referencias artísticas", "referencias", f'<ul class="referencias">{items}</ul>'))
-    if p.get("galeria"):
-        bloques.append(("", "Galería conceptual", "galeria", galeria(p["galeria"], base, "Imagen conceptual")))
-    if p.get("descargables"):
-        bloques.append(("carbon", "Materiales descargables", "descargables", descargas(p["descargables"], base)))
+        bloques.append(("", "Referencias artísticas", "referencias", f'<ul class="referencias">{items}</ul>'))
     if p.get("relacionados"):
         items = "".join(
             f'<li><a href="../{r}/"><small>{e(todos[r]["formato_texto"])}</small><b>{e(todos[r]["titulo"])}</b></a></li>'
             for r in p["relacionados"] if r in todos)
         bloques.append(("", "Proyectos relacionados", "relacionados", f'<ul class="relacionados">{items}</ul>'))
+    # E. Información de producción (solo datos registrados)
+    produccion = []
+    if p.get("estado"):
+        produccion.append(f"<dt>Estado</dt><dd>{e(p['estado'])}</dd>")
+    if p.get("actualizado"):
+        produccion.append(f"<dt>Actualizado</dt><dd>{fecha_larga(p['actualizado'])}</dd>")
+    if produccion or p.get("descargables"):
+        cuerpo = f'<dl class="ficha-tecnica">{"".join(produccion)}</dl>' if produccion else ""
+        if p.get("descargables"):
+            cuerpo += '<h3 class="ficha-sub">Materiales disponibles</h3>' + descargas(p["descargables"], base)
+        bloques.append(("carbon", "Producción", "produccion", cuerpo))
 
     html_bloques = "\n".join(
         f'<section class="bloque {cl}" aria-labelledby="t-{ide}"><div class="envoltura">'
         f'<h2 class="bloque-t" id="t-{ide}">{e(t)}</h2>{cuerpo}</div></section>'
         for cl, t, ide, cuerpo in bloques)
 
+    # F. Contacto contextual (mailto existente, con asunto del proyecto)
     asunto = f"{p['titulo']}: propuesta de desarrollo, producción o colaboración"
-    cuerpo = (f"Hola, Gonzalo:\n\nMe interesa el proyecto «{p['titulo']}» ({p['formato_texto'].lower()}).\n\n"
-              "Quién soy y qué propongo:\n\n")
-    mailto = f"mailto:{contacto}?subject={quote(asunto)}&body={quote(cuerpo)}"
+    cuerpo_mail = (f"Hola, Gonzalo:\n\nMe interesa el proyecto «{p['titulo']}» ({p['formato_texto'].lower()}).\n\n"
+                   "Quién soy y qué propongo:\n\n")
+    mailto = f"mailto:{contacto}?subject={quote(asunto)}&body={quote(cuerpo_mail)}"
     disponibilidad = p.get("colaboracion") or general
 
     def enlace_entre(s, rotulo):
         o = todos[s]
-        return (f'<a href="../{s}/"><span class="ficha-mini {e(o.get("estilo", ""))}" aria-hidden="true">'
-                f'{e(inicial(o["titulo"]))}</span><span><small>{rotulo}</small><b>{e(o["titulo"])}</b></span></a>')
+        if o.get("portada"):
+            mini = (f'<span class="proy-mini" aria-hidden="true">'
+                    f'{imagen_proyecto(o, TAM_MINI, base, maxima=400, alt="")}</span>')
+        else:
+            mini = (f'<span class="ficha-mini {e(o.get("estilo", ""))}" aria-hidden="true">'
+                    f'{e(inicial(o["titulo"]))}</span>')
+        return f'<a href="../{s}/">{mini}<span><small>{rotulo}</small><b>{e(o["titulo"])}</b></span></a>'
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -238,7 +304,7 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
 <meta property="og:image:alt" content="{e(og_alt)}">
 {f'<meta property="article:modified_time" content="{e(p["actualizado"])}">' if p.get("actualizado") else ""}
 <meta name="twitter:card" content="summary_large_image">
-{cabeza_comun(base, ["proyecto.css"], ver)}
+{cabeza_comun(base, ["sistema.css", "proyecto.css"], ver)}
 <script type="application/ld+json">
 {ld_json}
 </script>
@@ -247,23 +313,30 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
 {cabecera(base, "desarrollo")}
 
 <main id="contenido" tabindex="-1">
-<div class="envoltura volver"><a href="{base}#desarrollo">← Volver a En desarrollo</a></div>
+<div class="envoltura ficha-ubicacion">
+  <a class="sv-enlace ficha-volver" href="{base}#desarrollo"><svg class="sv-icono chico" aria-hidden="true" focusable="false"><use href="{base}img/iconos/sistema.svg#anterior"/></svg>Volver a Proyectos en desarrollo</a>
+  <p class="sv-t-meta">{ubicacion}</p>
+</div>
 
-<article>
+<article class="proy-ficha" data-identidad="proyectos">
 <header class="proy-cab">
-  <div class="envoltura">
-    <div class="panel {e(estilo)}{" con-portada" if portada else ""}">
-      <div>
-        <p class="rotulo">En desarrollo · {e(p['formato_texto'])}</p>
-        <h1 class="proy-titulo">{titulo_h1}</h1>
-        {genero}
-        {metas_html}
-        <p class="globo"><b>Logline</b>{e(p['logline'])}</p>
-      </div>
-      {portada}
+  <div class="envoltura{" con-imagen" if imagen else ""}">
+    {imagen}
+    <div class="proy-titulos">
+      <p class="sv-t-etiqueta">En desarrollo · {e(p['formato_texto'])}</p>
+      <h1 class="proy-titulo">{e(p['titulo'])}</h1>
+      {f'<p class="proy-datos">{e(p["genero"])}</p>' if p.get("genero") else ""}
+      {"".join(metas)}
     </div>
   </div>
 </header>
+
+<section class="bloque proy-narrativa" aria-labelledby="t-logline">
+  <div class="envoltura">
+    {"".join(narrativa)}
+    <div class="acciones">{compartir(url, p['titulo'] + " · " + AUTOR)}</div>
+  </div>
+</section>
 
 {html_bloques}
 
@@ -271,12 +344,11 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
   <div class="envoltura">
     <div>
       <p class="bloque-t">Desarrollo, producción y colaboraciones</p>
-      <h2 class="grande" id="t-colabora">¿Te interesa {e(p['titulo'])}?</h2>
-      <p class="disp">{e(disponibilidad)}</p>
+      <h2 class="grande" id="t-colabora">¿Creamos algo juntos?</h2>
+      <p class="disp">¿Te interesa {e(p['titulo'])}? {e(disponibilidad)}</p>
     </div>
     <div class="acciones">
-      <a class="boton" href="{e(mailto)}">Escribime sobre este proyecto</a>
-      {compartir(url, p['titulo'] + " · " + AUTOR)}
+      <a class="boton" href="{e(mailto)}">Conversar sobre este proyecto</a>
       <span class="mail-txt">o directamente a {e(contacto)}</span>
     </div>
   </div>
@@ -288,11 +360,11 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
     {enlace_entre(anterior, "Anterior")}
     {enlace_entre(siguiente, "Siguiente")}
   </div>
-  <p class="al-catalogo"><a class="boton" href="{base}#desarrollo">Ver todos los proyectos</a></p>
+  <p class="al-catalogo"><a class="boton linea" href="{base}#desarrollo">Volver a Proyectos en desarrollo</a></p>
 </nav>
 </main>
 
-{visor(p['titulo']) if p.get("galeria") else ""}
+{visor(p['titulo']) if (p.get("galeria") or p.get("portada")) else ""}
 
 {pie(base, ver)}
 </body>
@@ -300,37 +372,66 @@ def pagina(slug, p, anterior, siguiente, todos, general, contacto, ver):
 """
 
 
-# ------------------------------------------------------------ catálogo (portada)
-def catalogo(orden, todos):
-    cuentas = {k: sum(1 for s in orden if todos[s]["formato"] == k) for k, _ in FILTROS}
-    botones = [f'<button type="button" data-filtro="todos" aria-pressed="true">Todos '
-               f'<span class="cuenta">{len(orden)}</span></button>']
-    botones += [f'<button type="button" data-filtro="{k}" aria-pressed="false">{t} '
-                f'<span class="cuenta">{cuentas[k]}</span></button>' for k, t in FILTROS]
+# ------------------------------------------------------------ catálogo (portada, DESIGN-005)
+def catalogo(fuente):
+    todos = fuente["proyectos"]
+    lista = historias(fuente)
+    formatos = [(k, t) for k, t in FILTROS if any(todos[s]["formato"] == k for s in lista)]
+    n = len(lista)
+    conteo = f"{n} proyecto{'s' if n != 1 else ''} en desarrollo · {len(formatos)} formato{'s' if len(formatos) != 1 else ''}"
+
+    filtros = ""
+    if len(formatos) > 1:  # con un solo formato, filtrar no tiene sentido
+        botones = [f'<button class="sv-filtro" type="button" data-filtro="todos" aria-pressed="true">Todos '
+                   f'<span class="cuenta">{n}</span></button>']
+        botones += [f'<button class="sv-filtro" type="button" data-filtro="{k}" aria-pressed="false">{t} '
+                    f'<span class="cuenta">{sum(1 for s in lista if todos[s]["formato"] == k)}</span></button>'
+                    for k, t in formatos]
+        filtros = f"""
+    <div class="proy-filtros" id="proy-filtros" hidden>
+      <p class="proy-filtros-t" id="proy-filtros-t">Formato</p>
+      <div class="sv-filtros" role="group" aria-labelledby="proy-filtros-t">{"".join(botones)}</div>
+      <p class="proy-resultado"><span id="proy-cuenta" role="status" aria-live="polite">{n} de {n} proyectos</span>
+        <button class="sv-enlace proy-restablecer" type="button" id="proy-restablecer" hidden>Restablecer filtros</button></p>
+    </div>"""
+
     html = f"""<!-- PROYECTOS:INICIO (generado por herramientas/generar_proyectos.py; no editar a mano) -->
-    <div class="formatos" role="group" aria-label="Filtrar proyectos por formato" hidden>
-      {"".join(botones)}
-    </div>
-    <p class="sr" id="filtro-estado" role="status" aria-live="polite"></p>
-    <ul class="vinetas" id="vinetas">"""
-    for s in orden:
+    <p class="filmo-conteo proy-conteo"><span>Historias por contar.</span><span>{e(conteo)}</span></p>{filtros}
+    <ul class="sv-grilla proy-grilla" id="proy-grilla">"""
+    for i, s in enumerate(lista, 1):
         p = todos[s]
-        clases = " ".join(x for x in ("vineta", TAMANOS.get(p.get("tamano"), "chica"), p.get("estilo", "")) if x)
-        imagen = ""
         if p.get("portada"):
-            an, al = medidas_jpg(p["portada"]["src"])
-            imagen = (f'<span class="vineta-img"><img src="{e(p["portada"]["src"])}" alt="" '
-                      f'width="{an}" height="{al}" loading="lazy"></span>')
-        estado = f'<span class="vineta-estado">{e(p["estado"])}</span>' if p.get("estado") else ""
+            tipo = e(p["portada"].get("tipo") or "Imagen del proyecto")
+            figura = (f'<figure class="proy-imagen">{imagen_proyecto(p, TAM_TARJETA, minima=800, maxima=1280)}'
+                      f'<figcaption class="proy-tipo">{tipo}</figcaption></figure>')
+        else:  # sin imagen todavía: portada tipográfica (nunca un espacio vacío ni una imagen de muestra)
+            figura = (f'<div class="proy-imagen proy-sin-imagen" aria-hidden="true"><span>{e(p["titulo"])}</span></div>')
         html += f"""
-      <li class="{clases}" data-formato="{e(p['formato'])}">
-        {imagen}<div><p class="genero">{e(etiqueta(p))}</p><h3><a href="proyectos/{s}/">{e(p['titulo'])}</a></h3></div>
-        <p class="pista">{e(p['logline'])}</p>
-        <p class="vineta-pie">{estado}<span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>"""
+      <li data-formato="{e(p['formato'])}"><article class="sv-tarjeta proy-tarjeta">
+        {figura}
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">{i:02d}</p>
+          <h3><a href="proyectos/{s}/">{e(p['titulo'])}</a></h3>
+          <p class="sv-t-meta">{e(datos_linea(p))}</p>
+          {estado_html(p)}
+          <p class="proy-logline-t">{e(p['logline'])}</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>"""
     html += """
     </ul>
-    <p class="sin-proyectos" id="filtro-vacio" hidden>Todavía no hay proyectos en este formato.</p>
+    <p class="sin-proyectos" id="filtro-vacio" hidden>Todavía no hay proyectos en este formato.</p>"""
+    u = fuente.get("universo_compartido")
+    if u:
+        x = todos[u]
+        html += f"""
+    <aside class="proy-universo" aria-labelledby="proy-universo-t">
+      <p class="sv-t-etiqueta">{e(x['formato_texto'])}</p>
+      <h3 id="proy-universo-t"><a href="proyectos/{u}/">{e(x['titulo'])}</a></h3>
+      <p>{e(x['logline'])}</p>
+      <a class="sv-enlace proy-universo-ver" href="proyectos/{u}/">Ver el proyecto<span class="sr"> {e(x['titulo'])}</span></a>
+    </aside>"""
+    html += """
     <!-- PROYECTOS:FIN -->"""
     return html
 
@@ -347,13 +448,19 @@ def main():
         for r in todos[s].get("relacionados", []):
             if r not in todos:
                 raise SystemExit(f"{s}: el proyecto relacionado '{r}' no existe.")
-    ver = version("datos/proyectos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/proyecto.css", "js/comun.js")
+    u = fuente.get("universo_compartido")
+    if u and u not in todos:
+        raise SystemExit(f"'universo_compartido' es '{u}', pero ese proyecto no existe.")
+    for s in orden:
+        if todos[s].get("portada") and not (RAIZ / todos[s]["portada"]["src"]).is_file():
+            raise SystemExit(f"{s}: no encuentro la imagen {todos[s]['portada']['src']}")
+    ver = version("datos/proyectos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/sistema.css",
+                  "css/proyecto.css", "js/comun.js", "img/iconos/sistema.svg")
 
     for i, slug in enumerate(orden):
         destino = RAIZ / "proyectos" / slug / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
-        html = pagina(slug, todos[slug], orden[i - 1], orden[(i + 1) % len(orden)], todos,
-                      fuente["colaboracion_general"], fuente["contacto"], ver)
+        html = pagina(slug, todos[slug], orden[i - 1], orden[(i + 1) % len(orden)], todos, fuente, ver)
         html = re.sub(r"\n{3,}", "\n\n", html)
         destino.write_text(html, encoding="utf-8")
         print("escrito", destino.relative_to(RAIZ))
@@ -379,7 +486,7 @@ def main():
     patron = re.compile(r"<!-- PROYECTOS:INICIO.*?<!-- PROYECTOS:FIN -->", re.S)
     if not patron.search(texto):
         raise SystemExit("No encontré las marcas PROYECTOS:INICIO / PROYECTOS:FIN en index.html")
-    indice.write_text(patron.sub(lambda m: catalogo(orden, todos), texto), encoding="utf-8")
+    indice.write_text(patron.sub(lambda m: catalogo(fuente), texto), encoding="utf-8")
     print("actualizado index.html (En desarrollo)")
     escribir_sitemap()
     actualizar_versiones_portada()

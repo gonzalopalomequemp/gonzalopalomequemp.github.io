@@ -1,79 +1,83 @@
 /* =========================================================
-   Páginas de proyectos en desarrollo (proyectos/<slug>/).
-   Requiere variables.css, base.css y componentes.css. Viñeta de cómic + rótulos de guion.
+   Fichas de proyectos en desarrollo (proyectos/<slug>/) — fase 2E, DESIGN-006: plantilla común «galería conceptual».
+   Requiere variables.css, base.css, componentes.css y sistema.css.
+   La identidad «proyectos» (sistema.css) es la hoja de papel: acá la usa el bloque del logline.
+   Las zonas sobre fondo oscuro vuelven a las variables oscuras.
    ========================================================= */
+[data-identidad="proyectos"] :is(.proy-cab,.proy-narrativa,.colabora,.bloque){--id-superficie:var(--c-superficie);--id-texto:var(--c-texto);
+  --id-texto-2:var(--c-texto-2);--id-acento:var(--c-acento);--id-acento-texto:var(--c-acento-texto);--id-borde:var(--c-borde)}
 
-/* Cabecera: una gran viñeta */
-.proy-cab{padding:28px 0 64px;border-bottom:1px solid var(--linea)}
-.panel{border:2px solid var(--hueso);padding:clamp(24px,4vw,48px);position:relative;display:grid;gap:36px;grid-template-columns:minmax(0,1fr)}
-.panel.con-portada{grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:start}
-.panel.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
-.panel.roja{background:var(--rojo);border-color:var(--rojo)}
-.panel.roja .rotulo{color:#fff}
-.panel.roja .proy-genero{color:#fff}
-.panel .rotulo{margin-bottom:10px}
-.panel.trama .proy-titulo{line-height:1.02}
-.panel.trama .rotulo{display:inline-block;background:var(--fondo);padding:2px 6px}
-.proy-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(44px,9vw,128px);line-height:.86;letter-spacing:-.045em;overflow-wrap:break-word;max-width:14ch}
-.proy-genero{font-weight:600;font-size:clamp(16px,1.6vw,19px);color:var(--texto-suave);margin-top:16px}
-.panel .trama-txt{background:var(--fondo);display:inline;padding:0 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.metas{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;list-style:none}
-.metas li{font:700 13px/1 var(--guion);text-transform:uppercase;border:1px solid currentColor;padding:8px 10px;background:var(--fondo);color:var(--hueso)}
-.metas .estado-proy{background:var(--hueso);color:#000;border-color:var(--hueso)}
-.portada-proy{border:2px solid var(--hueso);background:var(--fondo)}
-.portada-proy img{width:100%;height:auto}
+/* A. Ubicación: volver al catálogo + sección y posición */
+.ficha-ubicacion{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-top:var(--e-4);padding-bottom:var(--e-4)}
+.ficha-volver{display:inline-flex;align-items:center;gap:8px;min-height:var(--toque);font-size:var(--t-chico)}
+.ficha-ubicacion .sv-t-meta{text-transform:uppercase;letter-spacing:.04em;font-size:var(--t-mini)}
 
-/* Logline: globo de diálogo, como en el catálogo */
-.globo{position:relative;margin-top:34px;max-width:62ch;background:var(--hueso);color:var(--tinta);border-radius:24px;padding:20px 24px 22px;font:400 clamp(17px,1.7vw,20px)/1.55 var(--guion)}
-.globo::before{content:"";position:absolute;left:36px;top:-14px;border:14px solid transparent;border-top:0;border-bottom-color:var(--hueso)}
-.globo b{display:block;font:700 12px var(--guion);text-transform:uppercase;letter-spacing:.06em;color:var(--rojo-osc);margin-bottom:6px}
-.panel.roja .globo{box-shadow:6px 6px 0 #000}
+/* B. Presentación: arte conceptual protagonista (3:2, completo, ampliable) + título y datos */
+.proy-cab{padding:0 0 var(--bloque);border-bottom:1px solid var(--linea)}
+.proy-cab .con-imagen{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--e-6) var(--e-7);align-items:end}
+.proy-hero-imagen{position:relative;margin:0}
+.galeria.galeria-concepto{display:block}
+.galeria-concepto button{aspect-ratio:3/2;background:#000;border:1px solid var(--c-borde)}
+.galeria-concepto img{object-fit:contain}
+.proy-hero-imagen .proy-tipo{position:absolute;left:12px;bottom:12px;background:var(--c-fondo);color:var(--c-texto);padding:4px 8px;
+  font:700 var(--t-mini)/1.2 var(--f-guion);text-transform:uppercase;letter-spacing:.06em;pointer-events:none}
+.proy-titulos{display:grid;gap:var(--e-3);align-content:end;min-width:0}
+.proy-titulo{font:var(--peso-pantalla) clamp(36px,3.9vw,64px)/.9 var(--f-titulo);text-transform:uppercase;letter-spacing:-.04em;overflow-wrap:break-word}
+.proy-cab .envoltura:not(.con-imagen) .proy-titulo{font-size:clamp(44px,9vw,128px);line-height:.86;max-width:14ch}
+.proy-datos{font:600 var(--t-medio)/1.45 var(--f-texto);color:var(--c-texto-2)}
 
-/* Sinopsis */
-.texto.largo p{color:var(--hueso);font-size:clamp(17px,1.6vw,19px);line-height:1.7;max-width:66ch}
+/* C. Información narrativa: el logline en una hoja de guion (papel) y, si existen, premisa, sinopsis y visión del autor */
+.proy-logline{background:var(--c-papel);color:var(--c-tinta);border-top:4px solid var(--rojo);padding:var(--e-6) clamp(20px,4vw,48px) var(--e-7);max-width:calc(var(--ancho-lectura) + 96px)}
+.proy-rotulo{font:700 var(--t-mini) var(--f-guion);text-transform:uppercase;letter-spacing:.08em;color:var(--rojo-osc);margin-bottom:var(--e-3)}
+.proy-logline p{font:400 clamp(18px,1.7vw,22px)/1.6 var(--f-guion);max-width:60ch}
+.ficha-sub{font:700 var(--t-chico) var(--f-guion);text-transform:uppercase;letter-spacing:.04em;color:var(--c-texto-2);margin-top:var(--e-7)}
+.proy-texto p{font-size:clamp(17px,1.6vw,19px);line-height:1.7;max-width:66ch;margin-top:var(--e-3)}
+.proy-narrativa .acciones{margin-top:var(--e-6)}
 
-/* Referencias artísticas */
+/* D. Universo visual: referencias y proyectos relacionados */
 .referencias{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.referencias li{border:2px solid var(--hueso);padding:18px 18px 20px}
+.referencias li{border:1px solid var(--c-borde-control);padding:18px 18px 20px}
 .referencias b{display:block;font-weight:800;font-size:19px;text-transform:uppercase;letter-spacing:-.01em;line-height:1.15}
 .referencias .autor{display:block;font:400 14px var(--guion);color:var(--gris);margin-top:4px}
 .referencias p{color:var(--texto-suave);font-size:15px;margin-top:10px}
-
-/* Proyectos relacionados */
 .relacionados{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px}
-.relacionados a{display:block;border:2px solid var(--hueso);padding:18px;text-decoration:none;height:100%}
-.relacionados a:hover{border-color:var(--rojo);background:var(--rojo)}
+.relacionados a{display:block;border:1px solid var(--c-borde-control);padding:18px;text-decoration:none;height:100%}
+.relacionados a:hover{border-color:var(--c-texto)}
 .relacionados small{display:block;font:700 12px var(--guion);text-transform:uppercase;color:var(--gris)}
-.relacionados a:hover small{color:#fff}
 .relacionados b{display:block;font-weight:900;font-size:22px;text-transform:uppercase;letter-spacing:-.02em;margin-top:6px}
 
-/* Contacto contextual */
-.colabora{background:var(--rojo);color:#fff;padding:64px 0}
-.colabora .envoltura{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:40px;align-items:end}
-.colabora .bloque-t{color:#fff}
-.colabora h2.grande{font-weight:900;text-transform:uppercase;font-size:clamp(32px,5vw,64px);line-height:.92;letter-spacing:-.035em}
-.colabora p.disp{margin-top:16px;font-size:18px;max-width:52ch}
-.colabora .acciones{margin-top:0;justify-content:flex-start}
-.colabora .boton{background:var(--fondo);border-color:#000;color:#fff}
-.colabora .boton:hover{background:transparent;border-color:#fff}
-.colabora .boton.linea{background:transparent;border-color:#fff}
-.colabora .boton.linea:hover{background:#fff;color:#000}
-.colabora .mail-txt{display:block;width:100%;font:400 14px var(--guion);margin-top:4px;overflow-wrap:anywhere}
-.colabora .estado{color:#fff}
-.colabora :focus-visible{outline-color:#fff}
+/* E. Producción (solo datos registrados) */
+.ficha-tecnica{display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:0;border-top:1px solid var(--linea)}
+.ficha-tecnica dt,.ficha-tecnica dd{padding:11px 0;border-bottom:1px solid var(--linea)}
+.ficha-tecnica dt{font:400 var(--fs-mini)/1.9 var(--guion);color:var(--gris);text-transform:uppercase}
+.ficha-tecnica dd{font-weight:600}
 
-/* Navegación entre proyectos: viñetas tipográficas en lugar de afiches */
+/* F. Contacto contextual: «¿Creamos algo juntos?» */
+.colabora{background:var(--carbon);border-top:4px solid var(--rojo);padding:var(--e-8) 0}
+.colabora .envoltura{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:var(--e-7);align-items:end}
+.colabora h2.grande{font:var(--peso-pantalla) clamp(32px,4.6vw,60px)/.92 var(--f-titulo);text-transform:uppercase;letter-spacing:-.035em}
+.colabora p.disp{margin-top:var(--e-4);font-size:var(--t-medio);line-height:1.6;max-width:52ch;color:var(--texto-alto)}
+.colabora .acciones{margin-top:0;justify-content:flex-start}
+.colabora .mail-txt{display:block;width:100%;font:400 14px var(--guion);color:var(--c-texto-2);margin-top:4px;overflow-wrap:anywhere}
+
+/* G. Navegación entre proyectos: miniatura del arte conceptual (3:2, completa) o inicial tipográfica */
+.entre .proy-mini{flex:none;display:block;width:96px;aspect-ratio:3/2;background:#000;border:1px solid var(--linea)}
+.entre .proy-mini img{width:100%;height:100%;aspect-ratio:auto;object-fit:contain;border:0}
 .entre .ficha-mini{width:64px;aspect-ratio:2/3;flex:none;border:2px solid var(--hueso);display:grid;place-items:center;font:900 22px var(--sans);text-transform:uppercase}
 .entre .ficha-mini.roja{background:var(--rojo);border-color:var(--rojo)}
 .entre .ficha-mini.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
 
+@media (max-width:1023.98px){
+  .proy-cab .con-imagen{grid-template-columns:1fr;gap:var(--e-5)}
+  .proy-titulo{font-size:clamp(30px,9.6vw,80px)}
+}
 @media (max-width:860px){
-  .panel.con-portada{grid-template-columns:1fr}
-  .portada-proy{max-width:360px}
-  .colabora .envoltura{grid-template-columns:1fr;gap:24px}
+  .colabora .envoltura{grid-template-columns:1fr;gap:var(--e-5)}
 }
 @media (max-width:560px){
-  .proy-titulo{font-size:clamp(28px,9.2vw,52px);overflow-wrap:normal;hyphens:manual}
-  .globo{padding:16px 18px 18px}
+  .proy-logline{padding:var(--e-5) var(--e-4) var(--e-6)}
+  .ficha-tecnica{grid-template-columns:1fr;gap:0}
+  .ficha-tecnica dt{border-bottom:0;padding-bottom:0}
+  .entre .proy-mini{width:72px}
   .entre .ficha-mini{width:52px;font-size:18px}
 }

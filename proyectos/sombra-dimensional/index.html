@@ -26,10 +26,11 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/variables.css?v=e1e86ce3">
-<link rel="stylesheet" href="../../css/base.css?v=e1e86ce3">
-<link rel="stylesheet" href="../../css/componentes.css?v=e1e86ce3">
-<link rel="stylesheet" href="../../css/proyecto.css?v=e1e86ce3">
+<link rel="stylesheet" href="../../css/variables.css?v=bdcf57cf">
+<link rel="stylesheet" href="../../css/base.css?v=bdcf57cf">
+<link rel="stylesheet" href="../../css/componentes.css?v=bdcf57cf">
+<link rel="stylesheet" href="../../css/sistema.css?v=bdcf57cf">
+<link rel="stylesheet" href="../../css/proyecto.css?v=bdcf57cf">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{display:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -46,7 +47,8 @@
   "url": "https://gonzalopalomequemp.github.io/"
  },
  "creativeWorkStatus": "En desarrollo",
- "genre": "Fantasía y acción"
+ "genre": "Fantasía y acción",
+ "image": "https://gonzalopalomequemp.github.io/img/proyectos/concepto/sombra-dimensional-concepto-1280.jpg"
 }
 </script>
 <script type="application/ld+json" id="ld-migas">
@@ -95,34 +97,40 @@
 </header>
 
 <main id="contenido" tabindex="-1">
-<div class="envoltura volver"><a href="../../#desarrollo">← Volver a En desarrollo</a></div>
+<div class="envoltura ficha-ubicacion">
+  <a class="sv-enlace ficha-volver" href="../../#desarrollo"><svg class="sv-icono chico" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg>Volver a Proyectos en desarrollo</a>
+  <p class="sv-t-meta">Proyectos en desarrollo · <span aria-label="Proyecto 2 de 6">02 / 06</span></p>
+</div>
 
-<article>
+<article class="proy-ficha" data-identidad="proyectos">
 <header class="proy-cab">
-  <div class="envoltura">
-    <div class="panel trama">
-      <div>
-        <p class="rotulo">En desarrollo · Cómic</p>
-        <h1 class="proy-titulo"><span class="trama-txt">Sombra Dimensional</span></h1>
-        <p class="proy-genero"><span class=trama-txt>Fantasía y acción</span></p>
-        
-        <p class="globo"><b>Logline</b>Julio toca en una banda indie y está a un acorde de que su vida cambie para siempre. Una vieja guitarra eléctrica abre un portal que lo arroja de mundo en mundo, perseguido por alguien que tiene su misma cara.</p>
-      </div>
+  <div class="envoltura con-imagen">
+    <figure class="proy-hero-imagen"><ul class="galeria galeria-concepto"><li><button type="button" data-grande="../../img/proyectos/concepto/sombra-dimensional-concepto-1536.webp" data-alt="Arte conceptual de Sombra Dimensional: una guitarra eléctrica atravesada por rayos violetas frente a un remolino de fragmentos en el que se recortan dos siluetas." aria-label="Ampliar: arte conceptual de Sombra Dimensional"><picture><source type="image/webp" srcset="../../img/proyectos/concepto/sombra-dimensional-concepto-800.webp 800w, ../../img/proyectos/concepto/sombra-dimensional-concepto-1280.webp 1280w, ../../img/proyectos/concepto/sombra-dimensional-concepto-1536.webp 1536w" sizes="(min-width: 1200px) 660px, (min-width: 1024px) 56vw, calc(100vw - 40px)"><img src="../../img/proyectos/concepto/sombra-dimensional-concepto-1280.jpg" srcset="../../img/proyectos/concepto/sombra-dimensional-concepto-800.jpg 800w, ../../img/proyectos/concepto/sombra-dimensional-concepto-1280.jpg 1280w, ../../img/proyectos/concepto/sombra-dimensional-concepto-1536.jpg 1536w" sizes="(min-width: 1200px) 660px, (min-width: 1024px) 56vw, calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Sombra Dimensional: una guitarra eléctrica atravesada por rayos violetas frente a un remolino de fragmentos en el que se recortan dos siluetas." fetchpriority="high" decoding="async"></picture></button></li></ul><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+    <div class="proy-titulos">
+      <p class="sv-t-etiqueta">En desarrollo · Cómic</p>
+      <h1 class="proy-titulo">Sombra Dimensional</h1>
+      <p class="proy-datos">Fantasía y acción</p>
       
     </div>
   </div>
 </header>
 
+<section class="bloque proy-narrativa" aria-labelledby="t-logline">
+  <div class="envoltura">
+    <div class="proy-logline"><h2 class="proy-rotulo" id="t-logline">Logline</h2><p>Julio toca en una banda indie y está a un acorde de que su vida cambie para siempre. Una vieja guitarra eléctrica abre un portal que lo arroja de mundo en mundo, perseguido por alguien que tiene su misma cara.</p></div>
+    <div class="acciones"><button class="boton linea" type="button" id="compartir" data-url="https://gonzalopalomequemp.github.io/proyectos/sombra-dimensional/" data-titulo="Sombra Dimensional · Gonzalo Palomeque">Compartir enlace</button><input class="campo-enlace" id="enlace-obra" type="text" value="https://gonzalopalomequemp.github.io/proyectos/sombra-dimensional/" readonly aria-label="Enlace de esta página" hidden><span class="estado" id="estado-compartir" role="status" aria-live="polite"></span></div>
+  </div>
+</section>
+
 <section class="colabora" aria-labelledby="t-colabora">
   <div class="envoltura">
     <div>
       <p class="bloque-t">Desarrollo, producción y colaboraciones</p>
-      <h2 class="grande" id="t-colabora">¿Te interesa Sombra Dimensional?</h2>
-      <p class="disp">Abierto a productoras, fondos y coproducción.</p>
+      <h2 class="grande" id="t-colabora">¿Creamos algo juntos?</h2>
+      <p class="disp">¿Te interesa Sombra Dimensional? Abierto a productoras, fondos y coproducción.</p>
     </div>
     <div class="acciones">
-      <a class="boton" href="mailto:Gonzalo.palomeque.mp@gmail.com?subject=Sombra%20Dimensional%3A%20propuesta%20de%20desarrollo%2C%20producci%C3%B3n%20o%20colaboraci%C3%B3n&amp;body=Hola%2C%20Gonzalo%3A%0A%0AMe%20interesa%20el%20proyecto%20%C2%ABSombra%20Dimensional%C2%BB%20%28c%C3%B3mic%29.%0A%0AQui%C3%A9n%20soy%20y%20qu%C3%A9%20propongo%3A%0A%0A">Escribime sobre este proyecto</a>
-      <button class="boton linea" type="button" id="compartir" data-url="https://gonzalopalomequemp.github.io/proyectos/sombra-dimensional/" data-titulo="Sombra Dimensional · Gonzalo Palomeque">Compartir enlace</button><input class="campo-enlace" id="enlace-obra" type="text" value="https://gonzalopalomequemp.github.io/proyectos/sombra-dimensional/" readonly aria-label="Enlace de esta página" hidden><span class="estado" id="estado-compartir" role="status" aria-live="polite"></span>
+      <a class="boton" href="mailto:Gonzalo.palomeque.mp@gmail.com?subject=Sombra%20Dimensional%3A%20propuesta%20de%20desarrollo%2C%20producci%C3%B3n%20o%20colaboraci%C3%B3n&amp;body=Hola%2C%20Gonzalo%3A%0A%0AMe%20interesa%20el%20proyecto%20%C2%ABSombra%20Dimensional%C2%BB%20%28c%C3%B3mic%29.%0A%0AQui%C3%A9n%20soy%20y%20qu%C3%A9%20propongo%3A%0A%0A">Conversar sobre este proyecto</a>
       <span class="mail-txt">o directamente a Gonzalo.palomeque.mp@gmail.com</span>
     </div>
   </div>
@@ -131,12 +139,22 @@
 
 <nav class="envoltura" aria-label="Otros proyectos en desarrollo">
   <div class="entre">
-    <a href="../pienso-en-ti/"><span class="ficha-mini roja" aria-hidden="true">P</span><span><small>Anterior</small><b>Pienso en ti</b></span></a>
-    <a href="../tormenta-de-arena/"><span class="ficha-mini " aria-hidden="true">T</span><span><small>Siguiente</small><b>Tormenta de arena</b></span></a>
+    <a href="../pienso-en-ti/"><span class="proy-mini" aria-hidden="true"><picture><source type="image/webp" srcset="../../img/proyectos/concepto/pienso-en-ti-concepto-400.webp 400w" sizes="96px"><img src="../../img/proyectos/concepto/pienso-en-ti-concepto-400.jpg" srcset="../../img/proyectos/concepto/pienso-en-ti-concepto-400.jpg 400w" sizes="96px" width="1536" height="1024" alt="" loading="lazy" decoding="async"></picture></span><span><small>Anterior</small><b>Pienso en ti</b></span></a>
+    <a href="../tormenta-de-arena/"><span class="proy-mini" aria-hidden="true"><picture><source type="image/webp" srcset="../../img/proyectos/concepto/tormenta-de-arena-concepto-400.webp 400w" sizes="96px"><img src="../../img/proyectos/concepto/tormenta-de-arena-concepto-400.jpg" srcset="../../img/proyectos/concepto/tormenta-de-arena-concepto-400.jpg 400w" sizes="96px" width="1536" height="1024" alt="" loading="lazy" decoding="async"></picture></span><span><small>Siguiente</small><b>Tormenta de arena</b></span></a>
   </div>
-  <p class="al-catalogo"><a class="boton" href="../../#desarrollo">Ver todos los proyectos</a></p>
+  <p class="al-catalogo"><a class="boton linea" href="../../#desarrollo">Volver a Proyectos en desarrollo</a></p>
 </nav>
 </main>
+
+<dialog class="visor" id="visor" aria-label="Visor de imágenes de Sombra Dimensional">
+  <div class="visor-cab">
+    <span class="visor-cont" id="visor-cont" aria-live="polite"></span>
+    <button class="visor-btn" type="button" id="visor-cerrar">Cerrar <span aria-hidden="true">✕</span></button>
+  </div>
+  <figure><img id="visor-img" alt=""><figcaption id="visor-pie"></figcaption></figure>
+  <button class="visor-btn visor-ant" type="button" id="visor-ant" aria-label="Imagen anterior">←</button>
+  <button class="visor-btn visor-sig" type="button" id="visor-sig" aria-label="Imagen siguiente">→</button>
+</dialog>
 
 <footer class="pie">
   <div class="envoltura">
@@ -144,6 +162,6 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../js/comun.js?v=e1e86ce3" defer></script>
+<script src="../../js/comun.js?v=bdcf57cf" defer></script>
 </body>
 </html>

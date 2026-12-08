@@ -160,41 +160,54 @@ html:not(.js) .fil-controles{display:none}   /* sin JavaScript: queda el primer 
   .filmo-grilla{grid-template-columns:1fr;gap:var(--e-6)}
 }
 
-/* ---------- En desarrollo: viñetas ---------- */
-.formatos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px}
-.formatos button{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;background:var(--fondo);color:var(--hueso);border:2px solid var(--hueso);font:700 14px var(--sans);cursor:pointer}
-.formatos button:hover{border-color:var(--rojo)}
-.formatos button[aria-pressed="true"]{background:var(--hueso);color:#000}
-.formatos .cuenta{font:700 12px var(--guion);color:var(--gris)}
-.formatos button[aria-pressed="true"] .cuenta{color:var(--gris-oscuro)}
-.vinetas{list-style:none;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-flow:dense;gap:12px}
-.vineta h3 a{text-decoration:none}
-.vineta h3 a::after{content:"";position:absolute;inset:0;z-index:1}
-.vineta h3 a:focus-visible{outline:none}
-.vineta h3 a:focus-visible::after{outline:3px solid var(--rojo-texto);outline-offset:4px}
-.vineta:hover{border-color:var(--rojo)}
-.vineta.roja:hover{border-color:var(--hueso)}
-.vineta-img{display:block;margin:-26px -24px 20px;border-bottom:2px solid var(--hueso);aspect-ratio:16/9;overflow:hidden}
-.vineta-img img{width:100%;height:100%;object-fit:cover}
-.vineta-pie{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;font:700 13px var(--guion)}
-.vineta-pie .ver{color:var(--rojo-texto);background:var(--fondo);padding:2px 6px;margin-left:auto}
-.vineta.roja .vineta-pie .ver{color:#fff;background:transparent;padding:0}
-.vineta-estado{background:var(--hueso);color:#000;padding:3px 8px;text-transform:uppercase}
-.vineta:hover .ver{text-decoration:underline}
-.sin-proyectos{border:2px dashed var(--linea);padding:28px;color:var(--texto-suave);font-family:var(--guion)}
-.vineta{border:2px solid var(--hueso);padding:26px 24px 28px;min-height:200px;display:flex;flex-direction:column;justify-content:space-between;min-width:0;position:relative}
-.vineta.ancha{grid-column:span 4}.vineta.media{grid-column:span 3}.vineta.chica{grid-column:span 2}
-.vineta.trama{background:radial-gradient(var(--rojo) 1.1px,transparent 1.5px) 0 0/8px 8px}
-.vineta.trama .genero{display:inline;background:var(--fondo);color:var(--texto-bajo);padding:2px 6px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.vineta.trama h3 a{background:var(--fondo);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:0 6px;margin-left:-6px}
-.vineta.roja{background:var(--rojo);border-color:var(--rojo)}
-.genero{font-size:13px;font-weight:600;color:var(--gris)}
-.vineta.roja .genero{color:#fff}
-.vineta h3{font-weight:900;text-transform:uppercase;font-size:clamp(28px,3.4vw,46px);line-height:.95;letter-spacing:-.03em;margin:8px 0 18px;overflow-wrap:anywhere}
-.vineta.chica h3{font-size:clamp(26px,2.5vw,34px)}
-.pista{font-family:var(--guion);font-size:15px;line-height:1.5;align-self:flex-start;background:var(--negro);border:2px solid var(--hueso);border-radius:20px;padding:10px 16px;max-width:52ch}
-.vineta.roja .pista{background:var(--hueso);color:var(--tinta);border-color:var(--hueso)}
-@media (max-width:880px){.vinetas{grid-template-columns:minmax(0,1fr)}.vineta.ancha,.vineta.media,.vineta.chica{grid-column:auto}}
+/* ---------- En desarrollo: galería conceptual (fase 2E, DESIGN-005) ----------
+   Todas las tarjetas con la misma jerarquía: arte conceptual 3:2 completo sobre negro y, debajo, una hoja de papel
+   (identidad «proyectos» de sistema.css). Lo que queda sobre el fondo oscuro de la sección vuelve a las variables oscuras. */
+[data-identidad="proyectos"] :is(.proy-filtros,.proy-universo,.sin-proyectos){--id-superficie:var(--c-superficie);--id-texto:var(--c-texto);
+  --id-texto-2:var(--c-texto-2);--id-acento:var(--c-acento);--id-acento-texto:var(--c-acento-texto);--id-borde:var(--c-borde)}
+.proy-filtros{display:flex;flex-wrap:wrap;align-items:center;gap:var(--e-3) var(--e-4);padding:var(--e-5) 0 0}
+.proy-filtros[hidden]{display:none}
+.proy-filtros-t{font:700 var(--t-mini) var(--f-guion);text-transform:uppercase;letter-spacing:.06em;color:var(--c-texto-2)}
+.proy-resultado{display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px;margin-left:auto;font:400 var(--t-chico) var(--f-guion);color:var(--c-texto-2)}
+.proy-restablecer{background:none;border:0;padding:0;min-height:var(--toque);font:var(--peso-medio) var(--t-chico) var(--f-texto);cursor:pointer}
+.proy-grilla{list-style:none;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--e-6);margin-top:var(--e-6)}
+.proy-grilla>li{display:flex;min-width:0}
+.proy-grilla>li[hidden]{display:none}
+.proy-tarjeta{flex:1;display:flex;flex-direction:column;gap:0;padding:0;border:0;background:var(--c-papel);color:var(--c-tinta)}
+[data-identidad="proyectos"] .proy-tarjeta{border:0}
+.proy-imagen{position:relative;margin:0;aspect-ratio:3/2;background:#000;overflow:hidden}
+.proy-imagen img{display:block;width:100%;height:100%;object-fit:contain;transition:transform var(--dur-lenta) var(--curva-salida)}
+.proy-tarjeta:hover .proy-imagen img{transform:scale(1.02)}
+.proy-tipo{position:absolute;left:12px;bottom:12px;background:var(--c-fondo);color:var(--c-texto);padding:4px 8px;
+  font:700 var(--t-mini)/1.2 var(--f-guion);text-transform:uppercase;letter-spacing:.06em;pointer-events:none}
+.proy-sin-imagen{display:grid;place-items:center;padding:var(--e-5);border-bottom:1px solid var(--c-borde)}
+.proy-sin-imagen span{font:var(--peso-pantalla) clamp(28px,3vw,44px)/.9 var(--f-titulo);text-transform:uppercase;color:var(--c-texto);text-align:center}
+.proy-cuerpo{flex:1;display:flex;flex-direction:column;gap:var(--e-2);padding:var(--e-5) var(--e-5) var(--e-6);border-top:4px solid var(--rojo)}
+.proy-num{font:700 var(--t-mini) var(--f-guion);letter-spacing:.06em;color:var(--c-tinta-2)}
+.proy-tarjeta h3{font:var(--peso-pantalla) clamp(24px,1.2vw + 16px,34px)/.98 var(--f-titulo);letter-spacing:-.02em}
+.proy-tarjeta .sv-t-meta{color:var(--c-tinta-2)}
+.proy-tarjeta p.proy-logline-t{margin-top:var(--e-2);color:var(--c-tinta);font-size:var(--t-medio);line-height:1.6}
+.proy-ver{margin-top:auto;padding-top:var(--e-3);font:700 var(--t-chico) var(--f-texto);color:var(--rojo-osc)}
+.proy-tarjeta p.proy-ver{color:var(--rojo-osc)}
+.proy-ver::after{content:" →";content:" →" / ""}
+.proy-tarjeta:hover .proy-ver{text-decoration:underline;text-underline-offset:4px}
+.sin-proyectos{border:2px dashed var(--linea);padding:28px;margin-top:var(--e-6);color:var(--texto-suave);font-family:var(--guion)}
+/* Universo compartido: se presenta aparte, sin competir con las historias */
+.proy-universo{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:var(--e-2) var(--e-7);align-items:end;margin-top:var(--e-8);
+  padding:var(--e-6) 0 0;border-top:1px solid var(--c-borde)}
+.proy-universo .sv-t-etiqueta{grid-column:1/-1}
+.proy-universo h3{font:var(--peso-pantalla) clamp(36px,4.4vw,64px)/.9 var(--f-titulo);text-transform:uppercase;letter-spacing:-.04em}
+.proy-universo h3 a{text-decoration:none}
+.proy-universo h3 a:hover{color:var(--c-acento-texto)}
+.proy-universo p{color:var(--texto-alto);font-size:var(--t-medio);line-height:1.6;max-width:56ch}
+.proy-universo-ver{grid-column:2;justify-self:start;min-height:var(--toque);display:inline-flex;align-items:center}
+@media (max-width:879.98px){
+  .proy-grilla{grid-template-columns:1fr;gap:var(--e-6)}
+  .proy-universo{grid-template-columns:1fr}
+  .proy-universo-ver{grid-column:1}
+  .proy-resultado{margin-left:0;width:100%}
+}
+@media (max-width:560px){.proy-cuerpo{padding:var(--e-4) var(--e-4) var(--e-5)}}
 
 /* ---------- Juegos ---------- */
 .juegos{background:var(--carbon);border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
@@ -274,7 +287,7 @@ html:not(.js) .fil-controles{display:none}   /* sin JavaScript: queda el primer 
 /* El pie va pegado al contacto (fondo rojo): sin filete */
 .pie{border-top:0}
 /* Sobre fondo rojo, el foco va en blanco */
-.contacto :focus-visible,.vineta.roja :focus-visible,.vineta.roja h3 a:focus-visible::after{outline-color:#fff}
+.contacto :focus-visible{outline-color:#fff}
 
 @media (prefers-reduced-motion:reduce){
   .cursor{display:none}

@@ -29,13 +29,14 @@ def medidas(src):
     return medidas_jpg(src)
 
 
-def anchos_para(ancho_original):
-    """800, 1280 y 1920, sin superar el ancho real del original (nunca se amplía)."""
-    return sorted({min(a, ancho_original) for a in ANCHOS})
+def anchos_para(ancho_original, anchos=ANCHOS):
+    """800, 1280 y 1920 (u otros), sin superar el ancho real del original (nunca se amplía)."""
+    return sorted({min(a, ancho_original) for a in anchos})
 
 
-def versiones(src, carpeta):
-    """Crea (si hace falta) las versiones de src en carpeta y devuelve [(ancho, alto, ruta_sin_extensión)]."""
+def versiones(src, carpeta, anchos=ANCHOS):
+    """Crea (si hace falta) las versiones de src en carpeta y devuelve [(ancho, alto, ruta_sin_extensión)].
+    `anchos` permite pedir otros tamaños (p. ej. una miniatura de 400 px); siempre sin ampliar."""
     original = RAIZ / src
     if not original.is_file():
         raise SystemExit(f"imágenes: no encuentro {src}")
@@ -52,7 +53,7 @@ def versiones(src, carpeta):
     with Image.open(original) as im:
         im = im.convert("RGB")
         W, H = im.size
-        for w in anchos_para(W):
+        for w in anchos_para(W, anchos):
             h = round(H * w / W)
             nombre = f"{base}-{w}"
             jpg, webp = destino / f"{nombre}.jpg", destino / f"{nombre}.webp"

@@ -37,8 +37,9 @@ RELOJ = "2026-12-08T12:00:00-03:00"
 # nombre: (ancho, alto, página completa, preparación, ruta, elemento a capturar, zona que puede cambiar)
 #   zona: si la página completa difiere, se delimita la diferencia (¿queda dentro de ese elemento?)
 CASOS = {
-    "portada-completa-1440": (1440, 900, True, None, "", None, "#obra"),
-    "portada-completa-390": (390, 844, True, None, "", None, "#obra"),
+    # La zona que puede cambiar respecto de las referencias (tomadas de 4f69b45): Obra (2D) y En desarrollo (2E), contiguas
+    "portada-completa-1440": (1440, 900, True, None, "", None, "#obra, #desarrollo"),
+    "portada-completa-390": (390, 844, True, None, "", None, "#obra, #desarrollo"),
     "primera-pantalla-1440": (1440, 900, False, None, "", None, None),
     "primera-pantalla-390": (390, 844, False, None, "", None, None),
     "menu-escritorio-1440": (1440, 900, False, "menu-escritorio", "", None, None),
@@ -52,6 +53,14 @@ CASOS = {
     "ficha-pulseada-390": (390, 844, True, None, "obra/pulseada/", None, None),
     "galeria-abierta-1440": (1440, 900, False, "galeria", "obra/hojeos/", None, None),
     "galeria-abierta-390": (390, 844, False, "galeria", "obra/hojeos/", None, None),
+    # Fase 2E: proyectos en desarrollo
+    "catalogo-proyectos-1440": (1440, 900, False, None, "", "#desarrollo", None),
+    "catalogo-proyectos-390": (390, 844, False, None, "", "#desarrollo", None),
+    "proyectos-filtro-1440": (1440, 900, False, "filtro-novela", "", "#desarrollo", None),
+    "proyectos-filtro-390": (390, 844, False, "filtro-novela", "", "#desarrollo", None),
+    "ficha-proyecto-pienso-1440": (1440, 900, True, None, "proyectos/pienso-en-ti/", None, None),
+    "ficha-proyecto-pienso-390": (390, 844, True, None, "proyectos/pienso-en-ti/", None, None),
+    "ficha-proyecto-xunniverse-390": (390, 844, True, None, "proyectos/xunniverse/", None, None),
 }
 CANDIDATAS = REF / "candidatas"   # capturas propuestas, todavía NO aprobadas por el autor
 
@@ -83,10 +92,14 @@ def capturar(b, caso, destino):
     elif prep == "galeria":  # primer fotograma de la galería, en el visor
         pg.click(".galeria:not(.galeria-afiche) button")
         pg.wait_for_function("document.getElementById('visor-img').complete && document.getElementById('visor-img').naturalWidth > 0")
+    elif prep == "filtro-novela":  # filtro activo en el catálogo de proyectos
+        pg.click('#proy-filtros button[data-filtro="novela"]')
     pg.wait_for_timeout(350)
     rango = None
     if zona:
-        rango = pg.evaluate(f"(() => {{ const r = document.querySelector('{zona}').getBoundingClientRect(); return [Math.round(r.top + scrollY), Math.round(r.bottom + scrollY)]; }})()")
+        # una o varias secciones contiguas (selector con comas): de la parte de arriba de la primera al final de la última
+        rango = pg.evaluate(f"(() => {{ const rs = [...document.querySelectorAll('{zona}')].map(x => x.getBoundingClientRect()); "
+                            f"return [Math.round(Math.min(...rs.map(r => r.top)) + scrollY), Math.round(Math.max(...rs.map(r => r.bottom)) + scrollY)]; }})()")
     if elemento:
         pg.locator(elemento).screenshot(path=str(destino), animations="disabled", caret="hide")
     elif completa:

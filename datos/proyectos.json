@@ -3,22 +3,26 @@
     "Proyectos en desarrollo. De acá salen las páginas de proyectos/<slug>/ y el catálogo de la portada.",
     "Después de editar este archivo, ejecutá: python3 herramientas/generar_proyectos.py",
     "Para sumar un proyecto: copiá un bloque de 'proyectos', cambiale la clave (será la dirección: proyectos/<clave>/) y agregá la clave en 'orden'.",
+    "'orden' es el orden editorial del catálogo (01, 02…: no es un ranking) y de «anterior / siguiente» en las fichas.",
+    "'universo_compartido': clave del proyecto que se presenta aparte, como universo compartido (no entra en la grilla ni en los filtros).",
     "Cualquier campo vacío ('' o []) no aparece en la página.",
     "  formato: largometraje | cortometraje | serie | novela | comic | otros  (define el filtro)",
     "  formato_texto: cómo se muestra el formato (ej.: 'Novela juvenil', 'Serie antológica').",
-    "  tamano: grande | media | chica  (tamaño de la viñeta en la portada)",
-    "  estilo: '' (borde), 'roja' (fondo rojo) o 'trama' (puntos de cómic)",
-    "  portada: { \"src\": \"img/proyectos/...jpg\", \"alt\": \"...\" }",
+    "  tamano: grande | media | chica  (lo usaba el catálogo anterior; desde la fase 2E todas las tarjetas tienen la misma jerarquía y el campo se ignora)",
+    "  estilo: '' (borde), 'roja' (fondo rojo) o 'trama' (puntos de cómic)  (solo para la imagen para compartir y la miniatura de un proyecto sin imagen)",
+    "  portada: { \"src\": \"img/proyectos/concepto/originales/...png\", \"alt\": \"...\", \"tipo\": \"Arte conceptual\" }  (imagen principal 3:2; el original no se toca: las versiones web se crean solas en img/proyectos/concepto/; 'tipo' se muestra como rótulo de la imagen)",
     "  estado: texto libre, ej.: 'Primer borrador de guion'.",
     "  actualizado: fecha AAAA-MM-DD.",
     "  colaboracion: texto sobre qué buscás para este proyecto (si queda vacío se usa 'colaboracion_general').",
     "  referencias: lista de { \"titulo\": \"...\", \"autor\": \"...\", \"nota\": \"...\" }",
     "  galeria: lista de { \"src\": \"img/proyectos/...jpg\", \"alt\": \"...\" }",
     "  descargables: lista de { \"titulo\": \"...\", \"href\": \"descargas/...pdf\", \"detalle\": \"PDF, 2 MB\" }",
-    "  relacionados: lista de claves de otros proyectos (ej.: [\"el-portal\"])."
+    "  relacionados: lista de claves de otros proyectos (ej.: [\"el-portal\"]).",
+    "  premisa: texto (opcional). vision_autor: lista de párrafos (opcional). Si faltan o están vacíos, el bloque no aparece."
   ],
   "contacto": "Gonzalo.palomeque.mp@gmail.com",
   "colaboracion_general": "Abierto a productoras, fondos y coproducción.",
+  "universo_compartido": "xunniverse",
   "orden": [
     "pienso-en-ti",
     "sombra-dimensional",
@@ -36,7 +40,11 @@
       "genero": "Drama romántico de época",
       "tamano": "grande",
       "estilo": "roja",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/pienso-en-ti-concepto.png",
+        "alt": "Arte conceptual de Pienso en ti: sala de una casa antigua con un piano vertical y una partitura abierta, una lámpara encendida y una ventana con lluvia y cielo de tormenta sobre el campo.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "Uruguay, 1970. Un pianista vuelve al pueblo que dejó atrás para enterrar a su padre y se reencuentra con el amor que nunca pudo olvidar. Cuando la tormenta amenace con llevarse todo, tendrá que decidir si quedarse es rendirse o, por fin, volver a empezar.",
       "sinopsis": [],
       "estado": "",
@@ -54,7 +62,11 @@
       "genero": "Fantasía y acción",
       "tamano": "chica",
       "estilo": "trama",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/sombra-dimensional-concepto.png",
+        "alt": "Arte conceptual de Sombra Dimensional: una guitarra eléctrica atravesada por rayos violetas frente a un remolino de fragmentos en el que se recortan dos siluetas.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "Julio toca en una banda indie y está a un acorde de que su vida cambie para siempre. Una vieja guitarra eléctrica abre un portal que lo arroja de mundo en mundo, perseguido por alguien que tiene su misma cara.",
       "sinopsis": [],
       "estado": "",
@@ -72,7 +84,11 @@
       "genero": "Western rioplatense",
       "tamano": "media",
       "estilo": "",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/tormenta-de-arena-concepto.png",
+        "alt": "Arte conceptual de Tormenta de arena: un jinete de poncho rojo galopa por una llanura de pasto seco, junto a un alambrado, bajo una enorme nube de polvo.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "Frontera uruguaya, 1890. Ramón colgó las armas para vivir en paz con su esposa. Pero su vieja banda vuelve a buscarlo para un último golpe, y esta vez decir que no tiene un precio que ningún hombre debería pagar.",
       "sinopsis": [],
       "estado": "",
@@ -90,7 +106,11 @@
       "genero": "Fantasía urbana",
       "tamano": "media",
       "estilo": "trama",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/el-portal-concepto.png",
+        "alt": "Arte conceptual de El portal: calle empedrada y mojada de una ciudad antigua, de noche, con faroles encendidos; los edificios se curvan hacia una abertura oscura.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "En Montevideo, una sombra milenaria encerrada entre dimensiones aprendió a susurrar en los sueños de los vivos. Ricardo, un joven que acaba de llegar solo a la ciudad, está por descubrir que esa oscuridad también lo conoce a él.",
       "sinopsis": [],
       "estado": "",
@@ -108,7 +128,11 @@
       "genero": "Aventura y romance",
       "tamano": "chica",
       "estilo": "",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/cierre-de-circulo-concepto.png",
+        "alt": "Arte conceptual de Cierre de círculo: vista desde el interior de una gruta con pinturas rupestres hacia una playa al atardecer; en primer plano, un cuaderno abierto y un objeto metálico redondo.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "Tres veranos en el pueblo donde vive su padre. Damián llega escapando de un amor fallido y encuentra a Layla, un amuleto oculto entre ruinas y una cueva cubierta de símbolos que podría esconder una maldición. Una aventura sobre el misterio de conocer a alguien y el valor de aprender a decir adiós.",
       "sinopsis": [],
       "estado": "",
@@ -126,7 +150,11 @@
       "genero": "Terror",
       "tamano": "chica",
       "estilo": "roja",
-      "portada": null,
+      "portada": {
+        "src": "img/proyectos/concepto/originales/antologia-de-terror-concepto.png",
+        "alt": "Arte conceptual de Antología de terror: bosque de árboles secos envuelto en niebla gris, con una casa al fondo cuyas ventanas brillan en rojo.",
+        "tipo": "Arte conceptual"
+      },
       "logline": "Siete historias, siete pesadillas: un bosque donde no se ve nada, un túnel sin salida, un ritual que sale mal y una casa de la que no se vuelve. Acá el miedo siempre empieza en lo cotidiano.",
       "sinopsis": [],
       "estado": "",

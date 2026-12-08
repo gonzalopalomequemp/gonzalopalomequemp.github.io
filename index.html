@@ -25,7 +25,7 @@
 <link rel="stylesheet" href="css/base.css?v=a6f94f05">
 <link rel="stylesheet" href="css/componentes.css?v=64fe9d44">
 <link rel="stylesheet" href="css/sistema.css?v=229f0909">
-<link rel="stylesheet" href="css/portada.css?v=7410c21a">
+<link rel="stylesheet" href="css/portada.css?v=6f33b25c">
 <link rel="stylesheet" href="css/sobre-mi.css?v=f175db31">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/servicios.css?v=f41bb9f2">
@@ -276,54 +276,94 @@
 </section>
 
 <!-- EN DESARROLLO -->
-<section class="seccion" id="desarrollo">
+<section class="seccion" id="desarrollo" data-identidad="proyectos">
   <div class="envoltura">
     <p class="slug">INT. ESCRITORIO – DE DÍA</p>
     <h2 class="titulo">En desarrollo</h2>
     <p class="intro">Lo que estoy escribiendo ahora. Abierto a productoras, fondos y coproducción.</p>
     <!-- PROYECTOS:INICIO (generado por herramientas/generar_proyectos.py; no editar a mano) -->
-    <div class="formatos" role="group" aria-label="Filtrar proyectos por formato" hidden>
-      <button type="button" data-filtro="todos" aria-pressed="true">Todos <span class="cuenta">7</span></button><button type="button" data-filtro="largometraje" aria-pressed="false">Largometraje <span class="cuenta">2</span></button><button type="button" data-filtro="cortometraje" aria-pressed="false">Cortometraje <span class="cuenta">0</span></button><button type="button" data-filtro="serie" aria-pressed="false">Serie <span class="cuenta">1</span></button><button type="button" data-filtro="novela" aria-pressed="false">Novela <span class="cuenta">2</span></button><button type="button" data-filtro="comic" aria-pressed="false">Cómic <span class="cuenta">1</span></button><button type="button" data-filtro="otros" aria-pressed="false">Otros formatos <span class="cuenta">1</span></button>
+    <p class="filmo-conteo proy-conteo"><span>Historias por contar.</span><span>6 proyectos en desarrollo · 4 formatos</span></p>
+    <div class="proy-filtros" id="proy-filtros" hidden>
+      <p class="proy-filtros-t" id="proy-filtros-t">Formato</p>
+      <div class="sv-filtros" role="group" aria-labelledby="proy-filtros-t"><button class="sv-filtro" type="button" data-filtro="todos" aria-pressed="true">Todos <span class="cuenta">6</span></button><button class="sv-filtro" type="button" data-filtro="largometraje" aria-pressed="false">Largometraje <span class="cuenta">2</span></button><button class="sv-filtro" type="button" data-filtro="serie" aria-pressed="false">Serie <span class="cuenta">1</span></button><button class="sv-filtro" type="button" data-filtro="novela" aria-pressed="false">Novela <span class="cuenta">2</span></button><button class="sv-filtro" type="button" data-filtro="comic" aria-pressed="false">Cómic <span class="cuenta">1</span></button></div>
+      <p class="proy-resultado"><span id="proy-cuenta" role="status" aria-live="polite">6 de 6 proyectos</span>
+        <button class="sv-enlace proy-restablecer" type="button" id="proy-restablecer" hidden>Restablecer filtros</button></p>
     </div>
-    <p class="sr" id="filtro-estado" role="status" aria-live="polite"></p>
-    <ul class="vinetas" id="vinetas">
-      <li class="vineta ancha roja" data-formato="largometraje">
-        <div><p class="genero">Largometraje. Drama romántico de época</p><h3><a href="proyectos/pienso-en-ti/">Pienso en ti</a></h3></div>
-        <p class="pista">Uruguay, 1970. Un pianista vuelve al pueblo que dejó atrás para enterrar a su padre y se reencuentra con el amor que nunca pudo olvidar. Cuando la tormenta amenace con llevarse todo, tendrá que decidir si quedarse es rendirse o, por fin, volver a empezar.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta chica trama" data-formato="comic">
-        <div><p class="genero">Cómic. Fantasía y acción</p><h3><a href="proyectos/sombra-dimensional/">Sombra Dimensional</a></h3></div>
-        <p class="pista">Julio toca en una banda indie y está a un acorde de que su vida cambie para siempre. Una vieja guitarra eléctrica abre un portal que lo arroja de mundo en mundo, perseguido por alguien que tiene su misma cara.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta media" data-formato="largometraje">
-        <div><p class="genero">Largometraje. Western rioplatense</p><h3><a href="proyectos/tormenta-de-arena/">Tormenta de arena</a></h3></div>
-        <p class="pista">Frontera uruguaya, 1890. Ramón colgó las armas para vivir en paz con su esposa. Pero su vieja banda vuelve a buscarlo para un último golpe, y esta vez decir que no tiene un precio que ningún hombre debería pagar.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta media trama" data-formato="novela">
-        <div><p class="genero">Novela. Fantasía urbana</p><h3><a href="proyectos/el-portal/">El portal</a></h3></div>
-        <p class="pista">En Montevideo, una sombra milenaria encerrada entre dimensiones aprendió a susurrar en los sueños de los vivos. Ricardo, un joven que acaba de llegar solo a la ciudad, está por descubrir que esa oscuridad también lo conoce a él.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta chica" data-formato="novela">
-        <div><p class="genero">Novela juvenil. Aventura y romance</p><h3><a href="proyectos/cierre-de-circulo/">Cierre de círculo</a></h3></div>
-        <p class="pista">Tres veranos en el pueblo donde vive su padre. Damián llega escapando de un amor fallido y encuentra a Layla, un amuleto oculto entre ruinas y una cueva cubierta de símbolos que podría esconder una maldición. Una aventura sobre el misterio de conocer a alguien y el valor de aprender a decir adiós.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta chica roja" data-formato="serie">
-        <div><p class="genero">Serie antológica. Terror</p><h3><a href="proyectos/antologia-de-terror/">Antología de terror</a></h3></div>
-        <p class="pista">Siete historias, siete pesadillas: un bosque donde no se ve nada, un túnel sin salida, un ritual que sale mal y una casa de la que no se vuelve. Acá el miedo siempre empieza en lo cotidiano.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
-      <li class="vineta chica" data-formato="otros">
-        <div><p class="genero">Universo compartido</p><h3><a href="proyectos/xunniverse/">Xunniverse</a></h3></div>
-        <p class="pista">Todas mis historias, un mismo universo. Cada obra se sostiene sola; juntas, esconden algo más grande.</p>
-        <p class="vineta-pie"><span class="ver" aria-hidden="true">Ver proyecto →</span></p>
-      </li>
+    <ul class="sv-grilla proy-grilla" id="proy-grilla">
+      <li data-formato="largometraje"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/pienso-en-ti-concepto-800.webp 800w, img/proyectos/concepto/pienso-en-ti-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/pienso-en-ti-concepto-1280.jpg" srcset="img/proyectos/concepto/pienso-en-ti-concepto-800.jpg 800w, img/proyectos/concepto/pienso-en-ti-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Pienso en ti: sala de una casa antigua con un piano vertical y una partitura abierta, una lámpara encendida y una ventana con lluvia y cielo de tormenta sobre el campo." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">01</p>
+          <h3><a href="proyectos/pienso-en-ti/">Pienso en ti</a></h3>
+          <p class="sv-t-meta">Largometraje · Drama romántico de época</p>
+          
+          <p class="proy-logline-t">Uruguay, 1970. Un pianista vuelve al pueblo que dejó atrás para enterrar a su padre y se reencuentra con el amor que nunca pudo olvidar. Cuando la tormenta amenace con llevarse todo, tendrá que decidir si quedarse es rendirse o, por fin, volver a empezar.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
+      <li data-formato="comic"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/sombra-dimensional-concepto-800.webp 800w, img/proyectos/concepto/sombra-dimensional-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/sombra-dimensional-concepto-1280.jpg" srcset="img/proyectos/concepto/sombra-dimensional-concepto-800.jpg 800w, img/proyectos/concepto/sombra-dimensional-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Sombra Dimensional: una guitarra eléctrica atravesada por rayos violetas frente a un remolino de fragmentos en el que se recortan dos siluetas." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">02</p>
+          <h3><a href="proyectos/sombra-dimensional/">Sombra Dimensional</a></h3>
+          <p class="sv-t-meta">Cómic · Fantasía y acción</p>
+          
+          <p class="proy-logline-t">Julio toca en una banda indie y está a un acorde de que su vida cambie para siempre. Una vieja guitarra eléctrica abre un portal que lo arroja de mundo en mundo, perseguido por alguien que tiene su misma cara.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
+      <li data-formato="largometraje"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/tormenta-de-arena-concepto-800.webp 800w, img/proyectos/concepto/tormenta-de-arena-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/tormenta-de-arena-concepto-1280.jpg" srcset="img/proyectos/concepto/tormenta-de-arena-concepto-800.jpg 800w, img/proyectos/concepto/tormenta-de-arena-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Tormenta de arena: un jinete de poncho rojo galopa por una llanura de pasto seco, junto a un alambrado, bajo una enorme nube de polvo." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">03</p>
+          <h3><a href="proyectos/tormenta-de-arena/">Tormenta de arena</a></h3>
+          <p class="sv-t-meta">Largometraje · Western rioplatense</p>
+          
+          <p class="proy-logline-t">Frontera uruguaya, 1890. Ramón colgó las armas para vivir en paz con su esposa. Pero su vieja banda vuelve a buscarlo para un último golpe, y esta vez decir que no tiene un precio que ningún hombre debería pagar.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
+      <li data-formato="novela"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/el-portal-concepto-800.webp 800w, img/proyectos/concepto/el-portal-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/el-portal-concepto-1280.jpg" srcset="img/proyectos/concepto/el-portal-concepto-800.jpg 800w, img/proyectos/concepto/el-portal-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de El portal: calle empedrada y mojada de una ciudad antigua, de noche, con faroles encendidos; los edificios se curvan hacia una abertura oscura." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">04</p>
+          <h3><a href="proyectos/el-portal/">El portal</a></h3>
+          <p class="sv-t-meta">Novela · Fantasía urbana</p>
+          
+          <p class="proy-logline-t">En Montevideo, una sombra milenaria encerrada entre dimensiones aprendió a susurrar en los sueños de los vivos. Ricardo, un joven que acaba de llegar solo a la ciudad, está por descubrir que esa oscuridad también lo conoce a él.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
+      <li data-formato="novela"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/cierre-de-circulo-concepto-800.webp 800w, img/proyectos/concepto/cierre-de-circulo-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/cierre-de-circulo-concepto-1280.jpg" srcset="img/proyectos/concepto/cierre-de-circulo-concepto-800.jpg 800w, img/proyectos/concepto/cierre-de-circulo-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Cierre de círculo: vista desde el interior de una gruta con pinturas rupestres hacia una playa al atardecer; en primer plano, un cuaderno abierto y un objeto metálico redondo." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">05</p>
+          <h3><a href="proyectos/cierre-de-circulo/">Cierre de círculo</a></h3>
+          <p class="sv-t-meta">Novela juvenil · Aventura y romance</p>
+          
+          <p class="proy-logline-t">Tres veranos en el pueblo donde vive su padre. Damián llega escapando de un amor fallido y encuentra a Layla, un amuleto oculto entre ruinas y una cueva cubierta de símbolos que podría esconder una maldición. Una aventura sobre el misterio de conocer a alguien y el valor de aprender a decir adiós.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
+      <li data-formato="serie"><article class="sv-tarjeta proy-tarjeta">
+        <figure class="proy-imagen"><picture><source type="image/webp" srcset="img/proyectos/concepto/antologia-de-terror-concepto-800.webp 800w, img/proyectos/concepto/antologia-de-terror-concepto-1280.webp 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"><img src="img/proyectos/concepto/antologia-de-terror-concepto-1280.jpg" srcset="img/proyectos/concepto/antologia-de-terror-concepto-800.jpg 800w, img/proyectos/concepto/antologia-de-terror-concepto-1280.jpg 1280w" sizes="(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)" width="1536" height="1024" alt="Arte conceptual de Antología de terror: bosque de árboles secos envuelto en niebla gris, con una casa al fondo cuyas ventanas brillan en rojo." loading="lazy" decoding="async"></picture><figcaption class="proy-tipo">Arte conceptual</figcaption></figure>
+        <div class="proy-cuerpo">
+          <p class="proy-num" aria-hidden="true">06</p>
+          <h3><a href="proyectos/antologia-de-terror/">Antología de terror</a></h3>
+          <p class="sv-t-meta">Serie antológica · Terror</p>
+          
+          <p class="proy-logline-t">Siete historias, siete pesadillas: un bosque donde no se ve nada, un túnel sin salida, un ritual que sale mal y una casa de la que no se vuelve. Acá el miedo siempre empieza en lo cotidiano.</p>
+          <p class="proy-ver" aria-hidden="true">Ver el proyecto</p>
+        </div>
+      </article></li>
     </ul>
     <p class="sin-proyectos" id="filtro-vacio" hidden>Todavía no hay proyectos en este formato.</p>
+    <aside class="proy-universo" aria-labelledby="proy-universo-t">
+      <p class="sv-t-etiqueta">Universo compartido</p>
+      <h3 id="proy-universo-t"><a href="proyectos/xunniverse/">Xunniverse</a></h3>
+      <p>Todas mis historias, un mismo universo. Cada obra se sostiene sola; juntas, esconden algo más grande.</p>
+      <a class="sv-enlace proy-universo-ver" href="proyectos/xunniverse/">Ver el proyecto<span class="sr"> Xunniverse</span></a>
+    </aside>
     <!-- PROYECTOS:FIN -->
   </div>
 </section>
@@ -560,7 +600,7 @@
 <script src="descubrimientos.js?v=0eef6fc2" defer></script>
 <script src="fuera-de-guion/rutas.js?v=1ad10752" defer></script>
 <script src="js/comun.js?v=066740cf" defer></script>
-<script src="js/portada.js?v=130bbdfe" defer></script>
+<script src="js/portada.js?v=afdca2ee" defer></script>
 <script src="js/contacto.js?v=e89406d1" defer></script>
 </body>
 </html>

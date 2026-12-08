@@ -40,7 +40,7 @@
     // ===== Entrada de las piezas de cada sección (solo si no se pidió reducir el movimiento) =====
     // Sin JavaScript, sin IntersectionObserver o con «reducir movimiento», todo se ve desde el principio.
     if ('IntersectionObserver' in window && !reducir) {
-      const piezas = [...document.querySelectorAll('.seccion :is(.destacada, .cartel, .filmo-destacada, .filmo-grilla .sv-obra, .vineta, .srv, .paso, .faq-item, .retrato-ed)')];
+      const piezas = [...document.querySelectorAll('.seccion :is(.destacada, .cartel, .filmo-destacada, .filmo-grilla .sv-obra, .proy-grilla .proy-tarjeta, .srv, .paso, .faq-item, .retrato-ed)')];
       const entrar = new IntersectionObserver(es => es.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.classList.add('visto'); entrar.unobserve(e.target);
@@ -143,23 +143,34 @@
       });
     })();
 
-    // ===== En desarrollo: filtros por formato (el catálogo lo genera herramientas/generar_proyectos.py) =====
+    // ===== En desarrollo: filtros por formato (el catálogo y los botones los genera herramientas/generar_proyectos.py) =====
     (function () {
-      const grupo = document.querySelector('.formatos');
-      const vinetas = document.querySelectorAll('#vinetas > li');
-      if (!grupo || !vinetas.length) return;
-      const estado = document.getElementById('filtro-estado'), vacio = document.getElementById('filtro-vacio');
-      grupo.hidden = false;
-      grupo.addEventListener('click', ev => {
-        const b = ev.target.closest('button[data-filtro]');
-        if (!b) return;
-        const f = b.dataset.filtro;
-        grupo.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const caja = document.getElementById('proy-filtros');
+      const items = document.querySelectorAll('#proy-grilla > li');
+      if (!caja || !items.length) return;
+      const botones = caja.querySelectorAll('button[data-filtro]');
+      const cuenta = document.getElementById('proy-cuenta'), vacio = document.getElementById('filtro-vacio');
+      const restablecer = document.getElementById('proy-restablecer');
+      const total = items.length;
+      caja.hidden = false;
+      function aplicar(f) {
+        botones.forEach(x => x.setAttribute('aria-pressed', x.dataset.filtro === f));
         let n = 0;
-        vinetas.forEach(v => { const ver = f === 'todos' || v.dataset.formato === f; v.hidden = !ver; if (ver) n += 1; });
+        items.forEach(li => { const ver = f === 'todos' || li.dataset.formato === f; li.hidden = !ver; if (ver) n += 1; });
         vacio.hidden = n > 0;
-        const nombre = b.firstChild.textContent.trim().toLowerCase();
-        estado.textContent = f === 'todos' ? `Mostrando los ${n} proyectos.` : (n ? `Mostrando ${n} ${n === 1 ? 'proyecto' : 'proyectos'}: ${nombre}.` : `No hay proyectos en ${nombre} por ahora.`);
+        restablecer.hidden = f === 'todos';
+        const b = caja.querySelector(`button[data-filtro="${f}"]`);
+        const nombre = b ? b.firstChild.textContent.trim().toLowerCase() : '';
+        cuenta.textContent = f === 'todos' ? `${total} de ${total} proyectos`
+          : `${n} de ${total} ${total === 1 ? 'proyecto' : 'proyectos'} · ${nombre}`;
+      }
+      caja.addEventListener('click', ev => {
+        const b = ev.target.closest('button[data-filtro]');
+        if (b) aplicar(b.dataset.filtro);
+      });
+      restablecer.addEventListener('click', () => {
+        aplicar('todos');
+        caja.querySelector('button[data-filtro="todos"]').focus();
       });
     })();
 
