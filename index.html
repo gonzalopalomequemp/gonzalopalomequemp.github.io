@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="css/variables.css?v=5c3b0af7">
 <link rel="stylesheet" href="css/base.css?v=a6f94f05">
 <link rel="stylesheet" href="css/componentes.css?v=64fe9d44">
-<link rel="stylesheet" href="css/portada.css?v=5253fa10">
+<link rel="stylesheet" href="css/portada.css?v=31611548">
 <link rel="stylesheet" href="css/sobre-mi.css?v=f175db31">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="css/servicios.css?v=f41bb9f2">
@@ -110,18 +110,9 @@
 <main id="contenido" tabindex="-1">
 <!-- PORTADA -->
 <section class="portada" id="inicio" aria-labelledby="nombre">
-  <figure class="portada-foto" id="portada-foto">
-    <picture>
-      <source type="image/webp" srcset="img/portada/gracias-luna-1-800.webp 800w, img/portada/gracias-luna-1-1280.webp 1280w, img/portada/gracias-luna-1-1920.webp 1920w" sizes="100vw">
-      <img src="img/portada/gracias-luna-1-1280.jpg" srcset="img/portada/gracias-luna-1-800.jpg 800w, img/portada/gracias-luna-1-1280.jpg 1280w, img/portada/gracias-luna-1-1920.jpg 1920w" sizes="100vw" width="1920" height="1080" alt="Fotograma de Gracias, Luna: un grupo de chicos y un adulto sentados en el piso de un escenario a oscuras" fetchpriority="high" decoding="async">
-    </picture>
-    <figcaption class="credito">Fotograma de <i>Gracias, Luna</i> (2023)</figcaption>
-  </figure>
-  <script src="datos/portada.js?v=f3f6b316"></script>
-  <script src="js/portada-foto.js?v=47eabd16"></script>
   <div class="envoltura portada-in">
     <div class="portada-texto">
-      <p class="rotulo" aria-hidden="true">FADE IN:</p>
+      <p class="rotulo"><span class="rotulo-fade" aria-hidden="true">FADE IN:</span><span class="rotulo-sec">Cine / Escritura / Cultura</span></p>
       <h1 class="nombre" id="nombre"><span>Gonzalo</span><span>Palomeque<span class="punto" aria-hidden="true">.</span></span></h1>
       <p class="lema">Distintos mundos. Una misma pasión: contar historias.</p>
       <p class="presentacion">Guionista, realizador audiovisual y creador de universos narrativos. Escribo cine, cómic, novela y juegos desde Montevideo.</p>
@@ -131,7 +122,69 @@
         <button class="boton linea" type="button" id="ver-showreel" hidden>Ver showreel</button>
       </div>
     </div>
+    <!-- FILMOTECA:INICIO (generado por herramientas/generar_portada.py desde datos/cortos.json; no editar a mano) -->
+<section class="filmoteca" aria-roledescription="carrusel" aria-labelledby="filmoteca-t">
+  <h2 class="fil-titulo" id="filmoteca-t">Historias en pantalla.</h2>
+  <div class="fil-marco">
+    <div class="fil-lista" id="fil-lista">
+      <div class="fil-cuadro activo" id="fil-1" role="group" aria-roledescription="fotograma" aria-label="1 de 5: Pulseada" data-obra="Pulseada" data-anio="2020">
+        <div class="fil-imagen">
+          <picture>
+            <source type="image/webp" srcset="img/portada/filmoteca/pulseada-2-800.webp 800w, img/portada/filmoteca/pulseada-2-1280.webp 1280w, img/portada/filmoteca/pulseada-2-1400.webp 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)">
+            <img src="img/portada/filmoteca/pulseada-2-1280.jpg" srcset="img/portada/filmoteca/pulseada-2-800.jpg 800w, img/portada/filmoteca/pulseada-2-1280.jpg 1280w, img/portada/filmoteca/pulseada-2-1400.jpg 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)" width="1400" height="779" alt="Una joven de perfil, con lentes, frente a un televisor apagado, en penumbra." fetchpriority="high" decoding="async">
+          </picture>
+        </div>
+        <p class="fil-pie"><span class="fil-num" aria-hidden="true">01 / 05</span><span class="fil-credito">Fotograma de <i>Pulseada</i> (2020)</span><a class="fil-ficha" href="obra/pulseada/">Ver ficha<span class="sr"> de Pulseada</span></a></p>
+      </div>
+      <div class="fil-cuadro" id="fil-2" role="group" aria-roledescription="fotograma" aria-label="2 de 5: Hojeos" hidden data-obra="Hojeos" data-anio="2021">
+        <div class="fil-imagen">
+          <picture>
+            <source type="image/webp" srcset="img/portada/filmoteca/hojeos-2-800.webp 800w, img/portada/filmoteca/hojeos-2-1280.webp 1280w, img/portada/filmoteca/hojeos-2-1400.webp 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)">
+            <img src="img/portada/filmoteca/hojeos-2-1280.jpg" srcset="img/portada/filmoteca/hojeos-2-800.jpg 800w, img/portada/filmoteca/hojeos-2-1280.jpg 1280w, img/portada/filmoteca/hojeos-2-1400.jpg 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)" width="1400" height="783" alt="Primer plano de una mujer con un tapabocas estampado que dirige la mirada hacia un costado." loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <p class="fil-pie"><span class="fil-num" aria-hidden="true">02 / 05</span><span class="fil-credito">Fotograma de <i>Hojeos</i> (2021)</span><a class="fil-ficha" href="obra/hojeos/">Ver ficha<span class="sr"> de Hojeos</span></a></p>
+      </div>
+      <div class="fil-cuadro" id="fil-3" role="group" aria-roledescription="fotograma" aria-label="3 de 5: Disonancia" hidden data-obra="Disonancia" data-anio="2020">
+        <div class="fil-imagen">
+          <picture>
+            <source type="image/webp" srcset="img/portada/filmoteca/disonancia-4-800.webp 800w, img/portada/filmoteca/disonancia-4-1280.webp 1280w, img/portada/filmoteca/disonancia-4-1400.webp 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)">
+            <img src="img/portada/filmoteca/disonancia-4-1280.jpg" srcset="img/portada/filmoteca/disonancia-4-800.jpg 800w, img/portada/filmoteca/disonancia-4-1280.jpg 1280w, img/portada/filmoteca/disonancia-4-1400.jpg 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)" width="1400" height="785" alt="Una mujer sentada en un sillón mira hacia una mesa con una fotografía enmarcada y una lámpara encendida." loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <p class="fil-pie"><span class="fil-num" aria-hidden="true">03 / 05</span><span class="fil-credito">Fotograma de <i>Disonancia</i> (2020)</span><a class="fil-ficha" href="obra/disonancia/">Ver ficha<span class="sr"> de Disonancia</span></a></p>
+      </div>
+      <div class="fil-cuadro" id="fil-4" role="group" aria-roledescription="fotograma" aria-label="4 de 5: Gracias, Luna" hidden data-obra="Gracias, Luna" data-anio="2023">
+        <div class="fil-imagen">
+          <picture>
+            <source type="image/webp" srcset="img/portada/filmoteca/luna-1-800.webp 800w, img/portada/filmoteca/luna-1-1280.webp 1280w, img/portada/filmoteca/luna-1-1400.webp 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)">
+            <img src="img/portada/filmoteca/luna-1-1280.jpg" srcset="img/portada/filmoteca/luna-1-800.jpg 800w, img/portada/filmoteca/luna-1-1280.jpg 1280w, img/portada/filmoteca/luna-1-1400.jpg 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)" width="1400" height="779" alt="Un grupo de chicos y un adulto sentados en el piso de un escenario a oscuras." loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <p class="fil-pie"><span class="fil-num" aria-hidden="true">04 / 05</span><span class="fil-credito">Fotograma de <i>Gracias, Luna</i> (2023)</span><a class="fil-ficha" href="obra/gracias-luna/">Ver ficha<span class="sr"> de Gracias, Luna</span></a></p>
+      </div>
+      <div class="fil-cuadro" id="fil-5" role="group" aria-roledescription="fotograma" aria-label="5 de 5: Solapero" hidden data-obra="Solapero" data-anio="2020">
+        <div class="fil-imagen">
+          <picture>
+            <source type="image/webp" srcset="img/portada/filmoteca/solapero-1-800.webp 800w, img/portada/filmoteca/solapero-1-1280.webp 1280w, img/portada/filmoteca/solapero-1-1400.webp 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)">
+            <img src="img/portada/filmoteca/solapero-1-1280.jpg" srcset="img/portada/filmoteca/solapero-1-800.jpg 800w, img/portada/filmoteca/solapero-1-1280.jpg 1280w, img/portada/filmoteca/solapero-1-1400.jpg 1400w" sizes="(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)" width="1400" height="785" alt="Un hombre de traje negro y corbata mira hacia abajo frente a un fondo azul, iluminado lateralmente." loading="lazy" decoding="async">
+          </picture>
+        </div>
+        <p class="fil-pie"><span class="fil-num" aria-hidden="true">05 / 05</span><span class="fil-credito">Fotograma de <i>Solapero</i> (2020)</span><a class="fil-ficha" href="obra/solapero/">Ver ficha<span class="sr"> de Solapero</span></a></p>
+      </div>
+    </div>
   </div>
+  <div class="fil-controles solo-js">
+    <button class="fil-flecha" type="button" data-paso="-1" aria-controls="fil-lista" aria-label="Fotograma anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M15 5 8 12l7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+    <ol class="fil-puntos"><li><button class="fil-punto" type="button" aria-controls="fil-1" aria-label="Pulseada (2020)" aria-current="true"></button></li><li><button class="fil-punto" type="button" aria-controls="fil-2" aria-label="Hojeos (2021)"></button></li><li><button class="fil-punto" type="button" aria-controls="fil-3" aria-label="Disonancia (2020)"></button></li><li><button class="fil-punto" type="button" aria-controls="fil-4" aria-label="Gracias, Luna (2023)"></button></li><li><button class="fil-punto" type="button" aria-controls="fil-5" aria-label="Solapero (2020)"></button></li></ol>
+    <button class="fil-flecha" type="button" data-paso="1" aria-controls="fil-lista" aria-label="Fotograma siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="m9 5 7 7-7 7" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+  </div>
+  <p class="sr" id="fil-estado" aria-live="polite"></p>
+</section>
+<!-- FILMOTECA:FIN -->
+  </div>
+  <script src="datos/portada.js?v=45d92012"></script>
+  <script src="js/portada-foto.js?v=300461c1" defer></script>
 </section>
 
 <!-- ESCENA DE PRESENTACIÓN: la hoja de guion, debajo de la primera pantalla (se escribe al aparecer; js/portada.js) -->

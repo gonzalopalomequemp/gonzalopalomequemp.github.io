@@ -169,10 +169,93 @@ def main():
             abajo = pg.evaluate("[...document.querySelectorAll('.portada .acciones a')].map(a=>a.getBoundingClientRect().bottom)")
             r.ok(f"portada {w}×{h}: «Explorar mi obra» y «Trabajemos juntos» visibles sin desplazar", len(abajo) == 2 and max(abajo) <= h, str(abajo))
             ctx.close()
+        # filmoteca de la portada (fase 2B)
+        filmoteca(b, base, r)
         b.close()
     for x in sorted(externos_fallidos):
         r.aviso("servicio de terceros no alcanzado desde el entorno de prueba", x)
     return r.fin()
+
+
+ESTADO_FIL = """(() => { const a = document.querySelector('.fil-cuadro.activo'), m = document.querySelector('.fil-marco').getBoundingClientRect();
+  return { id: a.id, obra: a.dataset.obra, credito: a.querySelector('.fil-credito').textContent, ficha: a.querySelector('.fil-ficha').getAttribute('href'),
+           visibles: document.querySelectorAll('.fil-cuadro:not([hidden])').length, caja: [Math.round(m.width), Math.round(m.height)],
+           actual: [...document.querySelectorAll('.fil-punto')].findIndex(p => p.getAttribute('aria-current') === 'true') }; })()"""
+
+
+def filmoteca(b, base, r):
+    """Filmoteca: fotograma inicial fijo, cinco estados, créditos con año, fichas, teclado, toque, carga diferida y movimiento reducido."""
+    esperado = [("Pulseada", "2020", "obra/pulseada/"), ("Hojeos", "2021", "obra/hojeos/"), ("Disonancia", "2020", "obra/disonancia/"),
+                ("Gracias, Luna", "2023", "obra/gracias-luna/"), ("Solapero", "2020", "obra/solapero/")]
+    for w, h in ((1440, 900), (390, 844)):
+        ctx = b.new_context(viewport={"width": w, "height": h})
+        pg = ctx.new_page()
+        errores, pedidas = [], []
+        pg.on("pageerror", lambda ex: errores.append(str(ex)))
+        pg.on("request", lambda q: pedidas.append(q.url) if "/img/portada/filmoteca/" in q.url else None)
+        for _ in range(3):  # sin azar: siempre arranca en Pulseada
+            pg.goto(base, wait_until="networkidle")
+            if pg.evaluate(ESTADO_FIL)["obra"] != "Pulseada":
+                break
+        e0 = pg.evaluate(ESTADO_FIL)
+        r.ok(f"filmoteca {w}: el fotograma inicial es siempre Pulseada 02", e0["obra"] == "Pulseada" and "pulseada-2" in pg.evaluate("document.querySelector('.fil-cuadro.activo img').currentSrc"))
+        r.ok(f"filmoteca {w}: al cargar solo se piden la primera imagen y la siguiente (no las cinco)",
+             len({u.rsplit('/', 1)[1].rsplit('-', 1)[0] for u in pedidas}) <= 2, str(pedidas))
+        cajas, bien = set(), True
+        for n, (obra, anio, ficha) in enumerate(esperado):
+            if n:
+                pg.click('.fil-flecha[data-paso="1"]')
+                pg.wait_for_timeout(700)
+            e_ = pg.evaluate(ESTADO_FIL)
+            cajas.add(tuple(e_["caja"]))
+            bien &= (e_["obra"] == obra and e_["credito"] == f"Fotograma de {obra} ({anio})" and e_["ficha"] == ficha
+                     and e_["visibles"] == 1 and e_["actual"] == n)
+        r.ok(f"filmoteca {w}: los cinco estados en orden, con crédito y año reales, enlace a la ficha e indicador de posición", bien)
+        r.ok(f"filmoteca {w}: el marco no cambia de tamaño entre fotogramas", len(cajas) == 1, str(cajas))
+        pg.click('.fil-flecha[data-paso="1"]')
+        pg.wait_for_timeout(700)
+        r.ok(f"filmoteca {w}: «siguiente» después del último vuelve al primero", pg.evaluate(ESTADO_FIL)["obra"] == "Pulseada")
+        r.ok(f"filmoteca {w}: anuncia el cambio a los lectores de pantalla", "1 de 5: Pulseada (2020)" in pg.text_content("#fil-estado"))
+        if w > 1000:
+            pg.focus(".fil-punto")
+            pg.keyboard.press("ArrowRight"); pg.wait_for_timeout(650)
+            a = pg.evaluate(ESTADO_FIL)
+            pg.keyboard.press("End"); pg.wait_for_timeout(650)
+            z = pg.evaluate(ESTADO_FIL)
+            pg.keyboard.press("Home"); pg.wait_for_timeout(650)
+            h_ = pg.evaluate(ESTADO_FIL)
+            r.ok("filmoteca: teclado (→, Fin, Inicio) y el foco acompaña al indicador activo",
+                 a["obra"] == "Hojeos" and z["obra"] == "Solapero" and h_["obra"] == "Pulseada"
+                 and pg.evaluate("document.activeElement.getAttribute('aria-current')") == "true")
+            pg.click(".fil-punto >> nth=3"); pg.wait_for_timeout(650)
+            r.ok("filmoteca: los indicadores de posición se pueden elegir", pg.evaluate(ESTADO_FIL)["obra"] == "Gracias, Luna")
+            r.ok("filmoteca: el fotograma oculto queda fuera del orden de tabulación (inert)",
+                 pg.evaluate("[...document.querySelectorAll('.fil-cuadro:not(.activo)')].every(c => c.hidden || c.inert)"))
+            r.ok("filmoteca: no avanza sola (sin reproducción automática)",
+                 (pg.wait_for_timeout(6000) or True) and pg.evaluate(ESTADO_FIL)["obra"] == "Gracias, Luna")
+        else:
+            caja = pg.query_selector(".fil-marco").bounding_box()
+            y = caja["y"] + caja["height"] / 2
+            cdp = ctx.new_cdp_session(pg)
+            for tipo, x in (("touchStart", caja["x"] + caja["width"] * .8), ("touchMove", caja["x"] + caja["width"] * .5), ("touchEnd", caja["x"] + caja["width"] * .2)):
+                cdp.send("Input.dispatchTouchEvent", {"type": tipo, "touchPoints": [] if tipo == "touchEnd" else [{"x": x, "y": y}]})
+            pg.wait_for_timeout(700)
+            r.ok("filmoteca 390: deslizar a la izquierda muestra el siguiente fotograma", pg.evaluate(ESTADO_FIL)["obra"] == "Hojeos")
+        r.ok(f"filmoteca {w}: sin errores de JavaScript", not errores, "; ".join(errores))
+        ctx.close()
+    # «reducir movimiento»: sin fundido
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+    pg = ctx.new_page()
+    pg.goto(base, wait_until="networkidle")
+    r.ok("filmoteca: con «reducir movimiento» no hay fundido", pg.evaluate("getComputedStyle(document.querySelector('.fil-cuadro')).transitionDuration") in ("0s", "0s, 0s"))
+    ctx.close()
+    # sin JavaScript: se ve el primer fotograma con su ficha y no aparecen controles
+    ctx = b.new_context(viewport={"width": 1440, "height": 900}, java_script_enabled=False)
+    pg = ctx.new_page()
+    pg.goto(base, wait_until="load")
+    r.ok("filmoteca sin JavaScript: se ve Pulseada con su ficha y los controles no aparecen",
+         pg.is_visible(".fil-cuadro.activo img") and pg.is_visible(".fil-cuadro.activo .fil-ficha") and not pg.is_visible(".fil-controles"))
+    ctx.close()
 
 
 if __name__ == "__main__":

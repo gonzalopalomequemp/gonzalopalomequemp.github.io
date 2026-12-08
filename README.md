@@ -38,7 +38,7 @@ css/                       ← ESTILOS
 js/                        ← COMPORTAMIENTO
   comun.js                 Menú móvil, visor de imágenes, compartir enlace (todas las páginas)
   portada.js               Lógica de la portada (sección activa, escena, novedades, filtros…)
-  portada-foto.js          Fotograma de fondo al azar
+  portada-foto.js          Filmoteca de la primera pantalla (anterior/siguiente, teclado, toque; sin reproducción automática)
   fuera-de-guion.js        Buscador, filtros y recomendación al azar del catálogo
   cuaderno.js              Buscador y filtros del Cuaderno, barra de progreso de lectura
   contacto.js              Formulario de contacto: validación, correo armado (mailto) o Formspree
@@ -50,6 +50,7 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
   generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
+  generar_portada.py       Filmoteca de la primera pantalla de index.html ← datos/cortos.json (y sus imágenes en img/portada/filmoteca/)
   generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
   generar_sobre_mi.py      «Sobre mí» de index.html, sobre-mi/ y en/about/ ← datos/sobre-mi.json + cortos + proyectos
   optimizar_imagenes.py    Versiones WebP en varios tamaños (img/opt/) y <picture> en todas las páginas
@@ -234,10 +235,18 @@ Cada corto tiene título, año, género, participación, afiche, sinopsis, premi
 - Todo campo vacío (`""` o `[]`) se oculta. Las instrucciones completas están al principio del archivo.
 - La imagen para compartir en redes de un proyecto nuevo se crea sola si está instalado Pillow (`pip install pillow`). Sin Pillow, se usa la imagen general.
 
-### Portada: showreel, fotogramas y novedades (`datos/portada.js`)
+### Portada: filmoteca, showreel y novedades
 
 - `showreel`: pegá una dirección de YouTube o la ruta de un `.mp4`. Mientras esté vacío, no aparece ni el botón ni el reproductor.
-- `fotos`: los fotogramas de fondo que rotan al azar.
+- **Filmoteca** (primera pantalla, a la derecha del nombre): se edita en `datos/cortos.json`.
+  - `filmoteca`: el orden de los cortos (el primero es el fotograma inicial; hoy, Pulseada).
+  - `fotograma_principal` de cada corto: `{ "src": "img/pulseada-2.jpg", "alt": "…" }`. Se usa el JPG original del repositorio, que no se modifica.
+  - `fotograma_grilla`: reservado para la grilla de obras (fase 2D); todavía no se usa.
+  - `generar_sitio.py` crea en `img/portada/filmoteca/` las versiones de 800, 1280 y 1920 px (WebP y JPG) sin ampliar nunca el original (si mide 1400 px, la mayor es de 1400) y sin recortar ni estirar: las franjas negras de origen quedan como están. Después arma el bloque `FILMOTECA` de `index.html` con el crédito («Fotograma de Pulseada (2020)», con el año de la ficha), la numeración y el enlace a la ficha.
+  - Sin JavaScript se ve el primer fotograma con su ficha; con JavaScript, anterior/siguiente, indicadores de posición, flechas del teclado (← → Inicio Fin) y deslizamiento táctil. No avanza sola.
+
+En `datos/portada.js`:
+
 - `novedades`: las novedades fijas (lo nuevo va arriba). Lo último de «Fuera de guion» se suma solo.
 - `escenaOculta`: la escena secreta. Mientras esté vacía, no existe. Cuando tenga texto, el «Fundido a negro.» del pie de la portada se vuelve un botón (accesible con teclado y lector de pantalla) que abre la escena maquetada como página de guion. Formato, un bloque por párrafo y una línea en blanco entre bloques:
   ```js
@@ -261,7 +270,8 @@ Este archivo no necesita regenerar nada: alcanza con guardarlo y publicar. Si qu
 | --- | --- | --- |
 | Afiches de cortos | `img/<corto>-poster.jpg` | JPG vertical, unos 1000 × 1400 px |
 | Fotogramas de cortos | `img/<corto>-1.jpg` … `-4.jpg` | JPG horizontal, 1400 px de ancho |
-| Fondo de portada | `img/portada/<id>-800/-1280/-1920` | Las tres medidas, en `.jpg` y `.webp` |
+| Filmoteca de la portada | `img/portada/filmoteca/<fotograma>-800/-1280/-1400` | Se crean solas desde el JPG original (no hace falta subirlas) |
+| Imagen para compartir (redes) | `img/portada/hojeos-3-1280.jpg` | Las demás de `img/portada/` son del fondo anterior: se conservan, ya no se usan en la portada |
 | Portadas de «Fuera de guion» | `img/fuera-de-guion/` | JPG vertical (2:3) |
 | Imágenes de proyectos | `img/proyectos/` | JPG |
 
