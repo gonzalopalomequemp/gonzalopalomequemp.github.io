@@ -26,10 +26,11 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/variables.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/base.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/componentes.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/obra.css?v=abefdfbd">
+<link rel="stylesheet" href="../../css/variables.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/base.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/componentes.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/sistema.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/obra.css?v=b83001f9">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{display:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -101,35 +102,49 @@
 </header>
 
 <main id="contenido" tabindex="-1">
-<div class="envoltura volver"><a href="../../#obra">← Volver al catálogo</a></div>
+<div class="envoltura ficha-ubicacion">
+  <a class="sv-enlace ficha-volver" href="../../#obra"><svg class="sv-icono chico" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg>Volver a la filmoteca</a>
+  <p class="sv-t-meta">Obra realizada · Filmoteca · <span aria-label="Obra 5 de 5">05 / 05</span></p>
+</div>
 
-<article>
-<header class="obra-cab">
+<article class="ficha" data-identidad="obra">
+<header class="ficha-cab">
   <div class="envoltura">
-    <figure class="afiche"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-poster-320.webp 320w, ../../img/opt/img/solapero-poster-640.webp 640w, ../../img/opt/img/solapero-poster-1009.webp 1009w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/solapero-poster.jpg" alt="Afiche de Solapero" width="1009" height="1400" fetchpriority="high"></picture></figure>
-    <div>
-      <p class="rotulo">Cortometraje de ficción · 2020</p>
+    <figure class="ficha-fotograma sv-obra-imagen"><picture><source type="image/webp" srcset="../../img/portada/filmoteca/solapero-1-800.webp 800w, ../../img/portada/filmoteca/solapero-1-1280.webp 1280w, ../../img/portada/filmoteca/solapero-1-1400.webp 1400w" sizes="(min-width: 1200px) 1144px, calc(100vw - 40px)"><img src="../../img/portada/filmoteca/solapero-1-1280.jpg" srcset="../../img/portada/filmoteca/solapero-1-800.jpg 800w, ../../img/portada/filmoteca/solapero-1-1280.jpg 1280w, ../../img/portada/filmoteca/solapero-1-1400.jpg 1400w" sizes="(min-width: 1200px) 1144px, calc(100vw - 40px)" width="1400" height="785" alt="Un hombre de traje negro y corbata mira hacia abajo frente a un fondo azul, iluminado lateralmente." fetchpriority="high" decoding="async"></picture></figure>
+    <div class="ficha-titulos">
+      <p class="sv-t-etiqueta">Cortometraje de ficción · 2020</p>
       <h1 class="obra-titulo">Solapero</h1>
+      <p class="ficha-rol">Guion</p>
       
-      <dl class="ficha-tecnica"><dt>Año</dt><dd>2020</dd><dt>Formato</dt><dd>Cortometraje</dd><dt>Género</dt><dd>Ficción</dd><dt>Participación</dt><dd>Guion</dd><dt>Realizado para</dt><dd>La materia Producción Cinematográfica</dd></dl>
+    </div>
+  </div>
+</header>
+
+<section class="bloque ficha-info" aria-labelledby="t-sinopsis">
+  <div class="envoltura">
+    <figure class="ficha-afiche"><ul class="galeria galeria-afiche"><li><button type="button" data-grande="../../img/solapero-poster.jpg" data-alt="Afiche de Solapero" aria-label="Ampliar el afiche: Afiche de Solapero"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-poster-320.webp 320w, ../../img/opt/img/solapero-poster-640.webp 640w, ../../img/opt/img/solapero-poster-1009.webp 1009w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-poster.jpg" alt="" width="1009" height="1400" loading="lazy" decoding="async"></picture></button></li></ul><figcaption class="sv-t-credito">Afiche original</figcaption></figure>
+    <div class="ficha-texto">
+      <h2 class="bloque-t" id="t-sinopsis">Sinopsis</h2>
       <p class="sinopsis">En un rodaje estudiantil, un sonidista entrometido se desubica: mete la caña en el encuadre, trata de ayudar al actor con su papel e interrumpe el video village, hasta que saca de quicio a la directora. Ella le asigna un rol menor en el rodaje.</p>
+      <h3 class="ficha-sub">Ficha técnica</h3>
+      <dl class="ficha-tecnica"><dt>Año</dt><dd>2020</dd><dt>Formato</dt><dd>Cortometraje</dd><dt>Género</dt><dd>Ficción</dd><dt>Participación</dt><dd>Guion</dd><dt>Realizado para</dt><dd>La materia Producción Cinematográfica</dd></dl>
       <div class="acciones">
         <button class="boton linea" type="button" id="compartir" data-url="https://gonzalopalomequemp.github.io/obra/solapero/" data-titulo="Solapero · Gonzalo Palomeque">Compartir enlace</button><input class="campo-enlace" id="enlace-obra" type="text" value="https://gonzalopalomequemp.github.io/obra/solapero/" readonly aria-label="Enlace de esta página" hidden><span class="estado" id="estado-compartir" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
-</header>
+</section>
 
-<section class="bloque carbon" aria-labelledby="t-fotogramas"><div class="envoltura"><h2 class="bloque-t" id="t-fotogramas">Fotogramas</h2><ul class="galeria"><li><button type="button" data-grande="../../img/solapero-1.jpg" data-alt="Un joven de traje sentado frente a un fondo azul, con la cabeza baja" aria-label="01. Ampliar fotograma: Un joven de traje sentado frente a un fondo azul, con la cabeza baja"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-1-320.webp 320w, ../../img/opt/img/solapero-1-640.webp 640w, ../../img/opt/img/solapero-1-1024.webp 1024w, ../../img/opt/img/solapero-1-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-1.jpg" alt="" width="1400" height="785" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">01</span></button></li><li><button type="button" data-grande="../../img/solapero-2.jpg" data-alt="Un rodaje estudiantil en un salón, con cámara, caña de sonido y equipo" aria-label="02. Ampliar fotograma: Un rodaje estudiantil en un salón, con cámara, caña de sonido y equipo"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-2-320.webp 320w, ../../img/opt/img/solapero-2-640.webp 640w, ../../img/opt/img/solapero-2-1024.webp 1024w, ../../img/opt/img/solapero-2-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-2.jpg" alt="" width="1400" height="779" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">02</span></button></li><li><button type="button" data-grande="../../img/solapero-3.jpg" data-alt="Un sonidista con camisa estampada y un actor de traje en el set" aria-label="03. Ampliar fotograma: Un sonidista con camisa estampada y un actor de traje en el set"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-3-320.webp 320w, ../../img/opt/img/solapero-3-640.webp 640w, ../../img/opt/img/solapero-3-1024.webp 1024w, ../../img/opt/img/solapero-3-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-3.jpg" alt="" width="1400" height="777" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">03</span></button></li><li><button type="button" data-grande="../../img/solapero-4.jpg" data-alt="Una joven mira a cámara mientras, detrás, el sonidista se ríe" aria-label="04. Ampliar fotograma: Una joven mira a cámara mientras, detrás, el sonidista se ríe"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-4-320.webp 320w, ../../img/opt/img/solapero-4-640.webp 640w, ../../img/opt/img/solapero-4-1024.webp 1024w, ../../img/opt/img/solapero-4-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-4.jpg" alt="" width="1400" height="785" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">04</span></button></li></ul></div></section>
 <section class="bloque carbon" aria-labelledby="t-creditos"><div class="envoltura"><h2 class="bloque-t" id="t-creditos">Créditos</h2><ul class="creditos"><li><span class="rol">Guion</span><span class="nombre">Gonzalo Palomeque</span></li></ul></div></section>
+<section class="bloque carbon" aria-labelledby="t-fotogramas"><div class="envoltura"><h2 class="bloque-t" id="t-fotogramas">Fotogramas</h2><ul class="galeria"><li><button type="button" data-grande="../../img/solapero-1.jpg" data-alt="Un joven de traje sentado frente a un fondo azul, con la cabeza baja" aria-label="01. Ampliar fotograma: Un joven de traje sentado frente a un fondo azul, con la cabeza baja"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-1-320.webp 320w, ../../img/opt/img/solapero-1-640.webp 640w, ../../img/opt/img/solapero-1-1024.webp 1024w, ../../img/opt/img/solapero-1-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-1.jpg" alt="" width="1400" height="785" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">01</span></button></li><li><button type="button" data-grande="../../img/solapero-2.jpg" data-alt="Un rodaje estudiantil en un salón, con cámara, caña de sonido y equipo" aria-label="02. Ampliar fotograma: Un rodaje estudiantil en un salón, con cámara, caña de sonido y equipo"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-2-320.webp 320w, ../../img/opt/img/solapero-2-640.webp 640w, ../../img/opt/img/solapero-2-1024.webp 1024w, ../../img/opt/img/solapero-2-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-2.jpg" alt="" width="1400" height="779" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">02</span></button></li><li><button type="button" data-grande="../../img/solapero-3.jpg" data-alt="Un sonidista con camisa estampada y un actor de traje en el set" aria-label="03. Ampliar fotograma: Un sonidista con camisa estampada y un actor de traje en el set"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-3-320.webp 320w, ../../img/opt/img/solapero-3-640.webp 640w, ../../img/opt/img/solapero-3-1024.webp 1024w, ../../img/opt/img/solapero-3-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-3.jpg" alt="" width="1400" height="777" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">03</span></button></li><li><button type="button" data-grande="../../img/solapero-4.jpg" data-alt="Una joven mira a cámara mientras, detrás, el sonidista se ríe" aria-label="04. Ampliar fotograma: Una joven mira a cámara mientras, detrás, el sonidista se ríe"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-4-320.webp 320w, ../../img/opt/img/solapero-4-640.webp 640w, ../../img/opt/img/solapero-4-1024.webp 1024w, ../../img/opt/img/solapero-4-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-4.jpg" alt="" width="1400" height="785" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">04</span></button></li></ul></div></section>
 </article>
 
 <nav class="envoltura" aria-label="Otros cortometrajes">
   <div class="entre">
-    <a href="../disonancia/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/disonancia-poster-320.webp 320w, ../../img/opt/img/disonancia-poster-640.webp 640w, ../../img/opt/img/disonancia-poster-990.webp 990w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/disonancia-poster.jpg" alt="Afiche de Disonancia" width="990" height="1400"></picture><span><small>Anterior</small><b>Disonancia</b></span></a>
-    <a href="../hojeos/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-poster-320.webp 320w, ../../img/opt/img/hojeos-poster-640.webp 640w, ../../img/opt/img/hojeos-poster-990.webp 990w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/hojeos-poster.jpg" alt="Afiche de Hojeos" width="990" height="1400"></picture><span><small>Siguiente</small><b>Hojeos</b></span></a>
+    <a href="../gracias-luna/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/luna-4-320.webp 320w, ../../img/opt/img/luna-4-640.webp 640w, ../../img/opt/img/luna-4-1024.webp 1024w, ../../img/opt/img/luna-4-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/luna-4.jpg" alt="" width="1400" height="786" style="--foco:62% center" loading="lazy" decoding="async"></picture><span><small>Anterior</small><b>Gracias, Luna</b></span></a>
+    <a href="../hojeos/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-poster-320.webp 320w, ../../img/opt/img/hojeos-poster-640.webp 640w, ../../img/opt/img/hojeos-poster-990.webp 990w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-poster.jpg" alt="Afiche de Hojeos" width="990" height="1400" loading="lazy" decoding="async"></picture><span><small>Siguiente</small><b>Hojeos</b></span></a>
   </div>
-  <p class="al-catalogo"><a class="boton" href="../../#obra">Volver al catálogo</a></p>
+  <p class="al-catalogo"><a class="boton linea" href="../../#obra">Volver a la filmoteca</a></p>
 </nav>
 </main>
 
@@ -149,6 +164,6 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../js/comun.js?v=abefdfbd" defer></script>
+<script src="../../js/comun.js?v=b83001f9" defer></script>
 </body>
 </html>

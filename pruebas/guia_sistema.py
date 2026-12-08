@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Guía del sistema visual (docs/design-system/) y css/sistema.css.
 
-- sistema.css es aditivo: cargado sobre la portada no cambia ni un píxel (contra la referencia visual).
+- sistema.css es aditivo: cargado sobre una página que no lo usa (/sobre-mi/) no cambia ni un píxel.
 - La guía, a 320, 390, 768, 1024 y 1440 px: sin violaciones WCAG 2.2 AA (axe), sin desborde, sin errores de JS.
 - Teclado y estados: foco visible en todos los controles, ventana emergente (Escape devuelve el foco),
   filtros, buscador, error de formulario vinculado y «reducir movimiento».
@@ -31,23 +31,24 @@ def main():
     guia = base + "docs/design-system/"
     with entorno.playwright()() as p:
         b = p.chromium.launch()
-        ref = visual.REF / "portada-completa-1440.png"
-        if ref.exists():
+        # sistema.css es aditivo: una página que todavía no lo carga se ve igual con y sin la hoja
+        visual.SALIDA.mkdir(parents=True, exist_ok=True)
+        capturas = []
+        for con_sistema in (False, True):
             ctx = b.new_context(viewport={"width": 1440, "height": 900}, device_scale_factor=1, reduced_motion="reduce")
             pg = ctx.new_page()
             pg.clock.install(time=visual.RELOJ)
             pg.clock.resume()
-            pg.goto(base, wait_until="networkidle")
-            pg.add_style_tag(url=base + "css/sistema.css")
+            pg.goto(base + "sobre-mi/", wait_until="networkidle")
+            if con_sistema:
+                pg.add_style_tag(url=base + "css/sistema.css")
             pg.evaluate(visual.PREPARAR)
-            visual.SALIDA.mkdir(parents=True, exist_ok=True)
-            actual, dif = visual.SALIDA / "portada-con-sistema-actual.png", visual.SALIDA / "portada-con-sistema-dif.png"
-            pg.screenshot(path=str(actual), full_page=True, animations="disabled", caret="hide")
+            destino = visual.SALIDA / f"aditivo-{'con' if con_sistema else 'sin'}-sistema.png"
+            visual.pagina_completa(pg, destino)
+            capturas.append(destino)
             ctx.close()
-            igual, det = visual.comparar(ref, actual, dif)
-            r.ok("sistema.css cargado sobre la portada no cambia nada (es aditivo)", igual, det)
-        else:
-            r.aviso("sistema.css aditivo", "falta la referencia visual portada-completa-1440")
+        igual, det = visual.comparar(capturas[0], capturas[1], visual.SALIDA / "aditivo-dif.png")
+        r.ok("sistema.css es aditivo: /sobre-mi/ se ve igual con y sin la hoja", igual, det)
         for w in (320, 390, 768, 1024, 1440):
             pg = b.new_page(viewport={"width": w, "height": 900})
             errores = []

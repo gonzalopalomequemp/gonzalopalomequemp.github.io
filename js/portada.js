@@ -40,7 +40,7 @@
     // ===== Entrada de las piezas de cada sección (solo si no se pidió reducir el movimiento) =====
     // Sin JavaScript, sin IntersectionObserver o con «reducir movimiento», todo se ve desde el principio.
     if ('IntersectionObserver' in window && !reducir) {
-      const piezas = [...document.querySelectorAll('.seccion :is(.destacada, .cartel, .vineta, .srv, .paso, .faq-item, .retrato-ed)')];
+      const piezas = [...document.querySelectorAll('.seccion :is(.destacada, .cartel, .filmo-destacada, .filmo-grilla .sv-obra, .vineta, .srv, .paso, .faq-item, .retrato-ed)')];
       const entrar = new IntersectionObserver(es => es.forEach(e => {
         if (!e.isIntersecting) return;
         e.target.classList.add('visto'); entrar.unobserve(e.target);

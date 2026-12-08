@@ -6,12 +6,8 @@ un fotograma por corto, en el orden de «filmoteca» (el primero es el fotograma
 con su crédito («Fotograma de Pulseada (2020)»), la numeración y el enlace a la ficha.
 Cada corto usa su «fotograma_principal» ({ "src": "img/….jpg", "alt": "…" }).
 
-Imágenes: a partir del JPG original (que no se toca) crea en img/portada/filmoteca/
-versiones de 800, 1280 y 1920 px en WebP y JPG, sin ampliar nunca: si el original
-es más angosto, la versión más grande es la de su ancho real (p. ej. 1400 px).
-Se respeta la proporción original (no se recorta ni se estira: las franjas negras
-de origen quedan como están). Solo se crean si faltan o si el original cambió.
-Necesita Pillow para crearlas; sin Pillow arma el bloque con las que ya existan.
+Imágenes: herramientas/imagenes.py crea en img/portada/filmoteca/ las versiones de 800, 1280
+y 1920 px (sin ampliar, recortar ni estirar; ver ese módulo).
 
 Uso:  python3 herramientas/generar_portada.py   (también lo corre generar_sitio.py)
 """
@@ -23,63 +19,18 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import RAIZ, e  # noqa: E402
 
-try:
-    from PIL import Image
-except ImportError:  # sin Pillow: solo se usan las versiones ya creadas
-    Image = None
+import imagenes  # noqa: E402  (versiones responsive compartidas con generar_obras.py)
 
 DATOS = RAIZ / "datos" / "cortos.json"
 CARPETA = "img/portada/filmoteca"
-ANCHOS = (800, 1280, 1920)
-CALIDAD_WEBP, CALIDAD_JPG = 80, 84
 # Ancho que ocupa la imagen: en escritorio, la columna derecha (≈57 % del contenido, máx. 1200 px);
 # en tableta y móvil, todo el ancho menos los márgenes.
 TAMANOS = "(min-width: 1024px) min(52vw, 640px), calc(100vw - 40px)"
 BLOQUE = re.compile(r"(<!-- FILMOTECA:INICIO\b.*?-->)(.*?)(<!-- FILMOTECA:FIN -->)", re.S)
 
 
-def medidas(ruta):
-    with Image.open(ruta) as im:
-        return im.size
-
-
-def anchos_para(ancho_original):
-    """800, 1280 y 1920, sin superar el ancho real del original (nunca se amplía)."""
-    salida = sorted({min(a, ancho_original) for a in ANCHOS})
-    return salida
-
-
 def versiones(src):
-    """Crea (si hace falta) las versiones del fotograma y devuelve [(ancho, alto, ruta_sin_extensión)]."""
-    original = RAIZ / src
-    if not original.is_file():
-        raise SystemExit(f"filmoteca: no encuentro {src}")
-    base = Path(src).stem  # se respeta el nombre del repositorio (luna-1, no gracias-luna-1)
-    destino = RAIZ / CARPETA
-    lista = []
-    if Image is None:
-        for p in sorted(destino.glob(f"{base}-*.jpg"), key=lambda q: int(q.stem.rsplit("-", 1)[1])):
-            w = int(p.stem.rsplit("-", 1)[1])
-            lista.append((w, None, f"{CARPETA}/{p.stem}"))
-        if not lista:
-            raise SystemExit(f"filmoteca: faltan las versiones de {src} y no está instalado Pillow (pip install pillow)")
-        return lista
-    destino.mkdir(parents=True, exist_ok=True)
-    with Image.open(original) as im:
-        im = im.convert("RGB")
-        W, H = im.size
-        for w in anchos_para(W):
-            h = round(H * w / W)
-            nombre = f"{base}-{w}"
-            jpg, webp = destino / f"{nombre}.jpg", destino / f"{nombre}.webp"
-            vieja = lambda p: not p.is_file() or p.stat().st_mtime < original.stat().st_mtime  # noqa: E731
-            if vieja(jpg) or vieja(webp):
-                chica = im if w == W else im.resize((w, h), Image.LANCZOS)
-                chica.save(webp, "WEBP", quality=CALIDAD_WEBP, method=6)
-                chica.save(jpg, "JPEG", quality=CALIDAD_JPG, optimize=True, progressive=True)
-                print(f"  creadas {CARPETA}/{nombre}.webp y .jpg ({w}×{h})")
-            lista.append((w, h, f"{CARPETA}/{nombre}"))
-    return lista
+    return imagenes.versiones(src, CARPETA)
 
 
 def cuadro(n, total, slug, corto, vers, ancho, alto):
@@ -120,7 +71,7 @@ def bloque(datos):
     for n, slug in enumerate(elegidos, 1):
         c = cortos[slug]
         vers = versiones(c["fotograma_principal"]["src"])
-        W, H = (medidas(RAIZ / c["fotograma_principal"]["src"]) if Image else (vers[-1][0], round(vers[-1][0] * 9 / 16)))
+        W, H = imagenes.medidas(c["fotograma_principal"]["src"])
         cuadros.append(cuadro(n, total, slug, c, vers, W, H))
         puntos.append(f'<li><button class="fil-punto" type="button" aria-controls="fil-{n}" aria-label="{e(c["titulo"])} ({e(c["anio"])})"'
                       f'{" aria-current=" + chr(34) + "true" + chr(34) if n == 1 else ""}></button></li>')

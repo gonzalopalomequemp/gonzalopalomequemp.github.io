@@ -1,32 +1,44 @@
 /* =========================================================
-   Páginas de cortometraje (obra/<corto>/).
-   Requiere variables.css, base.css y componentes.css.
-   ========================================================= */
+   Fichas de cortometraje (obra/<corto>/) — fase 2D, DESIGN-004: plantilla común «filmoteca».
+   Requiere variables.css, base.css, componentes.css y sistema.css (da/* A. Ubicación: volver a la filmoteca + sección y posición */
+.ficha-ubicacion{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 24px;padding-top:var(--e-4);padding-bottom:var(--e-4)}
+.ficha-volver{display:inline-flex;align-items:center;gap:8px;min-height:var(--toque);font-size:var(--t-chico)}
+.ficha-ubicacion .sv-t-meta{text-transform:uppercase;letter-spacing:.04em;font-size:var(--t-mini)}
 
-/* Cabecera: afiche + ficha */
-.obra-cab{padding:36px 0 var(--bloque);border-bottom:1px solid var(--linea)}
-.obra-cab .envoltura{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);gap:56px;align-items:start}
-.obra-cab .acciones{margin-top:32px}
-.afiche{position:relative;background:var(--carbon);border:1px solid var(--linea);aspect-ratio:2/3;overflow:hidden}
-.afiche img{width:100%;height:100%;object-fit:cover}
-.afiche.sin{display:flex;align-items:flex-end}
-.afiche.sin img{position:absolute;inset:0;object-position:var(--foco,center)}
-.afiche.sin::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.88))}
-.afiche.sin span{position:relative;z-index:1;padding:22px;font-weight:900;text-transform:uppercase;font-size:clamp(28px,4vw,44px);line-height:.95;letter-spacing:-.03em}
+/* B. Presentación: fotograma principal completo (16:9 sobre negro, sin recorte) y título */
+.ficha-cab{padding:0 0 var(--bloque);border-bottom:1px solid var(--linea)}
+.ficha-fotograma{margin:0;border:1px solid var(--c-borde)}
+.ficha-titulos{display:grid;gap:var(--e-2);margin-top:var(--e-6)}
+.ficha-rol{font:400 var(--t-medio)/1.5 var(--f-guion);color:var(--c-texto-2)}
 .obra-titulo{font-weight:900;text-transform:uppercase;font-size:clamp(40px,8vw,112px);line-height:.88;letter-spacing:-.04em;overflow-wrap:break-word}
-.distincion{display:inline-block;margin-top:18px;font:700 var(--fs-mini) var(--guion);color:#fff;background:var(--rojo);padding:4px 10px}
-.ficha-tecnica{display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:28px 0 0;border-top:1px solid var(--linea)}
+.distincion{justify-self:start;display:inline-block;margin-top:var(--e-2);font:700 var(--fs-mini) var(--guion);color:#fff;background:var(--rojo);padding:4px 10px}
+
+/* C. Información: afiche original (ampliable) + sinopsis y ficha técnica */
+.ficha-info .envoltura{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:var(--e-7);align-items:start}
+.ficha-info.sin-afiche .envoltura{grid-template-columns:minmax(0,1fr);max-width:calc(var(--ancho-lectura) + 2 * var(--margen))}
+.ficha-afiche{margin:0;display:grid;gap:var(--e-2)}
+.galeria.galeria-afiche{display:block}
+.galeria-afiche button{aspect-ratio:auto;background:var(--fondo);border:1px solid var(--c-borde)}
+.galeria-afiche img{height:auto;object-fit:contain}
+.ficha-sub{font:700 var(--t-chico) var(--f-guion);text-transform:uppercase;letter-spacing:.04em;color:var(--c-texto-2);margin-top:var(--e-6)}
+.sinopsis{font-size:clamp(18px,1.8vw,21px);line-height:1.6;max-width:60ch}
+.ficha-tecnica{display:grid;grid-template-columns:max-content 1fr;gap:0 24px;margin:var(--e-3) 0 0;border-top:1px solid var(--linea)}
 .ficha-tecnica dt,.ficha-tecnica dd{padding:11px 0;border-bottom:1px solid var(--linea)}
 .ficha-tecnica dt{font:400 var(--fs-mini)/1.9 var(--guion);color:var(--gris);text-transform:uppercase}
 .ficha-tecnica dd{font-weight:600}
-.sinopsis{margin-top:28px;font-size:clamp(18px,1.8vw,21px);line-height:1.6;max-width:60ch}
-@media (max-width:860px){
-  .obra-cab .envoltura{grid-template-columns:1fr;gap:32px}
-  .afiche{max-width:360px}
+.ficha-info .acciones{margin-top:var(--e-6)}
+@media (max-width:879.98px){
+  .ficha-info .envoltura{grid-template-columns:1fr;gap:var(--e-6)}
+  .ficha-afiche{max-width:360px}
 }
 @media (max-width:560px){
+  .ficha-titulos{margin-top:var(--e-5)}
   .ficha-tecnica{grid-template-columns:1fr;gap:0}
   .ficha-tecnica dt{border-bottom:0;padding-bottom:0}
+  .ficha-tecnica dd{padding-top:2px}
+}
+
+a-tecnica dt{border-bottom:0;padding-bottom:0}
   .ficha-tecnica dd{padding-top:2px}
 }
 
@@ -41,3 +53,7 @@
 .creditos{list-style:none;text-align:center;display:grid;gap:22px;padding:8px 0}
 .creditos .rol{display:block;font:400 var(--fs-mini) var(--guion);color:var(--gris);text-transform:uppercase;letter-spacing:.04em}
 .creditos .nombre{display:block;font-weight:800;font-size:20px;text-transform:uppercase;letter-spacing:.01em}
+
+/* F. Galería: en la filmoteca los fotogramas se ven completos (sin recorte), sobre negro */
+.ficha .galeria button{background:#000}
+.ficha .galeria img{object-fit:contain}

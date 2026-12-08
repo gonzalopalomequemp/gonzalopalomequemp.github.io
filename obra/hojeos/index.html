@@ -26,10 +26,11 @@
 <link rel="apple-touch-icon" href="../../img/apple-touch-icon.png">
 <link rel="preload" href="../../fuentes/montserrat-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fuentes/courier-prime-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../css/variables.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/base.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/componentes.css?v=abefdfbd">
-<link rel="stylesheet" href="../../css/obra.css?v=abefdfbd">
+<link rel="stylesheet" href="../../css/variables.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/base.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/componentes.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/sistema.css?v=b83001f9">
+<link rel="stylesheet" href="../../css/obra.css?v=b83001f9">
 <script>document.documentElement.classList.add('js')</script>
 <noscript><style>.solo-js{display:none!important}</style></noscript>
 <script type="application/ld+json">
@@ -106,36 +107,50 @@
 </header>
 
 <main id="contenido" tabindex="-1">
-<div class="envoltura volver"><a href="../../#obra">← Volver al catálogo</a></div>
+<div class="envoltura ficha-ubicacion">
+  <a class="sv-enlace ficha-volver" href="../../#obra"><svg class="sv-icono chico" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg>Volver a la filmoteca</a>
+  <p class="sv-t-meta">Obra realizada · Filmoteca · <span aria-label="Obra 1 de 5">01 / 05</span></p>
+</div>
 
-<article>
-<header class="obra-cab">
+<article class="ficha" data-identidad="obra">
+<header class="ficha-cab">
   <div class="envoltura">
-    <figure class="afiche"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-poster-320.webp 320w, ../../img/opt/img/hojeos-poster-640.webp 640w, ../../img/opt/img/hojeos-poster-990.webp 990w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/hojeos-poster.jpg" alt="Afiche de Hojeos" width="990" height="1400" fetchpriority="high"></picture></figure>
-    <div>
-      <p class="rotulo">Cortometraje de ficción · 2021</p>
+    <figure class="ficha-fotograma sv-obra-imagen"><picture><source type="image/webp" srcset="../../img/portada/filmoteca/hojeos-2-800.webp 800w, ../../img/portada/filmoteca/hojeos-2-1280.webp 1280w, ../../img/portada/filmoteca/hojeos-2-1400.webp 1400w" sizes="(min-width: 1200px) 1144px, calc(100vw - 40px)"><img src="../../img/portada/filmoteca/hojeos-2-1280.jpg" srcset="../../img/portada/filmoteca/hojeos-2-800.jpg 800w, ../../img/portada/filmoteca/hojeos-2-1280.jpg 1280w, ../../img/portada/filmoteca/hojeos-2-1400.jpg 1400w" sizes="(min-width: 1200px) 1144px, calc(100vw - 40px)" width="1400" height="783" alt="Primer plano de una mujer con un tapabocas estampado que dirige la mirada hacia un costado." fetchpriority="high" decoding="async"></picture></figure>
+    <div class="ficha-titulos">
+      <p class="sv-t-etiqueta">Cortometraje de ficción · 2021</p>
       <h1 class="obra-titulo">Hojeos</h1>
+      <p class="ficha-rol">Guion y dirección de sonido</p>
       <p class="distincion">3 reconocimientos</p>
-      <dl class="ficha-tecnica"><dt>Año</dt><dd>2021</dd><dt>Formato</dt><dd>Cortometraje</dd><dt>Género</dt><dd>Ficción</dd><dt>Participación</dt><dd>Guion y dirección de sonido</dd></dl>
+    </div>
+  </div>
+</header>
+
+<section class="bloque ficha-info" aria-labelledby="t-sinopsis">
+  <div class="envoltura">
+    <figure class="ficha-afiche"><ul class="galeria galeria-afiche"><li><button type="button" data-grande="../../img/hojeos-poster.jpg" data-alt="Afiche de Hojeos" aria-label="Ampliar el afiche: Afiche de Hojeos"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-poster-320.webp 320w, ../../img/opt/img/hojeos-poster-640.webp 640w, ../../img/opt/img/hojeos-poster-990.webp 990w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-poster.jpg" alt="" width="990" height="1400" loading="lazy" decoding="async"></picture></button></li></ul><figcaption class="sv-t-credito">Afiche original</figcaption></figure>
+    <div class="ficha-texto">
+      <h2 class="bloque-t" id="t-sinopsis">Sinopsis</h2>
       <p class="sinopsis">Una chica tímida e insegura se enamora a primera vista de un grafitero que entra a la cafetería donde trabaja. El chico se vuelve un cliente regular con el que ella interactúa de manera anónima, colgando dibujos en una cartelera del lugar. Ante el riesgo de no volver a verlo, ella deberá sobreponerse al miedo de revelar quién es detrás del tapabocas para que, finalmente, se conozcan.</p>
+      <h3 class="ficha-sub">Ficha técnica</h3>
+      <dl class="ficha-tecnica"><dt>Año</dt><dd>2021</dd><dt>Formato</dt><dd>Cortometraje</dd><dt>Género</dt><dd>Ficción</dd><dt>Participación</dt><dd>Guion y dirección de sonido</dd></dl>
       <div class="acciones">
         <button class="boton linea" type="button" id="compartir" data-url="https://gonzalopalomequemp.github.io/obra/hojeos/" data-titulo="Hojeos · Gonzalo Palomeque">Compartir enlace</button><input class="campo-enlace" id="enlace-obra" type="text" value="https://gonzalopalomequemp.github.io/obra/hojeos/" readonly aria-label="Enlace de esta página" hidden><span class="estado" id="estado-compartir" role="status" aria-live="polite"></span>
       </div>
     </div>
   </div>
-</header>
+</section>
 
+<section class="bloque carbon" aria-labelledby="t-creditos"><div class="envoltura"><h2 class="bloque-t" id="t-creditos">Créditos</h2><ul class="creditos"><li><span class="rol">Guion</span><span class="nombre">Gonzalo Palomeque</span></li><li><span class="rol">Dirección de sonido</span><span class="nombre">Gonzalo Palomeque</span></li></ul></div></section>
 <section class="bloque " aria-labelledby="t-reconocimientos"><div class="envoltura"><h2 class="bloque-t" id="t-reconocimientos">Reconocimientos</h2><ul class="premios"><li><span class="anio">2022</span><div><b>Mejor Cortometraje Nivel Super Senior, Categoría Internacional Liberty Communications</b><span class="fest">Festival Ponte los Cortos, Puerto Rico</span></div></li><li><span class="anio">2021</span><div><b>Fenacies de Oro</b><span class="fest">Festival Nacional de Cine Estudiantil</span></div></li><li><span class="anio">2021</span><div><b>Mejor cortometraje de ficción universitario nacional</b><span class="fest">Festival Nacional de Cine Estudiantil</span></div></li></ul></div></section>
 <section class="bloque carbon" aria-labelledby="t-fotogramas"><div class="envoltura"><h2 class="bloque-t" id="t-fotogramas">Fotogramas</h2><ul class="galeria"><li><button type="button" data-grande="../../img/hojeos-1.jpg" data-alt="Una chica con tapabocas celeste mira hacia adelante" aria-label="01. Ampliar fotograma: Una chica con tapabocas celeste mira hacia adelante"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-1-320.webp 320w, ../../img/opt/img/hojeos-1-640.webp 640w, ../../img/opt/img/hojeos-1-1024.webp 1024w, ../../img/opt/img/hojeos-1-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-1.jpg" alt="" width="1400" height="789" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">01</span></button></li><li><button type="button" data-grande="../../img/hojeos-2.jpg" data-alt="Primer plano de una chica con un tapabocas estampado" aria-label="02. Ampliar fotograma: Primer plano de una chica con un tapabocas estampado"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-2-320.webp 320w, ../../img/opt/img/hojeos-2-640.webp 640w, ../../img/opt/img/hojeos-2-1024.webp 1024w, ../../img/opt/img/hojeos-2-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-2.jpg" alt="" width="1400" height="783" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">02</span></button></li><li><button type="button" data-grande="../../img/hojeos-3.jpg" data-alt="Un ojo dibujado con lápiz rojo" aria-label="03. Ampliar fotograma: Un ojo dibujado con lápiz rojo"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-3-320.webp 320w, ../../img/opt/img/hojeos-3-640.webp 640w, ../../img/opt/img/hojeos-3-1024.webp 1024w, ../../img/opt/img/hojeos-3-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-3.jpg" alt="" width="1400" height="785" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">03</span></button></li><li><button type="button" data-grande="../../img/hojeos-4.jpg" data-alt="Un dibujo de una cara con tapabocas y un signo de pregunta" aria-label="04. Ampliar fotograma: Un dibujo de una cara con tapabocas y un signo de pregunta"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/hojeos-4-320.webp 320w, ../../img/opt/img/hojeos-4-640.webp 640w, ../../img/opt/img/hojeos-4-1024.webp 1024w, ../../img/opt/img/hojeos-4-1400.webp 1400w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/hojeos-4.jpg" alt="" width="1400" height="786" loading="lazy" decoding="async"></picture><span class="n" aria-hidden="true">04</span></button></li></ul></div></section>
-<section class="bloque carbon" aria-labelledby="t-creditos"><div class="envoltura"><h2 class="bloque-t" id="t-creditos">Créditos</h2><ul class="creditos"><li><span class="rol">Guion</span><span class="nombre">Gonzalo Palomeque</span></li><li><span class="rol">Dirección de sonido</span><span class="nombre">Gonzalo Palomeque</span></li></ul></div></section>
 </article>
 
 <nav class="envoltura" aria-label="Otros cortometrajes">
   <div class="entre">
-    <a href="../solapero/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-poster-320.webp 320w, ../../img/opt/img/solapero-poster-640.webp 640w, ../../img/opt/img/solapero-poster-1009.webp 1009w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/solapero-poster.jpg" alt="Afiche de Solapero" width="1009" height="1400"></picture><span><small>Anterior</small><b>Solapero</b></span></a>
-    <a href="../gracias-luna/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/luna-4-320.webp 320w, ../../img/opt/img/luna-4-640.webp 640w, ../../img/opt/img/luna-4-1024.webp 1024w, ../../img/opt/img/luna-4-1400.webp 1400w" sizes="(max-width: 700px) 100vw, 50vw"><img decoding="async" src="../../img/luna-4.jpg" alt="" width="1400" height="786" style="--foco:62% center"></picture><span><small>Siguiente</small><b>Gracias, Luna</b></span></a>
+    <a href="../solapero/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/solapero-poster-320.webp 320w, ../../img/opt/img/solapero-poster-640.webp 640w, ../../img/opt/img/solapero-poster-1009.webp 1009w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/solapero-poster.jpg" alt="Afiche de Solapero" width="1009" height="1400" loading="lazy" decoding="async"></picture><span><small>Anterior</small><b>Solapero</b></span></a>
+    <a href="../disonancia/"><picture data-opt><source type="image/webp" srcset="../../img/opt/img/disonancia-poster-320.webp 320w, ../../img/opt/img/disonancia-poster-640.webp 640w, ../../img/opt/img/disonancia-poster-990.webp 990w" sizes="auto, (max-width: 700px) 100vw, 50vw"><img src="../../img/disonancia-poster.jpg" alt="Afiche de Disonancia" width="990" height="1400" loading="lazy" decoding="async"></picture><span><small>Siguiente</small><b>Disonancia</b></span></a>
   </div>
-  <p class="al-catalogo"><a class="boton" href="../../#obra">Volver al catálogo</a></p>
+  <p class="al-catalogo"><a class="boton linea" href="../../#obra">Volver a la filmoteca</a></p>
 </nav>
 </main>
 
@@ -155,6 +170,6 @@
     <span>© 2026 Gonzalo Palomeque. Montevideo, Uruguay.</span>
   </div>
 </footer>
-<script src="../../js/comun.js?v=abefdfbd" defer></script>
+<script src="../../js/comun.js?v=b83001f9" defer></script>
 </body>
 </html>

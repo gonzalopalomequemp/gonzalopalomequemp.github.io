@@ -22,7 +22,7 @@ rapido = "--rapido" in sys.argv
 completo = "--completo" in sys.argv
 SUITES = [("estatico", []), ("consistencia", ["--regenerar"] if completo else []), ("funcionales", []), ("laboratorio", [])]
 if not rapido:
-    SUITES += [("navegador", []), ("visual", []), ("guia_sistema", []), ("xunniverse", [])]
+    SUITES += [("navegador", []), ("visual", []), ("guia_sistema", []), ("filmoteca_obra", []), ("xunniverse", [])]
 if completo:
     SUITES += [("lighthouse", [])]
 

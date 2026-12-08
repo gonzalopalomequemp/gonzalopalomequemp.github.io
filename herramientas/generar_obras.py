@@ -5,12 +5,14 @@ Uso (desde la raíz del repositorio):
     python3 herramientas/generar_obras.py
 
 Escribe:
-  - obra/<slug>/index.html   una página por cortometraje
+  - obra/<slug>/index.html   una ficha por cortometraje (fase 2D: plantilla común «filmoteca»)
   - obra/index.html          redirige al catálogo de la portada
   - index.html               solo el bloque entre <!-- CATALOGO:INICIO --> y <!-- CATALOGO:FIN -->
+                             (catálogo «Obra realizada»: obra destacada + grilla, en el orden de orden_filmoteca)
+  - img/obra/                versiones responsive de los fotogramas del catálogo (fotograma_grilla)
   - sitemap.xml
 
-No necesita dependencias externas: solo la biblioteca estándar de Python 3.
+Solo usa la biblioteca estándar; Pillow (opcional) crea las versiones de los fotogramas.
 """
 import json
 import re
@@ -20,6 +22,13 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from comun import (actualizar_versiones_portada, AUTOR, RAIZ, SITIO, cabecera, cabeza_comun, compartir, descargas,  # noqa: E402
                    e, escribir_sitemap, galeria, medidas_jpg, pie, version, visor)
+import imagenes  # noqa: E402  (versiones responsive compartidas con la filmoteca de la portada)
+
+CARPETA_CATALOGO = "img/obra"                     # fotogramas del catálogo (fotograma_grilla)
+CARPETA_FICHA = "img/portada/filmoteca"           # fotograma principal: las mismas versiones que la filmoteca de la portada
+TAM_DESTACADA = "(min-width: 1024px) 680px, (min-width: 880px) 58vw, calc(100vw - 40px)"
+TAM_GRILLA = "(min-width: 880px) min(46vw, 560px), calc(100vw - 40px)"
+TAM_FICHA = "(min-width: 1200px) 1144px, calc(100vw - 40px)"
 
 
 def video_embed(url, titulo):
@@ -115,19 +124,21 @@ def pagina(slug, c, anterior, siguiente, datos):
                          "uploadDate": c["anio"]}
     ld_json = json.dumps(ld, ensure_ascii=False, indent=1).replace("</", "<\\/")
 
-    # Afiche
+    # B. Presentación: fotograma principal (las mismas versiones que la filmoteca de la portada)
+    fp = c.get("fotograma_principal") or c["fotogramas"][0]
+    fw, fh = imagenes.medidas(fp["src"])
+    fotograma = imagenes.picture(imagenes.versiones(fp["src"], CARPETA_FICHA), fp["alt"], fw, fh, TAM_FICHA, base, carga="eager")
+
+    # C. Afiche original (se amplía con el visor) — si el corto no tiene afiche, no se inventa uno
+    afiche = ""
     if c.get("afiche"):
         a = c["afiche"]
-        afiche = (f'<figure class="afiche"><img src="{base}{e(a["src"])}" alt="{e(a["alt"])}" '
-                  f'width="{a["ancho"]}" height="{a["alto"]}" fetchpriority="high"></figure>')
-    else:
-        s = c["portada_sin_afiche"]
-        an, al = medidas_jpg(s["src"])
-        afiche = (f'<figure class="afiche sin" style="--foco:{e(s["foco"])}"><img src="{base}{e(s["src"])}" '
-                  f'alt="{e(s["alt"])}" width="{an}" height="{al}" fetchpriority="high">'
-                  f'<span aria-hidden="true">{e(c["titulo"])}</span></figure>')
+        afiche = (f'<figure class="ficha-afiche"><ul class="galeria galeria-afiche"><li>'
+                  f'<button type="button" data-grande="{base}{e(a["src"])}" data-alt="{e(a["alt"])}" aria-label="Ampliar el afiche: {e(a["alt"])}">'
+                  f'<img src="{base}{e(a["src"])}" alt="" width="{a["ancho"]}" height="{a["alto"]}" loading="lazy" decoding="async"></button></li></ul>'
+                  f'<figcaption class="sv-t-credito">Afiche original</figcaption></figure>')
 
-    # Ficha técnica
+    # Ficha técnica (solo datos existentes)
     filas = [("Año", c["anio"]), ("Formato", c["formato"])]
     if c["genero"]:
         filas.append(("Género", c["genero"]))
@@ -143,19 +154,27 @@ def pagina(slug, c, anterior, siguiente, datos):
 
     bloques = []
 
-    if c.get("trailer"):
-        bloques.append(("carbon", "Tráiler", "trailer", video_embed(c["trailer"], f"Tráiler de {c['titulo']}")))
+    # C. Créditos completos existentes (como al final de una película)
+    creditos = "".join(
+        f'<li><span class="rol">{e(x["rol"])}</span><span class="nombre">{e(x["nombre"])}</span></li>'
+        for x in c["creditos"])
+    bloques.append(("carbon", "Créditos", "creditos", f'<ul class="creditos">{creditos}</ul>'))
 
+    # D. Premios y reconocimientos (solo los documentados)
     if c["premios"]:
         items = "".join(
             f'<li><span class="anio">{e(p["anio"])}</span><div><b>{e(p["premio"])}</b>'
             f'<span class="fest">{e(p["festival"])}</span></div></li>' for p in c["premios"])
         bloques.append(("", "Reconocimientos", "reconocimientos", f'<ul class="premios">{items}</ul>'))
 
-    bloques.append(("carbon", "Fotogramas", "fotogramas", galeria(c["fotogramas"], base, "Fotograma")))
-
+    # E. Material audiovisual (solo si existe; sin reproducción automática)
+    if c.get("trailer"):
+        bloques.append(("carbon", "Tráiler", "trailer", video_embed(c["trailer"], f"Tráiler de {c['titulo']}")))
     if c.get("completo"):
         bloques.append(("", "Ver el cortometraje", "completo", video_embed(c["completo"], c["titulo"])))
+
+    # F. Galería de fotogramas (visor accesible de js/comun.js)
+    bloques.append(("carbon", "Fotogramas", "fotogramas", galeria(c["fotogramas"], base, "Fotograma")))
 
     if c.get("detras"):
         bloques.append(("", "Detrás de escena", "detras", galeria(c["detras"], base, "Foto de rodaje")))
@@ -163,11 +182,6 @@ def pagina(slug, c, anterior, siguiente, datos):
     if c.get("anecdotas"):
         parrafos = "".join(f"<p>{e(p)}</p>" for p in c["anecdotas"])
         bloques.append(("", "Anécdotas", "anecdotas", f'<div class="texto">{parrafos}</div>'))
-
-    creditos = "".join(
-        f'<li><span class="rol">{e(x["rol"])}</span><span class="nombre">{e(x["nombre"])}</span></li>'
-        for x in c["creditos"])
-    bloques.append(("carbon", "Créditos", "creditos", f'<ul class="creditos">{creditos}</ul>'))
 
     if c.get("descargables"):
         bloques.append(("", "Descargables", "descargables", descargas(c["descargables"], base)))
@@ -179,8 +193,12 @@ def pagina(slug, c, anterior, siguiente, datos):
 
     def enlace_entre(s, rotulo):
         o = datos[s]
-        return (f'<a href="../{s}/">{miniatura_afiche(o).replace("{base}", base)}'
+        mini = miniatura_afiche(o, ' loading="lazy" decoding="async"').replace("{base}", base)
+        return (f'<a href="../{s}/">{mini}'
                 f'<span><small>{rotulo}</small><b>{e(o["titulo"])}</b></span></a>')
+
+    posicion = datos["_orden"].index(slug) + 1
+    total = len(datos["_orden"])
 
     return f"""<!DOCTYPE html>
 <html lang="es">
@@ -204,7 +222,7 @@ def pagina(slug, c, anterior, siguiente, datos):
 <meta property="og:image:alt" content="{e(foto_og['alt'])}">
 <meta property="video:release_date" content="{e(c['anio'])}">
 <meta name="twitter:card" content="summary_large_image">
-{cabeza_comun(base, ["obra.css"], datos["_version"])}
+{cabeza_comun(base, ["sistema.css", "obra.css"], datos["_version"])}
 <script type="application/ld+json">
 {ld_json}
 </script>
@@ -213,24 +231,38 @@ def pagina(slug, c, anterior, siguiente, datos):
 {cabecera(base, "obra")}
 
 <main id="contenido" tabindex="-1">
-<div class="envoltura volver"><a href="{base}#obra">← Volver al catálogo</a></div>
+<div class="envoltura ficha-ubicacion">
+  <a class="sv-enlace ficha-volver" href="{base}#obra"><svg class="sv-icono chico" aria-hidden="true" focusable="false"><use href="{base}img/iconos/sistema.svg#anterior"/></svg>Volver a la filmoteca</a>
+  <p class="sv-t-meta">Obra realizada · Filmoteca · <span aria-label="Obra {posicion} de {total}">{posicion:02d} / {total:02d}</span></p>
+</div>
 
-<article>
-<header class="obra-cab">
+<article class="ficha" data-identidad="obra">
+<header class="ficha-cab">
+  <div class="envoltura">
+    <figure class="ficha-fotograma sv-obra-imagen">{fotograma}</figure>
+    <div class="ficha-titulos">
+      <p class="sv-t-etiqueta">{e(genero_texto(c))} · {e(c['anio'])}</p>
+      <h1 class="obra-titulo">{e(c['titulo'])}</h1>
+      <p class="ficha-rol">{e(c['participacion'])}</p>
+      {distincion}
+    </div>
+  </div>
+</header>
+
+<section class="bloque ficha-info{' sin-afiche' if not afiche else ''}" aria-labelledby="t-sinopsis">
   <div class="envoltura">
     {afiche}
-    <div>
-      <p class="rotulo">{e(genero_texto(c))} · {e(c['anio'])}</p>
-      <h1 class="obra-titulo">{e(c['titulo'])}</h1>
-      {distincion}
-      <dl class="ficha-tecnica">{ficha}</dl>
+    <div class="ficha-texto">
+      <h2 class="bloque-t" id="t-sinopsis">Sinopsis</h2>
       <p class="sinopsis">{e(c['sinopsis'])}</p>
+      <h3 class="ficha-sub">Ficha técnica</h3>
+      <dl class="ficha-tecnica">{ficha}</dl>
       <div class="acciones">
         {compartir(url, c["titulo"] + " · " + AUTOR)}
       </div>
     </div>
   </div>
-</header>
+</section>
 
 {html_bloques}
 </article>
@@ -240,7 +272,7 @@ def pagina(slug, c, anterior, siguiente, datos):
     {enlace_entre(anterior, "Anterior")}
     {enlace_entre(siguiente, "Siguiente")}
   </div>
-  <p class="al-catalogo"><a class="boton" href="{base}#obra">Volver al catálogo</a></p>
+  <p class="al-catalogo"><a class="boton linea" href="{base}#obra">Volver a la filmoteca</a></p>
 </nav>
 </main>
 
@@ -252,45 +284,66 @@ def pagina(slug, c, anterior, siguiente, datos):
 """
 
 
-# ---------------------------------------------------------------- catálogo (portada)
+# ---------------------------------------------------------------- catálogo (portada, sección «Obra realizada»)
+def datos_linea(c):
+    """«2021 · Cortometraje de ficción · Guion y dirección de sonido»"""
+    return " · ".join(x for x in (c["anio"], genero_texto(c), c["participacion"]) if x)
+
+
 def catalogo(orden, cortos):
-    destacado = next(s for s in orden if cortos[s].get("destacado"))
+    """Obra destacada (la que tiene "destacado": true) + grilla con las demás, en el orden editorial."""
+    destacados = [s for s in orden if cortos[s].get("destacado")]
+    if len(destacados) != 1:
+        raise SystemExit(f"cortos.json: tiene que haber exactamente una obra con \"destacado\": true (hay {len(destacados)})")
+    destacado = destacados[0]
     d = cortos[destacado]
+    total = len(orden)
+    anios = sorted({int(cortos[s]["anio"]) for s in orden if str(cortos[s]["anio"]).isdigit()})
+    rango = f"{anios[0]}–{anios[-1]}" if len(anios) > 1 else (str(anios[0]) if anios else "")
+    conteo = f'{total} cortometraje{"s" if total != 1 else ""}' + (f" · {rango}" if rango else "")
+
+    def foto(c):
+        return c.get("fotograma_grilla") or c["fotogramas"][0]
+
+    fd = foto(d)
+    dw, dh = imagenes.medidas(fd["src"])
+    imagen_d = imagenes.picture(imagenes.versiones(fd["src"], CARPETA_CATALOGO), fd["alt"], dw, dh, TAM_DESTACADA)
     premios = "".join(
-        f'<li><span class="anio">{e(p["anio"])}</span> <b>{e(p["premio"])}</b> '
-        f'<span class="fest">{e(p["festival"])}</span></li>' for p in d["premios"])
-    a = d["afiche"]
+        f'<li><span class="anio">{e(p["anio"])}</span><span><b>{e(p["premio"])}</b> '
+        f'<span class="fest">{e(p["festival"])}</span></span></li>' for p in d["premios"])
+    premios = f'<ul class="filmo-premios" aria-label="Reconocimientos">{premios}</ul>' if premios else ""
+    n_d = orden.index(destacado) + 1
     bloque = f"""<!-- CATALOGO:INICIO (generado por herramientas/generar_obras.py; no editar a mano) -->
-    <article class="destacada" aria-labelledby="destacada-t">
-      <a class="destacada-afiche" href="obra/{destacado}/" tabindex="-1" aria-hidden="true"><img src="{e(a['src'])}" alt="" width="{a['ancho']}" height="{a['alto']}" loading="lazy"></a>
-      <div class="destacada-texto">
-        <p class="destacada-rot">Obra destacada · {e(genero_texto(d))} · {e(d['anio'])}</p>
-        <h3 class="destacada-titulo" id="destacada-t"><a href="obra/{destacado}/">{e(d['titulo'])}</a></h3>
-        <p class="destacada-rol">{e(d['participacion'])}</p>
-        <ul class="destacada-premios" aria-label="Reconocimientos">{premios}</ul>
-        <p class="destacada-sinopsis">{e(d['sinopsis'])}</p>
-        <a class="boton" href="obra/{destacado}/">Ver la obra<span class="sr">: {e(d['titulo'])}</span></a>
+    <p class="filmo-conteo"><span>INT. FILMOTECA – CONTINUO</span><span>{e(conteo)}</span></p>
+    <article class="filmo-destacada" aria-labelledby="destacada-t">
+      <figure class="filmo-destacada-imagen sv-obra-imagen">{imagen_d}</figure>
+      <div class="filmo-destacada-texto">
+        <p class="sv-t-etiqueta"><span class="filmo-num" aria-hidden="true">{n_d:02d}</span> Obra destacada</p>
+        <h3 class="filmo-destacada-titulo" id="destacada-t"><a href="obra/{destacado}/">{e(d['titulo'])}</a></h3>
+        <p class="sv-t-meta">{e(datos_linea(d))}</p>
+        {premios}
+        <p class="filmo-sinopsis">{e(d['sinopsis'])}</p>
+        <a class="boton" href="obra/{destacado}/">Ver la ficha<span class="sr"> de {e(d['titulo'])}</span></a>
       </div>
     </article>
     <h3 class="cartelera-t">También en cartelera</h3>
-    <ul class="carteles">"""
-    for s in orden:
+    <ul class="sv-grilla filmo-grilla">"""
+    for n, s in enumerate(orden, 1):
         if s == destacado:
             continue
         c = cortos[s]
-        if c.get("afiche"):
-            # El título ya está en la tarjeta: el afiche es decorativo dentro del enlace.
-            marco = re.sub(r'alt="[^"]*"', 'alt=""', miniatura_afiche(c, ' loading="lazy"').replace("{base}", ""))
-        else:
-            marco = (miniatura_afiche(c, ' loading="lazy"').replace("{base}", "")
-                     + f'<span class="sin-afiche" aria-hidden="true"><b>{e(c["titulo"])}</b></span>')
+        f = foto(c)
+        w, h = imagenes.medidas(f["src"])
+        img = imagenes.picture(imagenes.versiones(f["src"], CARPETA_CATALOGO), f["alt"], w, h, TAM_GRILLA)
+        reconoc = "".join(f'<p class="sv-obra-premio"><b>{e(p["anio"])}</b> {e(p["premio"])}</p>' for p in c["premios"])
         bloque += f"""
-      <li><a class="cartel" href="obra/{s}/">
-        <span class="marco">{marco}</span>
-        <span class="cartel-anio">{e(c['anio'])}</span>
-        <h4>{e(c['titulo'])}</h4>
-        <p>{e(genero_texto(c))}. {e(c['participacion'])}. <span class="ver" aria-hidden="true">Ver la obra →</span></p>
-      </a></li>"""
+      <li><article class="sv-obra">
+        <div class="sv-obra-imagen">{img}</div>
+        <p class="sv-obra-num" aria-hidden="true">{n:02d}</p>
+        <h4><a href="obra/{s}/">{e(c['titulo'])}</a></h4>
+        <p class="sv-obra-datos">{e(datos_linea(c))}</p>{reconoc}
+        <p class="filmo-ver" aria-hidden="true">Ver la ficha</p>
+      </article></li>"""
     bloque += """
     </ul>
     <!-- CATALOGO:FIN -->"""
@@ -299,9 +352,13 @@ def catalogo(orden, cortos):
 
 def main():
     fuente = json.loads((RAIZ / "datos/cortos.json").read_text(encoding="utf-8"))
-    orden, cortos = fuente["orden"], fuente["cortos"]
-    ver = version("datos/cortos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/obra.css", "js/comun.js")
-    datos = dict(cortos, _version=ver)
+    cortos = fuente["cortos"]
+    orden = fuente.get("orden_filmoteca") or fuente["orden"]  # orden editorial de la filmoteca
+    if sorted(orden) != sorted(fuente["orden"]):
+        raise SystemExit("cortos.json: orden_filmoteca tiene que incluir exactamente los mismos cortos que «orden»")
+    ver = version("datos/cortos.json", "css/variables.css", "css/base.css", "css/componentes.css", "css/sistema.css",
+                  "css/obra.css", "js/comun.js", "img/iconos/sistema.svg")
+    datos = dict(cortos, _version=ver, _orden=orden)
 
     for i, slug in enumerate(orden):
         anterior = orden[i - 1]

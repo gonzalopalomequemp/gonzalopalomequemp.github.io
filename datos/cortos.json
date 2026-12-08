@@ -12,10 +12,14 @@
     "  fotograma_principal: { \"src\": \"img/...\", \"alt\": \"...\" } → el fotograma del corto en la filmoteca de la portada (opcional).",
     "  fotograma_grilla: { \"src\": \"img/...\", \"alt\": \"...\" } → reservado para la grilla de obras (fase 2D; todavía no se usa).",
     "filmoteca: orden de los cortos en la filmoteca de la portada (el primero es el fotograma inicial).",
-    "  Después de cambiarla, ejecutá: python3 herramientas/generar_sitio.py (crea las versiones de las imágenes y arma el bloque)."
+    "  Después de cambiarla, ejecutá: python3 herramientas/generar_sitio.py (crea las versiones de las imágenes y arma el bloque).",
+    "orden_filmoteca: orden editorial del catálogo «Obra realizada» y de «anterior / siguiente» en las fichas (opcional; si falta, se usa «orden»).",
+    "  La obra destacada del catálogo es la que tiene \"destacado\": true (una sola); se muestra con su fotograma_grilla.",
+    "  La numeración del catálogo (01, 02…) sigue este orden: es editorial, no un ranking."
   ],
   "orden": ["hojeos", "gracias-luna", "pulseada", "disonancia", "solapero"],
   "filmoteca": ["pulseada", "hojeos", "disonancia", "gracias-luna", "solapero"],
+  "orden_filmoteca": ["hojeos", "disonancia", "pulseada", "gracias-luna", "solapero"],
   "cortos": {
     "hojeos": {
       "titulo": "Hojeos",

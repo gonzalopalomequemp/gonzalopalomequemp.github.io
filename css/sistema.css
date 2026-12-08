@@ -149,12 +149,12 @@ a.sv-etiqueta:hover{border-color:var(--c-texto)}
 .sv-obra-imagen img{width:100%;height:100%;object-fit:contain;transition:transform var(--dur-lenta) var(--curva-salida)}
 .sv-obra:hover .sv-obra-imagen img{transform:scale(1.02)}
 .sv-obra-num{font:var(--peso-fuerte) var(--t-mini) var(--f-guion);color:var(--c-acento-texto);letter-spacing:.04em}
-.sv-obra h3{font:var(--peso-pantalla) var(--t-subtitulo)/1.05 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em}
-.sv-obra h3 a{text-decoration:none;color:inherit}
-.sv-obra h3 a::after{content:"";position:absolute;inset:0}
-.sv-obra h3 a:focus-visible{outline:0}
-.sv-obra:has(h3 a:focus-visible){outline:var(--foco-ancho) solid var(--c-foco);outline-offset:var(--foco-separacion)}
-.sv-obra:hover h3{color:var(--c-acento-texto)}
+.sv-obra :is(h2,h3,h4){font:var(--peso-pantalla) var(--t-subtitulo)/1.05 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em}
+.sv-obra :is(h2,h3,h4) a{text-decoration:none;color:inherit}
+.sv-obra :is(h2,h3,h4) a::after{content:"";position:absolute;inset:0}
+.sv-obra :is(h2,h3,h4) a:focus-visible{outline:0}
+.sv-obra:has(:is(h2,h3,h4) a:focus-visible){outline:var(--foco-ancho) solid var(--c-foco);outline-offset:var(--foco-separacion)}
+.sv-obra:hover :is(h2,h3,h4){color:var(--c-acento-texto)}
 .sv-obra-datos{font:var(--peso-texto) var(--t-chico)/1.4 var(--f-guion);color:var(--c-texto-2)}
 .sv-obra-premio{display:flex;gap:8px;align-items:baseline;font-size:var(--t-chico);color:var(--c-texto-suave)}
 .sv-obra-premio b{font:var(--peso-fuerte) var(--t-mini) var(--f-guion);color:var(--c-acento-texto)}

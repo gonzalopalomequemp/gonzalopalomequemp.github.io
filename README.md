@@ -51,6 +51,7 @@ herramientas/              ← SCRIPTS QUE ARMAN LAS PÁGINAS (Python 3, solo bi
   generar_fuera_de_guion.py  fuera-de-guion/ ← descubrimientos.js
   generar_cuaderno.py      cuaderno/ ← contenido/cuaderno/articulos/*.md (con --vista-previa: borradores y ejemplos)
   markdown_simple.py       Conversor de Markdown a HTML (sin dependencias)
+  imagenes.py              Versiones responsive de los fotogramas (sin ampliar ni recortar), compartidas por portada y obra
   generar_portada.py       Filmoteca de la primera pantalla de index.html ← datos/cortos.json (y sus imágenes en img/portada/filmoteca/)
   generar_servicios.py     Secciones Servicios y Contacto de index.html ← datos/servicios.json
   generar_sobre_mi.py      «Sobre mí» de index.html, sobre-mi/ y en/about/ ← datos/sobre-mi.json + cortos + proyectos
@@ -226,7 +227,14 @@ Cada obra se identifica por categoría y número: `cine-75`, `musica-56`, `juego
 
 ### Cortometrajes (`datos/cortos.json`)
 
-Cada corto tiene título, año, género, participación, afiche, sinopsis, premios, fotogramas y créditos. Los campos opcionales (`trailer`, `completo`, `anecdotas`, `detras`, `descargables`) no aparecen mientras estén vacíos. `orden` define el orden del catálogo, y `destacado: true` marca el que va primero en la portada.
+Cada corto tiene título, año, género, participación, afiche, sinopsis, premios, fotogramas y créditos. Los campos opcionales (`trailer`, `completo`, `anecdotas`, `detras`, `descargables`) no aparecen mientras estén vacíos.
+
+**Filmoteca (fase 2D).** La sección «Obra realizada» de la portada es el catálogo (no hay otra página: `obra/` redirige ahí) y cada corto tiene su ficha en `obra/<corto>/`. Se arman con `generar_obras.py`:
+
+- `destacado: true` (uno solo) marca la **obra destacada**: fotograma grande, sus premios, la sinopsis y el acceso a la ficha. Cambiarla es cambiar ese campo; no hay que tocar HTML.
+- `orden_filmoteca` define el orden editorial del catálogo (la numeración 01, 02… no es un ranking) y el «anterior / siguiente» de las fichas. Si falta, se usa `orden`, que sigue sirviendo para «Sobre mí».
+- `fotograma_grilla` es el fotograma de cada obra en el catálogo y `fotograma_principal` el de la cabecera de su ficha (y de la filmoteca de la primera pantalla). Las versiones responsive se crean solas desde el JPG original (`img/obra/` y `img/portada/filmoteca/`, con `herramientas/imagenes.py`): nunca se amplían, recortan ni estiran, y las franjas negras de origen se conservan.
+- Las fichas muestran el afiche original (ampliable con el visor) solo si el corto lo tiene; si no, no se inventa uno. Los bloques sin datos (tráiler, video, detrás de escena…) no aparecen.
 
 ### Proyectos en desarrollo (`datos/proyectos.json`)
 
@@ -272,7 +280,8 @@ Este archivo no necesita regenerar nada: alcanza con guardarlo y publicar. Si qu
 | Afiches de cortos | `img/<corto>-poster.jpg` | JPG vertical, unos 1000 × 1400 px |
 | Fotogramas de cortos | `img/<corto>-1.jpg` … `-4.jpg` | JPG horizontal, 1400 px de ancho |
 | Filmoteca de la portada | `img/portada/filmoteca/<fotograma>-800/-1280/-1400` | Se crean solas desde el JPG original (no hace falta subirlas) |
-| Imagen para compartir (redes) | `img/portada/hojeos-3-1280.jpg` | Las demás de `img/portada/` son del fondo anterior: se conservan, ya no se usan en la portada |
+| Imagen para compartir (redes) | `img/portada/hojeos-3-1280.jpg` | 1280 × 720: el fotograma de Hojeos reducido en proporción (1280 × 718) con 1 px de negro arriba y abajo (fase 2D; antes estaba estirado). Las demás de `img/portada/` son del fondo anterior: se conservan, ya no se usan |
+| Catálogo de obra | `img/obra/<fotograma>-800/-1280/-1400` | Se crean solas desde el JPG original |
 | Portadas de «Fuera de guion» | `img/fuera-de-guion/` | JPG vertical (2:3) |
 | Imágenes de proyectos | `img/proyectos/` | JPG |
 
