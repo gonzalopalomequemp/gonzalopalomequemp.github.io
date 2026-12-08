@@ -223,6 +223,17 @@ def main():
             r.observacion(f"recomendación: {clave}", f"{len(pr[clave])}: {pr[clave][:3]}")
     for e in EXCEPCIONES:
         r.observacion(f"excepción conocida: {e}", "aplicación del juego sin <main> ni enlace de salto (no se modifica sin autorización)")
+    # Guía del sistema visual (docs/design-system/): interna, fuera de la navegación, del sitemap y de los buscadores
+    guia = RAIZ / "docs" / "design-system" / "index.html"
+    if guia.exists():
+        g = guia.read_text(encoding="utf-8")
+        r.ok("guía del sistema visual: lleva noindex", re.search(r'<meta name="robots" content="[^"]*noindex', g))
+        r.ok("guía del sistema visual: no está en el sitemap", "docs/" not in (RAIZ / "sitemap.xml").read_text(encoding="utf-8"))
+        enlazan = [p.relative_to(RAIZ).as_posix() for p in RAIZ.rglob("*.html")
+                   if not (set(p.relative_to(RAIZ).parts) & EXCLUIR) and "docs/design-system" in p.read_text(encoding="utf-8", errors="ignore")]
+        r.ok("guía del sistema visual: ninguna página pública la enlaza", not enlazan, str(enlazan[:3]))
+        faltan = [u for u in re.findall(r'(?:src|href)="((?:\.\./)+[^"#?]+)', g) if not (guia.parent / u).resolve().exists()]
+        r.ok("guía del sistema visual: todas sus hojas, imágenes y enlaces internos existen", not faltan, str(faltan[:3]))
     vis = instrucciones_visibles()
     r.ok("ninguna instrucción interna (archivos, scripts) visible al público", not vis, str(vis[:3]))
     print(f"  ({out['paginas']} archivos HTML, {out['sitemap_urls']} direcciones en el sitemap, {len(out['externos'])} enlaces externos únicos)")

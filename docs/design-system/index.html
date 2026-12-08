@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Guía del sistema visual — Narrativa esencial (documento interno)</title>
+<meta name="description" content="Guía interna del sistema visual de la web de Gonzalo Palomeque. No se publica en la navegación ni en el mapa del sitio.">
+<link rel="icon" href="../../img/icono.svg" type="image/svg+xml">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="stylesheet" href="../../css/variables.css">
+<link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/componentes.css">
+<link rel="stylesheet" href="../../css/sistema.css">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Saltar al contenido</a>
+<header class="guia-cab">
+  <div class="envoltura">
+    <div>
+      <p class="sv-t-etiqueta">Narrativa esencial · Fase 2C</p>
+      <h1>Sistema visual</h1>
+    </div>
+    <p class="guia-aviso"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#alerta"/></svg> Documento interno · no publicado</p>
+  </div>
+</header>
+
+<div class="envoltura guia">
+  <nav class="guia-indice" aria-label="Índice de la guía">
+    <ol>
+      <li><a href="#colores">Colores</a></li>
+      <li><a href="#tipografia">Tipografía</a></li>
+      <li><a href="#espacios">Espacios y medidas</a></li>
+      <li><a href="#botones">Botones y enlaces</a></li>
+      <li><a href="#encabezados">Encabezados y separadores</a></li>
+      <li><a href="#etiquetas">Etiquetas y estados</a></li>
+      <li><a href="#tarjetas">Tarjetas</a></li>
+      <li><a href="#formularios">Formularios</a></li>
+      <li><a href="#filtros">Buscador, filtros y paginación</a></li>
+      <li><a href="#mensajes">Mensajes, vacío y carga</a></li>
+      <li><a href="#dialogos">Ventanas y galería</a></li>
+      <li><a href="#iconos">Iconografía</a></li>
+      <li><a href="#identidades">Identidades de sección</a></li>
+      <li><a href="#responsive">Responsive</a></li>
+    </ol>
+  </nav>
+
+  <main id="contenido" tabindex="-1">
+    <p class="guia-nota">Los textos de ejemplo marcados con <span class="guia-demo">Demostración</span> no son contenido real del sitio. Hojas: <code>css/variables.css</code> (tokens) y <code>css/sistema.css</code> (componentes «sv-»). Íconos: <code>img/iconos/sistema.svg</code>.</p>
+
+    <!-- 1. Colores -->
+    <section class="guia-seccion" id="colores" aria-labelledby="colores-t">
+      <h2 id="colores-t">Colores</h2>
+      <p>Una sola paleta: fondo, superficie, marfil, gris y un acento rojo. Los contrastes están medidos sobre el fondo (#101010). El rojo de base (3,8:1) es para fondos, filetes e indicadores; para texto chico se usa su variante luminosa (5,7:1).</p>
+      <div class="guia-rejilla">
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-fondo)" aria-hidden="true"></div><b>Fondo</b><span>--c-fondo<br>#101010 · fondo de todas las páginas</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-superficie)" aria-hidden="true"></div><b>Superficie</b><span>--c-superficie<br>#1C1C1C · paneles y desplegables</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-superficie-alta)" aria-hidden="true"></div><b>Superficie alta</b><span>--c-superficie-alta<br>#262626 · resaltado dentro de una superficie</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-texto)" aria-hidden="true"></div><b>Texto</b><span>--c-texto<br>#F1EEE8 · 16,4:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-texto-2)" aria-hidden="true"></div><b>Texto secundario</b><span>--c-texto-2<br>#9A9690 · 6,5:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-texto-suave)" aria-hidden="true"></div><b>Texto suave</b><span>--c-texto-suave<br>#D3CFC8 · 12,3:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-acento)" aria-hidden="true"></div><b>Acento</b><span>--c-acento<br>#D7281F · fondos, filetes, indicadores</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-acento-texto)" aria-hidden="true"></div><b>Acento para texto</b><span>--c-acento-texto<br>#EF5B4F · 5,7:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-borde)" aria-hidden="true"></div><b>Borde decorativo</b><span>--c-borde<br>#2A2A2A · filetes (no delimita controles)</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-borde-control)" aria-hidden="true"></div><b>Borde de control</b><span>--c-borde-control<br>#6A665F · 3,3:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-borde-control-sup)" aria-hidden="true"></div><b>Borde de control en superficie</b><span>--c-borde-control-sup<br>#7A766F · 4,2:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-foco)" aria-hidden="true"></div><b>Foco</b><span>--c-foco<br>#EF5B4F · contorno de 3 px</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-error)" aria-hidden="true"></div><b>Error</b><span>--c-error<br>#EF5B4F · 5,7:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-exito)" aria-hidden="true"></div><b>Éxito</b><span>--c-exito<br>#6FBF8A · 8,6:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-aviso)" aria-hidden="true"></div><b>Aviso</b><span>--c-aviso<br>#E0B53C · 9,8:1 sobre el fondo</span></div>
+        <div class="muestra"><div class="muestra-color" style="background:var(--c-papel)" aria-hidden="true"></div><b>Papel (dossier, guion)</b><span>--c-papel<br>#F1EEE8 · con tinta #151515: 15,8:1</span></div>
+      </div>
+    </section>
+
+    <!-- 2. Tipografía -->
+    <section class="guia-seccion" id="tipografia" aria-labelledby="tipografia-t">
+      <h2 id="tipografia-t">Tipografía</h2>
+      <p>Montserrat para títulos, navegación y texto. Courier Prime para etiquetas, metadatos, créditos y referencias de guion. Las medidas grandes se adaptan al ancho de la pantalla sin pasar su tope.</p>
+      <div class="escala">
+        <div><code>.sv-t-titulo-1 · --t-titulo-1</code><p class="sv-t-titulo-1">Obra realizada</p></div>
+        <div><code>.sv-t-titulo-2 · --t-titulo-2</code><p class="sv-t-titulo-2">Título de sección</p></div>
+        <div><code>.sv-t-titulo-3 · --t-titulo-3</code><p class="sv-t-titulo-3">Título de tarjeta o bloque</p></div>
+        <div><code>.sv-t-subtitulo · --t-subtitulo</code><p class="sv-t-subtitulo">Subtítulo de apoyo</p></div>
+        <div><code>.sv-t-destacado · --t-destacado</code><p class="sv-t-destacado">Distintos mundos. Una misma pasión: contar historias.</p></div>
+        <div><code>.sv-t-cuerpo · 17 px / 1,65</code><p class="sv-t-cuerpo">Texto de cuerpo. <span class="guia-demo">Demostración</span> Un párrafo con la medida de línea cómoda para leer en pantalla, sin pasar de 68 caracteres por renglón.</p></div>
+        <div><code>.sv-t-lectura · 17–19 px / 1,75</code><p class="sv-t-lectura">Lectura larga, para el Cuaderno y las reseñas. <span class="guia-demo">Demostración</span> Más aire entre renglones y una medida algo más estrecha.</p></div>
+        <div><code>.sv-t-descripcion · 15 px</code><p class="sv-t-descripcion">Descripción breve debajo de un título o en una tarjeta.</p></div>
+        <div><code>.sv-t-meta · Courier 14 px</code><p class="sv-t-meta">Cortometraje · Ficción · 2021 · Guion y dirección de sonido</p></div>
+        <div><code>.sv-t-etiqueta · Courier 13 px</code><p class="sv-t-etiqueta">En desarrollo · Novela</p></div>
+        <div><code>.sv-t-credito · Courier 14 px</code><p class="sv-t-credito">Fotograma de <i>Pulseada</i> (2020)</p></div>
+      </div>
+      <p class="guia-nota">Pesos: 400 texto · 600 medio · 700 fuerte · 800 título · 900 pantalla. Alturas de línea: .92 títulos en mayúsculas · 1.1 títulos · 1.35 metadatos · 1.65 cuerpo · 1.75 lectura.</p>
+    </section>
+
+    <!-- 3. Espacios -->
+    <section class="guia-seccion" id="espacios" aria-labelledby="espacios-t">
+      <h2 id="espacios-t">Espacios, medidas, radios y capas</h2>
+      <p>Escala de 4 px. Radios moderados: la identidad es de líneas rectas; 2 px para campos y etiquetas, 4 px para ventanas. Sin sombras difusas.</p>
+      <div class="guia-fila" aria-hidden="true"><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:4px;height:4px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-1 · 4</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:8px;height:8px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-2 · 8</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:12px;height:12px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-3 · 12</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:16px;height:16px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-4 · 16</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:24px;height:24px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-5 · 24</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:32px;height:32px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-6 · 32</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:48px;height:48px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-7 · 48</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:64px;height:64px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-8 · 64</span></span><span style="display:grid;gap:6px;justify-items:start"><span style="display:block;width:96px;height:96px;background:var(--c-acento)"></span><span class="guia-nota" style="margin:0">--e-9 · 96</span></span></div>
+      <p class="guia-nota">Anchos: 1200 px contenido · 880 px medio · 68ch lectura · 56ch entradillas. Puntos de corte: 560 px móvil · 880 px tableta · 1024 px escritorio. Capas: barra 40 · menú 41 · ventanas 90 · «saltar» 100. Movimiento: 0,15 s / 0,25 s / 0,5 s; con «reducir movimiento», 0 s.</p>
+    </section>
+
+    <!-- 4. Botones -->
+    <section class="guia-seccion" id="botones" aria-labelledby="botones-t">
+      <h2 id="botones-t">Botones y enlaces</h2>
+      <p>Se reutiliza <code>.boton</code> (principal rojo) y <code>.boton.linea</code> (secundario transparente). El sistema suma estados y variantes que faltaban.</p>
+      <h3 class="guia-sub">Principal y secundario</h3>
+      <div class="guia-fila">
+        <a class="boton" href="#botones">Explorar mi obra</a>
+        <a class="boton linea" href="#botones">Trabajemos juntos</a>
+        <button class="boton chico" type="button">Botón chico</button>
+        <button class="boton linea chico" type="button">Secundario chico</button>
+        <button class="boton sv-texto" type="button">Botón de texto</button>
+      </div>
+      <h3 class="guia-sub">Estados (forzados para verlos quietos)</h3>
+      <div class="guia-fila">
+        <span class="boton es-hover">Al pasar</span>
+        <span class="boton linea es-hover">Al pasar</span>
+        <span class="boton es-foco">Con foco</span>
+        <button class="boton" type="button" disabled>Desactivado</button>
+        <button class="boton" type="button" aria-busy="true">Enviando…</button>
+        <button class="boton linea" type="button" id="demo-ocupado">Probar «ocupado»</button>
+      </div>
+      <h3 class="guia-sub">Con ícono</h3>
+      <div class="guia-fila">
+        <a class="boton" href="#botones"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#reproducir"/></svg> Ver showreel</a>
+        <a class="boton linea" href="#botones"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#descarga"/></svg> Descargar dossier</a>
+        <button class="boton linea sv-solo-icono" type="button" aria-label="Fotograma anterior"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg></button>
+        <button class="boton linea sv-solo-icono" type="button" aria-label="Fotograma siguiente"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#siguiente"/></svg></button>
+      </div>
+      <h3 class="guia-sub">Enlaces editoriales</h3>
+      <p class="sv-t-cuerpo">Un párrafo con un <a class="sv-enlace" href="#botones">enlace dentro del texto</a> y otro hacia <a class="sv-enlace" href="https://example.com/" rel="noopener">un sitio externo<svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#externo"/></svg></a>. <span class="guia-demo">Demostración</span></p>
+      <p><a class="sv-enlace flecha" href="#botones">Ver la ficha completa</a></p>
+      <p class="guia-nota">Contraste: blanco sobre rojo 5,0:1 · marfil sobre fondo 16,4:1 · borde del secundario 16,4:1.</p>
+    </section>
+
+    <!-- 5. Encabezados y separadores -->
+    <section class="guia-seccion" id="encabezados" aria-labelledby="encabezados-t">
+      <h2 id="encabezados-t">Encabezados de sección y separadores</h2>
+      <p>El encabezado de escena de la portada (<code>.slug</code> + <code>.titulo</code> + <code>.intro</code>) se conserva. <code>.sv-encabezado</code> lo reúne con los tokens para las páginas internas.</p>
+      <div class="sv-encabezado">
+        <p class="sv-rotulo">INT. SALA DE PROYECCIÓN – NOCHE</p>
+        <h3 class="sv-t-titulo-2">Encabezado de ejemplo</h3>
+        <p>Entradilla breve que presenta la sección. <span class="guia-demo">Demostración</span></p>
+      </div>
+      <h3 class="guia-sub">Separadores</h3>
+      <hr class="sv-separador">
+      <hr class="sv-separador doble">
+      <hr class="sv-separador acento">
+      <p class="sv-escena"><b>3.</b> EXT. RAMBLA – ATARDECER</p>
+      <p class="sv-corte">CORTE A:</p>
+    </section>
+
+    <!-- 6. Etiquetas y estados -->
+    <section class="guia-seccion" id="etiquetas" aria-labelledby="etiquetas-t">
+      <h2 id="etiquetas-t">Etiquetas y estados de proyectos</h2>
+      <h3 class="guia-sub">Categorías</h3>
+      <ul class="sv-etiquetas">
+        <li><span class="sv-etiqueta">Cortometraje</span></li>
+        <li><span class="sv-etiqueta">Novela</span></li>
+        <li><span class="sv-etiqueta acento">Premiado</span></li>
+        <li><span class="sv-etiqueta llena">Nuevo</span></li>
+        <li><a class="sv-etiqueta" href="#etiquetas">Cómic (enlace)</a></li>
+      </ul>
+      <h3 class="guia-sub">Estado de un proyecto (texto + marca; no depende del color)</h3>
+      <div class="guia-fila">
+        <span class="sv-estado" data-estado="idea">Idea</span>
+        <span class="sv-estado" data-estado="escritura">En escritura</span>
+        <span class="sv-estado" data-estado="desarrollo">En desarrollo</span>
+        <span class="sv-estado" data-estado="produccion">En producción</span>
+        <span class="sv-estado" data-estado="terminado">Terminado</span>
+        <span class="sv-estado" data-estado="pausa">En pausa</span>
+      </div>
+    </section>
+
+    <!-- 7. Tarjetas -->
+    <section class="guia-seccion" id="tarjetas" aria-labelledby="tarjetas-t">
+      <h2 id="tarjetas-t">Tarjetas</h2>
+      <p>Toda la tarjeta responde al clic, pero hay un solo enlace (el del título): un solo punto de tabulación y un nombre claro para lectores de pantalla.</p>
+      <h3 class="guia-sub">Tarjeta de contenido</h3>
+      <div class="guia-rejilla">
+        <article class="sv-tarjeta">
+          <p class="sv-t-etiqueta">Cuaderno · Estructura</p>
+          <h3><a href="#tarjetas">Título de un artículo de ejemplo</a></h3>
+          <p>Resumen breve del contenido. <span class="guia-demo">Demostración</span></p>
+          <p class="sv-t-meta">6 min de lectura</p>
+        </article>
+        <article class="sv-tarjeta sin-fondo">
+          <p class="sv-t-etiqueta">Sin fondo</p>
+          <h3><a href="#tarjetas">Variante sobre el fondo de la página</a></h3>
+          <p>Para listas largas donde las superficies cargarían la composición. <span class="guia-demo">Demostración</span></p>
+        </article>
+      </div>
+      <h3 class="guia-sub">Tarjeta de obra audiovisual (fotograma 16:9 o afiche 2:3, sin recortar)</h3>
+      <div class="sv-grilla">
+        <article class="sv-obra">
+          <div class="sv-obra-imagen"><img src="../../img/hojeos-3.jpg" width="1400" height="785" alt="Un ojo dibujado con lápiz rojo"></div>
+          <p class="sv-obra-num">01</p>
+          <h3><a href="../../obra/hojeos/">Hojeos</a></h3>
+          <p class="sv-obra-datos">2021 · Guion y dirección de sonido</p>
+          <p class="sv-obra-premio"><b>2021</b> Fenacies de Oro</p>
+        </article>
+        <article class="sv-obra">
+          <div class="sv-obra-imagen"><img src="../../img/disonancia-3.jpg" width="1400" height="778" alt="Reflejo en un espejo dorado: una chica sonríe y un chico la mira desde atrás"></div>
+          <p class="sv-obra-num">02</p>
+          <h3><a href="../../obra/disonancia/">Disonancia</a></h3>
+          <p class="sv-obra-datos">2020 · Guion</p>
+        </article>
+        <article class="sv-obra afiche">
+          <div class="sv-obra-imagen"><img src="../../img/pulseada-poster.jpg" width="990" height="1400" alt="Afiche de Pulseada"></div>
+          <p class="sv-obra-num">03</p>
+          <h3><a href="../../obra/pulseada/">Pulseada</a></h3>
+          <p class="sv-obra-datos">2020 · Dirección</p>
+        </article>
+      </div>
+      <p class="guia-nota">Disonancia 03 muestra las franjas negras de origen sobre el marco negro: así se verán en la grilla de la fase 2D.</p>
+    </section>
+
+    <!-- 8. Formularios -->
+    <section class="guia-seccion" id="formularios" aria-labelledby="formularios-t">
+      <h2 id="formularios-t">Formularios</h2>
+      <p>Etiqueta siempre visible, ayuda debajo y error con ícono y texto, vinculado al campo con <code>aria-describedby</code>.</p>
+      <form class="guia-rejilla dos" action="#formularios" onsubmit="return false" novalidate>
+        <div class="sv-campo">
+          <label for="d-nombre">Nombre <span class="req" aria-hidden="true">*</span></label>
+          <input class="sv-control" id="d-nombre" name="nombre" autocomplete="name" required aria-describedby="d-nombre-ayuda">
+          <p class="sv-ayuda" id="d-nombre-ayuda">Como querés que te llame.</p>
+        </div>
+        <div class="sv-campo">
+          <label for="d-correo">Correo electrónico <span class="req" aria-hidden="true">*</span></label>
+          <input class="sv-control" id="d-correo" name="correo" type="email" value="correo-sin-arroba" autocomplete="email" required aria-invalid="true" aria-describedby="d-correo-error">
+          <p class="sv-error-campo" id="d-correo-error"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#alerta"/></svg> Falta la arroba: revisá el correo.</p>
+        </div>
+        <div class="sv-campo">
+          <label for="d-tipo">Tipo de proyecto</label>
+          <div class="sv-selector">
+            <select class="sv-control" id="d-tipo" name="tipo"><option>Elegí una opción</option><option>Guion por encargo</option><option>Revisión de guion</option></select>
+            <svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#abajo"/></svg>
+          </div>
+        </div>
+        <div class="sv-campo">
+          <label for="d-off">Campo desactivado</label>
+          <input class="sv-control" id="d-off" value="No editable" disabled>
+        </div>
+        <div class="sv-campo" style="grid-column:1/-1">
+          <label for="d-texto">Contame tu proyecto</label>
+          <textarea class="sv-control" id="d-texto" name="texto" placeholder="¿De qué se trata?"></textarea>
+        </div>
+        <label class="check"><input type="checkbox" checked> Acepto que me escriban a este correo</label>
+        <div class="guia-fila"><button class="boton" type="submit">Enviar</button><button class="boton linea" type="reset">Borrar</button></div>
+      </form>
+      <p class="guia-nota">Bordes de campo: 3,3:1 sobre el fondo y 3,8:1 sobre superficie (mínimo 3:1 para componentes). Error: 5,7:1.</p>
+    </section>
+
+    <!-- 9. Buscador, filtros, paginación -->
+    <section class="guia-seccion" id="filtros" aria-labelledby="filtros-t">
+      <h2 id="filtros-t">Buscador, filtros, selectores y paginación</h2>
+      <p>Un solo criterio para los filtros: botones con <code>aria-pressed</code>; activo = relleno marfil y texto oscuro. Hoy el sitio usa tres variantes distintas (ver informe).</p>
+      <form class="sv-buscador" role="search" action="#filtros" onsubmit="return false">
+        <label class="sr" for="d-buscar">Buscar en el catálogo de demostración</label>
+        <svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#buscar"/></svg>
+        <input class="sv-control" id="d-buscar" type="search" placeholder="Título, autor o tema" aria-describedby="d-buscar-estado">
+        <button class="sv-buscador-limpiar" type="button" aria-label="Borrar la búsqueda" hidden><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#cerrar"/></svg></button>
+        <p class="sv-buscador-estado" id="d-buscar-estado" aria-live="polite">12 resultados</p>
+      </form>
+      <h3 class="guia-sub">Filtros</h3>
+      <div class="sv-filtros" role="group" aria-label="Filtrar por formato (demostración)">
+        <button class="sv-filtro" type="button" aria-pressed="true">Todo <span class="cuenta">12</span></button>
+        <button class="sv-filtro" type="button" aria-pressed="false">Cine <span class="cuenta">5</span></button>
+        <button class="sv-filtro" type="button" aria-pressed="false">Series <span class="cuenta">3</span></button>
+        <button class="sv-filtro es-hover" type="button" aria-pressed="false">Al pasar</button>
+        <button class="sv-filtro es-foco" type="button" aria-pressed="false">Con foco</button>
+      </div>
+      <h3 class="guia-sub">Segmentos (vista)</h3>
+      <div class="sv-segmentos" role="group" aria-label="Vista (demostración)">
+        <button class="sv-filtro" type="button" aria-pressed="true">Grilla</button>
+        <button class="sv-filtro" type="button" aria-pressed="false">Lista</button>
+      </div>
+      <h3 class="guia-sub">Paginación</h3>
+      <nav class="sv-paginacion" aria-label="Paginación (demostración)">
+        <ol>
+          <li><span class="anterior" aria-disabled="true"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg> Anterior</span></li>
+          <li><a href="#filtros" aria-current="page">1</a></li>
+          <li><a href="#filtros">2</a></li>
+          <li><a href="#filtros">3</a></li>
+          <li><a class="siguiente" href="#filtros">Siguiente <svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#siguiente"/></svg></a></li>
+        </ol>
+      </nav>
+    </section>
+
+    <!-- 10. Mensajes -->
+    <section class="guia-seccion" id="mensajes" aria-labelledby="mensajes-t">
+      <h2 id="mensajes-t">Mensajes, estados vacíos e indicadores de carga</h2>
+      <div class="guia-rejilla dos">
+        <div class="sv-mensaje error"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#alerta"/></svg><p><b>No se pudo enviar.</b> Revisá los campos marcados e intentá de nuevo.</p></div>
+        <div class="sv-mensaje exito"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#ok"/></svg><p><b>Mensaje preparado.</b> Se abrió tu programa de correo.</p></div>
+        <div class="sv-mensaje aviso"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#alerta"/></svg><p><b>Sin conexión.</b> Algunas imágenes pueden tardar.</p></div>
+        <div class="sv-mensaje"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#info"/></svg><p><b>Información.</b> Texto neutro de apoyo. <span class="guia-demo">Demostración</span></p></div>
+      </div>
+      <h3 class="guia-sub">Estado vacío</h3>
+      <div class="sv-vacio">
+        <p class="sv-t-etiqueta">Fundido a negro.</p>
+        <h3>No hay resultados para esa búsqueda</h3>
+        <p>Probá con otra palabra o quitá algún filtro. <span class="guia-demo">Demostración</span></p>
+        <button class="boton linea chico" type="button">Quitar filtros</button>
+      </div>
+      <h3 class="guia-sub">Carga</h3>
+      <div class="sv-carga" role="status"><div class="sv-carga-barra" aria-hidden="true"></div><p class="sv-carga-texto">Cargando el catálogo…</p></div>
+      <div class="sv-esqueleto" style="height:14px;max-width:420px;margin-top:16px" aria-hidden="true"></div>
+      <div class="sv-esqueleto" style="height:14px;max-width:300px;margin-top:8px" aria-hidden="true"></div>
+    </section>
+
+    <!-- 11. Ventanas y galería -->
+    <section class="guia-seccion" id="dialogos" aria-labelledby="dialogos-t">
+      <h2 id="dialogos-t">Ventanas emergentes y galería</h2>
+      <p>Ventanas con <code>&lt;dialog&gt;</code> nativo: atrapa el foco, cierra con Escape y devuelve el foco al botón que la abrió. La galería y el visor existentes se reutilizan.</p>
+      <button class="boton linea" type="button" id="abrir-dialogo" aria-haspopup="dialog">Abrir ventana de ejemplo</button>
+      <dialog class="sv-dialogo" id="dialogo" aria-labelledby="dialogo-t">
+        <div class="sv-dialogo-cab"><h2 id="dialogo-t">Ventana de ejemplo</h2><button class="sv-cerrar" type="button" data-cerrar aria-label="Cerrar"><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#cerrar"/></svg></button></div>
+        <div class="sv-dialogo-cuerpo"><p>Contenido de la ventana. <span class="guia-demo">Demostración</span></p></div>
+        <div class="sv-dialogo-pie"><button class="boton linea chico" type="button" data-cerrar>Cancelar</button><button class="boton chico" type="button" data-cerrar>Aceptar</button></div>
+      </dialog>
+      <h3 class="guia-sub">Galería (componente existente: <code>.galeria</code> + visor)</h3>
+      <ul class="galeria">
+        <li><button type="button" data-visor="../../img/luna-2.jpg" aria-label="Ampliar fotograma 1"><img src="../../img/luna-2.jpg" width="1400" height="787" alt="Dos chicos sentados en el piso de madera de un escenario, bajo una luz cálida"><span class="n">1</span></button></li>
+        <li><button type="button" data-visor="../../img/solapero-4.jpg" aria-label="Ampliar fotograma 2"><img src="../../img/solapero-4.jpg" width="1400" height="785" alt="Una joven mira a cámara mientras, detrás, el sonidista se ríe"><span class="n">2</span></button></li>
+      </ul>
+      <p class="guia-nota">En la guía el visor no está conectado: la galería se muestra solo por su aspecto.</p>
+    </section>
+
+    <!-- 12. Íconos -->
+    <section class="guia-seccion" id="iconos" aria-labelledby="iconos-t">
+      <h2 id="iconos-t">Iconografía</h2>
+      <p>Dibujo propio en una cuadrícula de 24, trazo de 2 px y extremos rectos, como los filetes. Toman el color del texto. Los decorativos llevan <code>aria-hidden="true"</code>; un botón con solo ícono lleva <code>aria-label</code>.</p>
+      <ul class="iconos"><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#anterior"/></svg><span>anterior</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#siguiente"/></svg><span>siguiente</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#abajo"/></svg><span>abajo</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#flecha"/></svg><span>flecha</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#externo"/></svg><span>externo</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#cerrar"/></svg><span>cerrar</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#menu"/></svg><span>menu</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#buscar"/></svg><span>buscar</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#filtro"/></svg><span>filtro</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#descarga"/></svg><span>descarga</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#reproducir"/></svg><span>reproducir</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#mas"/></svg><span>mas</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#menos"/></svg><span>menos</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#ok"/></svg><span>ok</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#alerta"/></svg><span>alerta</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#info"/></svg><span>info</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#claqueta"/></svg><span>claqueta</span></li><li><svg class="sv-icono" aria-hidden="true" focusable="false"><use href="../../img/iconos/sistema.svg#pagina"/></svg><span>pagina</span></li></ul>
+    </section>
+
+    <!-- 13. Identidades -->
+    <section class="guia-seccion" id="identidades" aria-labelledby="identidades-t">
+      <h2 id="identidades-t">Identidades de sección</h2>
+      <p>Una misma paleta y los mismos componentes; cada sección cambia superficies, filetes, rótulos y títulos con <code>data-identidad</code>. Xunniverse mantiene su propia paleta y no se define acá.</p>
+      <div class="guia-rejilla dos"><div class="identidad" data-identidad="obra">
+          <p class="sv-t-etiqueta">data-identidad="obra"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Obra · Filmoteca</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Sala a oscuras: fotogramas sobre negro y numeración de lata. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="proyectos">
+          <p class="sv-t-etiqueta">data-identidad="proyectos"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Proyectos · Dossier de producción</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Hoja clara con tinta, sello en rojo oscuro. <span class="guia-demo">Demostración</span></p>
+            <span class="sv-estado" data-estado="desarrollo">En desarrollo</span><p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="fuera-de-guion">
+          <p class="sv-t-etiqueta">data-identidad="fuera-de-guion"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Fuera de guion · Revista cultural</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Filete doble y títulos en caja baja. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="cuaderno">
+          <p class="sv-t-etiqueta">data-identidad="cuaderno"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Cuaderno · Publicación literaria</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Columna estrecha, sin rojo en el texto. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="laboratorio">
+          <p class="sv-t-etiqueta">data-identidad="laboratorio"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Laboratorio · Taller creativo</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Bordes de boceto, discontinuos. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="servicios">
+          <p class="sv-t-etiqueta">data-identidad="servicios"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Servicios · Profesional</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Bordes firmes, rótulos en Montserrat. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div>
+        <div class="identidad" data-identidad="sobre-mi">
+          <p class="sv-t-etiqueta">data-identidad="sobre-mi"</p>
+          <article class="sv-tarjeta">
+            <p class="sv-t-etiqueta">Sobre mí · Documental</p>
+            <h3><a href="#identidades">Título de ejemplo</a></h3>
+            <p>Acento gris, créditos en Courier. <span class="guia-demo">Demostración</span></p>
+            <p class="sv-t-meta">Metadato · 2026</p>
+          </article>
+        </div></div>
+    </section>
+
+    <!-- 14. Responsive -->
+    <section class="guia-seccion" id="responsive" aria-labelledby="responsive-t">
+      <h2 id="responsive-t">Componentes responsive</h2>
+      <p>La grilla pasa de varias columnas a una sola sin puntos de corte propios (columnas de al menos 260 px). El marco se puede estirar desde la esquina para probar anchos.</p>
+      <div class="guia-marco">
+        <div class="sv-grilla">
+          <article class="sv-tarjeta"><p class="sv-t-etiqueta">Uno</p><h3><a href="#responsive">Tarjeta</a></h3><p>Se acomoda sola.</p></article>
+          <article class="sv-tarjeta"><p class="sv-t-etiqueta">Dos</p><h3><a href="#responsive">Tarjeta</a></h3><p>Se acomoda sola.</p></article>
+          <article class="sv-tarjeta"><p class="sv-t-etiqueta">Tres</p><h3><a href="#responsive">Tarjeta</a></h3><p>Se acomoda sola.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+<script src="guia.js" defer></script>
+</body>
+</html>

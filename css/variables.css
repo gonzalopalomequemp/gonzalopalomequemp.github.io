@@ -50,3 +50,114 @@
 @media (max-width:560px){
   :root{--margen:20px;--sombra-hoja:7px 7px 0 var(--rojo)}
 }
+
+/* =========================================================
+   Sistema visual «Narrativa esencial» (fase 2C)
+   Tokens semánticos: nombran la FUNCIÓN, no el color. Se apoyan en los valores de arriba,
+   así que agregarlos no cambia nada de lo que ya se ve. Los componentes nuevos (css/sistema.css)
+   y el rediseño de cada sección (fase 2D en adelante) usan estos nombres.
+   Guía visual navegable: docs/design-system/ (no pública).
+   Puntos de corte del sitio (las media queries no aceptan variables; usar estos valores):
+     560px móvil · 880px tableta · 1024px escritorio (navegación completa)
+   ========================================================= */
+:root{
+  /* ---- Color: superficies, texto y bordes ---- */
+  --c-fondo:var(--fondo);              /* #101010 */
+  --c-superficie:var(--superficie);    /* #1C1C1C */
+  --c-superficie-alta:#262626;         /* elemento elevado o resaltado dentro de una superficie */
+  --c-papel:var(--hueso);              /* hoja de guion / dossier: fondo claro */
+  --c-texto:var(--hueso);              /* #F1EEE8 · 16,4:1 sobre el fondo */
+  --c-texto-2:var(--gris);             /* #9A9690 · 6,5:1 sobre el fondo, 5,8:1 sobre superficie */
+  --c-texto-suave:var(--texto-suave);  /* párrafos largos secundarios (#D3CFC8) */
+  --c-tinta:var(--tinta);              /* texto sobre papel · 15,8:1 */
+  --c-tinta-2:var(--tinta-gris);       /* texto secundario sobre papel · 5,5:1 */
+  --c-borde:var(--linea);              /* filetes decorativos (#2A2A2A): no delimitan controles */
+  --c-borde-control:var(--borde-fuerte);   /* borde de campos y botones secundarios · 3,3:1 sobre el fondo */
+  --c-borde-control-sup:#7A766F;       /* el mismo, sobre superficie · 3,8:1 (WCAG 1.4.11) */
+  --c-borde-fuerte:var(--hueso);       /* borde enfático (botón secundario, buscador principal) */
+
+  /* ---- Color: acento y estados ---- */
+  --c-acento:var(--rojo);              /* #D7281F · fondos, filetes, indicadores (3,8:1: solo gráfico o texto grande) */
+  --c-acento-texto:var(--rojo-texto);  /* #EF5B4F · el rojo para texto chico · 5,7:1 */
+  --c-sobre-acento:#fff;               /* texto sobre el rojo · 5,0:1 */
+  --c-activo:var(--rojo);              /* filtro, pestaña o página actual */
+  --c-foco:var(--rojo-texto);          /* contorno de foco */
+  --c-foco-sobre-acento:#fff;          /* foco sobre fondos rojos */
+  --c-error:var(--rojo-texto);         /* mensaje de error · 5,7:1 (siempre con ícono y texto, nunca solo color) */
+  --c-error-borde:var(--rojo);
+  --c-exito:#6FBF8A;                   /* 8,6:1 sobre el fondo */
+  --c-exito-papel:#1D6B3A;             /* éxito sobre papel · 5,6:1 */
+  --c-aviso:#E0B53C;                   /* 9,8:1 sobre el fondo */
+  --c-velo:rgba(0,0,0,.88);            /* fondo detrás de ventanas emergentes */
+  --c-seleccion:rgba(215,40,31,.35);
+
+  /* ---- Foco ---- */
+  --foco-ancho:3px;
+  --foco-separacion:3px;
+
+  /* ---- Tipografía ---- */
+  --f-titulo:var(--sans);              /* Montserrat: títulos, navegación y texto */
+  --f-texto:var(--sans);
+  --f-guion:var(--guion);              /* Courier Prime: etiquetas, metadatos, créditos, referencias */
+  /* Escala: de mini a pantalla. Las grandes se adaptan al ancho sin superar su tope. */
+  --t-mini:13px;                       /* = --fs-mini · etiquetas, numeración */
+  --t-chico:14px;                      /* = --fs-chico · metadatos, créditos */
+  --t-medio:15px;                      /* = --fs-medio · controles, descripciones breves */
+  --t-base:17px;                       /* = --fs-base · cuerpo */
+  --t-lectura:clamp(17px,.4vw + 16px,19px);   /* cuerpo de lectura larga (Cuaderno, reseñas) */
+  --t-destacado:clamp(19px,1vw + 15px,24px);  /* entradillas, lemas */
+  --t-subtitulo:clamp(20px,1.2vw + 15px,28px);
+  --t-titulo-3:clamp(22px,1.6vw + 15px,32px); /* título de tarjeta grande o bloque */
+  --t-titulo-2:clamp(28px,3vw + 14px,48px);   /* título de sección dentro de una página */
+  --t-titulo-1:clamp(30px,min(9vw,6.4vw + 18px),84px); /* título principal (= .titulo de las secciones) */
+  /* Alturas de línea */
+  --lh-apretada:.92;                   /* títulos en mayúsculas */
+  --lh-titulo:1.1;
+  --lh-compacta:1.35;                  /* metadatos, tarjetas */
+  --lh-texto:1.65;                     /* cuerpo (= body) */
+  --lh-lectura:1.75;                   /* lectura larga */
+  /* Pesos y espaciado de letras */
+  --peso-texto:400;
+  --peso-medio:600;
+  --peso-fuerte:700;
+  --peso-titulo:800;
+  --peso-pantalla:900;
+  --tracking-titulo:-.03em;
+  --tracking-rotulo:.06em;
+
+  /* ---- Espaciado (escala de 4 px) ---- */
+  --e-1:4px; --e-2:8px; --e-3:12px; --e-4:16px; --e-5:24px; --e-6:32px; --e-7:48px; --e-8:64px; --e-9:96px; --e-10:128px;
+
+  /* ---- Anchos ---- */
+  --ancho-max:var(--ancho);            /* 1200px · contenido */
+  --ancho-medio:880px;                 /* bloques de texto con imagen */
+  --ancho-lectura:68ch;                /* columna de lectura */
+  --ancho-texto:56ch;                  /* entradillas */
+
+  /* ---- Bordes y radios (moderados: la identidad es de líneas rectas) ---- */
+  --borde:1px;
+  --borde-grueso:2px;
+  --radio-0:0;
+  --radio-1:2px;                       /* campos y etiquetas */
+  --radio-2:4px;                       /* tarjetas y ventanas */
+  --radio-redondo:50%;                 /* solo avatares o indicadores circulares */
+
+  /* ---- Movimiento (todo se anula con «reducir movimiento») ---- */
+  --dur-rapida:.15s;
+  --dur-media:.25s;
+  --dur-lenta:.5s;
+  --curva:cubic-bezier(.2,.7,.2,1);
+  --curva-salida:ease;
+
+  /* ---- Capas ---- */
+  --z-base:1;
+  --z-elevado:2;
+  --z-pegajoso:39;                     /* barras pegajosas internas */
+  --z-barra:40;                        /* cabecera fija */
+  --z-menu:41;                         /* menú móvil */
+  --z-dialogo:90;                      /* ventanas emergentes no nativas */
+  --z-saltar:100;                      /* enlace «saltar al contenido» */
+}
+@media (prefers-reduced-motion:reduce){
+  :root{--dur-rapida:0s;--dur-media:0s;--dur-lenta:0s}
+}

@@ -20,7 +20,7 @@ PRUEBAS = RAIZ / "pruebas"
 RESULTADOS = PRUEBAS / "resultados"
 AXE = PRUEBAS / "node_modules" / "axe-core" / "axe.min.js"
 SITIO = "https://gonzalopalomequemp.github.io"
-FUERA = {".git", "node_modules", "pruebas", "cuaderno-vista-previa", "ediciones-manuales-respaldo", "herramientas"}
+FUERA = {".git", "node_modules", "pruebas", "cuaderno-vista-previa", "ediciones-manuales-respaldo", "herramientas", "docs"}  # docs: guía interna (se prueba aparte)
 
 _base = None
 

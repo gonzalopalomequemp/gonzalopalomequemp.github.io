@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Corre todas las pruebas y deja un resumen en pruebas/resultados/RESUMEN.md.
 
-    python3 pruebas/correr.py              # todo menos Lighthouse (unos 15 minutos)
+    python3 pruebas/correr.py              # todo menos Lighthouse, con regresión visual (unos 15 minutos)
     python3 pruebas/correr.py --rapido     # estático, consistencia, funcionales y laboratorio (2–3 minutos)
     python3 pruebas/correr.py --completo   # todo, con regeneración en copia y Lighthouse (30–45 minutos)
 
@@ -22,7 +22,7 @@ rapido = "--rapido" in sys.argv
 completo = "--completo" in sys.argv
 SUITES = [("estatico", []), ("consistencia", ["--regenerar"] if completo else []), ("funcionales", []), ("laboratorio", [])]
 if not rapido:
-    SUITES += [("navegador", []), ("xunniverse", [])]
+    SUITES += [("navegador", []), ("visual", []), ("guia_sistema", []), ("xunniverse", [])]
 if completo:
     SUITES += [("lighthouse", [])]
 

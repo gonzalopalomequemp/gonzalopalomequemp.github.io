@@ -18,7 +18,7 @@ datos/                     ← CONTENIDO EDITABLE
   proyectos.json           Proyectos en desarrollo
   universo/                Personajes, lugares, historias, cronología y spoilers de Xunniverse
   fuera-de-guion.json      Reseña destacada, favoritos, portadas de «Fuera de guion»
-  portada.js               Showreel, fotogramas de fondo y novedades de la portada
+  portada.js               Showreel, escena oculta y novedades de la portada
   cuaderno.json            Textos y categorías del «Cuaderno de guionista»
   servicios.json           Servicios, «Cómo trabajo», preguntas frecuentes, contacto, redes y Formspree
   sobre-mi.json            Biografías (castellano e inglés), áreas, formación, reconocimientos académicos y campos opcionales
@@ -27,6 +27,7 @@ css/                       ← ESTILOS
   variables.css            Colores, tipografías, márgenes y tamaños (único lugar donde se definen)
   base.css                 Reinicio, texto general y utilidades
   componentes.css          Piezas reutilizables: menú, botones, encabezados, galería, visor, pie…
+  sistema.css              Sistema visual (fase 2C): componentes «sv-» e identidades de sección. Hoy solo lo carga la guía
   portada.css              Secciones propias de la portada
   obra.css                 Páginas de cortometraje
   proyecto.css             Páginas de proyectos en desarrollo
@@ -285,9 +286,17 @@ python3 herramientas/nueva_pagina.py prensa "Prensa" --seccion sobre-mi
 
 Crea `prensa/index.html` con la cabecera, el menú, los estilos y el pie del sitio, y la suma al sitemap. Escribís el contenido dentro de `<main>`, usando los componentes de `css/componentes.css` (`.boton`, `.bloque`, `.bloque-t`, `.titulo`, `.intro`, `.galeria`…). Si necesita estilos propios, creá `css/prensa.css` y pasalo con `--css prensa.css`.
 
-### Colores, tipografías y medidas
+### Colores, tipografías y medidas (sistema visual)
 
 Están todos en `css/variables.css` (por ejemplo `--rojo`, `--hueso`, `--sans`, `--margen`). Cambiar una variable la cambia en todo el sitio; no hace falta tocar los demás CSS.
+
+Desde la fase 2C hay además **tokens semánticos** que nombran la función y no el color: `--c-texto`, `--c-texto-2`, `--c-acento`, `--c-acento-texto`, `--c-borde-control`, `--c-foco`, `--c-error`, la escala de letra `--t-*`, los espacios `--e-1` … `--e-10`, radios `--radio-*`, duraciones `--dur-*` y capas `--z-*`. Lo nuevo se escribe con estos.
+
+- **Componentes** del sistema: `css/sistema.css` (prefijo `sv-`: tarjetas, etiquetas, estados de proyecto, campos, buscador, filtros, paginación, ventanas, mensajes, estado vacío, carga, separadores). Los que ya existían se reutilizan: `.boton`, `.boton.linea`, `.slug`/`.titulo`/`.intro`, `.galeria` + visor, `.campo`, `.check`.
+- **Identidades de sección**: `data-identidad="obra|proyectos|fuera-de-guion|cuaderno|laboratorio|servicios|sobre-mi"` en un contenedor cambia superficies, filetes, rótulos y títulos sin cambiar la paleta.
+- **Íconos**: `img/iconos/sistema.svg`, con `<svg class="sv-icono" aria-hidden="true"><use href="img/iconos/sistema.svg#buscar"/></svg>`.
+- **Guía visual** (interna, con `noindex`, fuera del menú y del sitemap): `docs/design-system/` → en la vista previa local, `http://localhost:8000/docs/design-system/`.
+- Hoja de ruta y problemas pendientes: `docs/ROADMAP.md`.
 
 ---
 

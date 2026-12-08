@@ -1,0 +1,53 @@
+/* Maquetación propia de la guía (no forma parte del sistema): índice, muestras y rejillas de demostración */
+.guia-cab{border-bottom:1px solid var(--c-borde);padding:var(--e-6) 0 var(--e-5)}
+.guia-cab .envoltura{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:var(--e-4)}
+.guia-cab h1{font:var(--peso-pantalla) clamp(32px,6vw,64px)/.95 var(--f-titulo);text-transform:uppercase;letter-spacing:-.03em}
+.guia-aviso{display:inline-flex;gap:8px;align-items:center;border:1px solid var(--c-aviso);color:var(--c-aviso);font:700 12px var(--f-guion);text-transform:uppercase;padding:4px 10px;letter-spacing:.04em}
+.guia-demo{font:700 11px var(--f-guion);text-transform:uppercase;letter-spacing:.06em;color:var(--c-aviso)}
+.guia{display:grid;grid-template-columns:220px minmax(0,1fr);gap:var(--e-7);padding-top:var(--e-6);padding-bottom:var(--e-9)}
+.guia-indice{position:sticky;top:var(--e-5);align-self:start;max-height:calc(100vh - 48px);overflow:auto}
+.guia-indice ol{list-style:none;display:grid;gap:2px;font-size:var(--t-chico);counter-reset:i}
+.guia-indice a{display:flex;gap:10px;padding:6px 0;color:var(--c-texto-suave);text-decoration:none;min-height:32px;align-items:center}
+.guia-indice a::before{counter-increment:i;content:counter(i,decimal-leading-zero);font:700 12px var(--f-guion);color:var(--c-texto-2)}
+.guia-indice a:hover{color:var(--c-texto)}
+.guia-seccion{padding:var(--e-7) 0;border-top:1px solid var(--c-borde)}
+.guia-seccion:first-child{border-top:0;padding-top:0}
+.guia-seccion>h2{font:800 var(--t-titulo-2)/1.05 var(--f-titulo);letter-spacing:-.02em;margin-bottom:var(--e-3)}
+.guia-seccion>p{color:var(--c-texto-suave);max-width:70ch;margin-bottom:var(--e-5)}
+.guia-seccion h3.guia-sub{font:700 var(--t-chico) var(--f-guion);text-transform:uppercase;letter-spacing:.06em;color:var(--c-texto-2);margin:var(--e-6) 0 var(--e-3)}
+.guia-fila{display:flex;flex-wrap:wrap;gap:var(--e-3);align-items:center}
+.guia-rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:var(--e-5)}
+.guia-rejilla.dos{grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
+.guia-nota{font:400 var(--t-chico)/1.5 var(--f-guion);color:var(--c-texto-2);margin-top:var(--e-2)}
+.guia-nota code,.guia-seccion code{font-family:var(--f-guion);font-size:.92em;color:var(--c-texto);background:var(--c-superficie);padding:1px 5px}
+/* Muestras de color */
+.muestra{display:grid;gap:8px;min-width:0}
+.muestra-color{height:84px;border:1px solid var(--c-borde-control)}
+.muestra b{font-size:var(--t-medio)}
+.muestra span{font:400 12px/1.5 var(--f-guion);color:var(--c-texto-2);overflow-wrap:anywhere}
+/* Escala tipográfica */
+.escala{display:grid;gap:var(--e-4)}
+.escala>div{display:grid;grid-template-columns:200px minmax(0,1fr);gap:var(--e-4);align-items:baseline;border-bottom:1px solid var(--c-borde);padding-bottom:var(--e-3)}
+.escala code{font:400 12px var(--f-guion);color:var(--c-texto-2);background:none;padding:0}
+/* Estados forzados para mostrarlos quietos */
+.es-hover.boton{background:transparent;color:var(--hueso)}
+.es-hover.boton.linea{background:var(--hueso);color:var(--negro)}
+.es-foco{outline:var(--foco-ancho) solid var(--c-foco);outline-offset:var(--foco-separacion)}
+.es-hover.sv-filtro{border-color:var(--c-texto)}
+.es-hover.sv-control{border-color:var(--c-texto-2)}
+/* Identidades */
+.identidad{padding:var(--e-5);background:var(--id-fondo);border:1px solid var(--c-borde);display:grid;gap:var(--e-4);align-content:start}
+.identidad>.sv-t-etiqueta{color:var(--c-texto-2)}
+/* Íconos */
+.iconos{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:var(--e-3);list-style:none}
+.iconos li{display:grid;justify-items:center;gap:8px;padding:var(--e-4) var(--e-2);border:1px solid var(--c-borde);font:400 12px var(--f-guion);color:var(--c-texto-2)}
+.iconos .sv-icono{color:var(--c-texto)}
+/* Responsive */
+.guia-marco{border:1px dashed var(--c-borde-control);padding:var(--e-4);resize:horizontal;overflow:auto;max-width:100%;min-width:280px}
+@media (max-width:880px){
+  .guia{grid-template-columns:1fr;gap:var(--e-5)}
+  .guia-indice{position:static;max-height:none}
+  .guia-indice ol{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .escala>div{grid-template-columns:1fr;gap:4px}
+}
+[data-identidad="proyectos"] .guia-demo{color:#7A5A00}

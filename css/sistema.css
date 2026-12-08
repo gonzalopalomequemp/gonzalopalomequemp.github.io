@@ -1,0 +1,269 @@
+/* =========================================================
+   Sistema visual «Narrativa esencial» — componentes reutilizables (fase 2C)
+   Requiere variables.css, base.css y componentes.css.
+
+   Cómo se usa
+   - Los componentes nuevos llevan el prefijo «sv-» (sistema visual) para no chocar con
+     los existentes. Los que ya funcionan se reutilizan tal cual: .boton, .boton.linea,
+     .slug / .titulo / .intro (encabezados), .galeria + .visor, .campo, .check.
+   - Hoy esta hoja solo la carga la guía (docs/design-system/). En la fase 2D cada sección
+     la suma a su página y reemplaza de a poco sus piezas propias por estas.
+   - Solo AGREGA reglas: si se carga en una página existente, no cambia nada de lo que ya hay.
+   - Identidades de sección: un atributo data-identidad="obra|proyectos|fuera-de-guion|
+     cuaderno|laboratorio|servicios|sobre-mi" en un contenedor cambia las variables --id-*
+     que leen los componentes (superficie, filetes, rótulos, títulos…). La paleta es una sola.
+   ========================================================= */
+
+/* ---------- 0. Identidades de sección (solo variables) ---------- */
+/* Valores por defecto: los de la portada */
+:root{
+  --id-fondo:var(--c-fondo);
+  --id-superficie:var(--c-superficie);
+  --id-texto:var(--c-texto);
+  --id-texto-2:var(--c-texto-2);
+  --id-acento:var(--c-acento);
+  --id-acento-texto:var(--c-acento-texto);
+  --id-borde:var(--c-borde);
+  --id-borde-estilo:solid;
+  --id-rotulo-fuente:var(--f-guion);
+  --id-rotulo-caja:uppercase;
+  --id-titulo-peso:var(--peso-titulo);
+  --id-titulo-caja:uppercase;
+  --id-medida:var(--ancho-lectura);
+  --id-radio:var(--radio-0);
+  --id-marco:#000;                       /* fondo detrás de fotogramas y afiches */
+}
+/* Obra — filmoteca: sala a oscuras, fotogramas sobre negro, numeración como en una lata de película */
+[data-identidad="obra"]{--id-superficie:#000;--id-titulo-peso:var(--peso-pantalla)}
+/* Proyectos — dossier de producción: hoja clara, tinta negra, sello en rojo oscuro */
+[data-identidad="proyectos"]{--id-superficie:var(--c-papel);--id-texto:var(--c-tinta);--id-texto-2:var(--c-tinta-2);
+  --id-acento:var(--rojo-osc);--id-acento-texto:var(--rojo-osc);--id-borde:var(--c-tinta)}
+/* Fuera de guion — revista cultural: filete doble, títulos en caja baja muy apretados */
+[data-identidad="fuera-de-guion"]{--id-borde-estilo:double;--id-borde:var(--c-texto-2);--id-titulo-peso:var(--peso-pantalla);
+  --id-titulo-caja:none;--id-rotulo-fuente:var(--f-titulo)}
+/* Cuaderno — publicación literaria: sin acento rojo en el texto, columna estrecha, títulos en caja baja */
+[data-identidad="cuaderno"]{--id-superficie:transparent;--id-acento:var(--c-texto);--id-acento-texto:var(--c-texto);
+  --id-texto-2:var(--c-texto-suave);--id-titulo-peso:var(--peso-fuerte);--id-titulo-caja:none;--id-rotulo-caja:none;--id-medida:62ch}
+/* Laboratorio — taller creativo: bordes de boceto (discontinuos), esquinas apenas suavizadas */
+[data-identidad="laboratorio"]{--id-borde-estilo:dashed;--id-borde:var(--c-borde-control-sup);--id-radio:var(--radio-1)}
+/* Servicios — profesional: bordes firmes, títulos en caja baja, rótulos en Montserrat */
+[data-identidad="servicios"]{--id-borde:var(--c-borde-control-sup);--id-titulo-caja:none;--id-rotulo-fuente:var(--f-titulo)}
+/* Sobre mí — documental: superficie transparente, acento gris, créditos en Courier */
+[data-identidad="sobre-mi"]{--id-superficie:transparent;--id-acento:var(--c-texto-2);--id-acento-texto:var(--c-texto-2)}
+/* Xunniverse conserva su propia paleta (css/universo.css): no se define acá. */
+
+/* ---------- 1. Tipografía ---------- */
+.sv-t-titulo-1{font:var(--peso-pantalla) var(--t-titulo-1)/var(--lh-apretada) var(--f-titulo);text-transform:var(--id-titulo-caja);letter-spacing:var(--tracking-titulo);overflow-wrap:break-word}
+.sv-t-titulo-2{font:var(--id-titulo-peso) var(--t-titulo-2)/var(--lh-titulo) var(--f-titulo);text-transform:var(--id-titulo-caja);letter-spacing:-.02em;overflow-wrap:break-word}
+.sv-t-titulo-3{font:var(--peso-fuerte) var(--t-titulo-3)/var(--lh-titulo) var(--f-titulo);letter-spacing:-.01em}
+.sv-t-subtitulo{font:var(--peso-medio) var(--t-subtitulo)/1.3 var(--f-titulo)}
+.sv-t-destacado{font:var(--peso-medio) var(--t-destacado)/1.4 var(--f-titulo);max-width:var(--ancho-texto)}
+.sv-t-cuerpo{font:var(--peso-texto) var(--t-base)/var(--lh-texto) var(--f-texto);max-width:var(--id-medida)}
+.sv-t-lectura{font:var(--peso-texto) var(--t-lectura)/var(--lh-lectura) var(--f-texto);max-width:var(--id-medida)}
+.sv-t-descripcion{font:var(--peso-texto) var(--t-medio)/1.55 var(--f-texto);color:var(--c-texto-suave);max-width:var(--ancho-texto)}
+.sv-t-meta{font:var(--peso-texto) var(--t-chico)/var(--lh-compacta) var(--f-guion);color:var(--id-texto-2)}
+.sv-t-etiqueta{font:var(--peso-fuerte) var(--t-mini)/1.2 var(--id-rotulo-fuente);text-transform:var(--id-rotulo-caja);letter-spacing:var(--tracking-rotulo);color:var(--id-acento-texto)}
+.sv-t-credito{font:var(--peso-texto) var(--t-chico)/1.4 var(--f-guion);color:var(--c-texto-2)}
+.sv-t-credito i{color:var(--c-texto)}
+
+/* ---------- 2. Íconos (img/iconos/sistema.svg) ---------- */
+.sv-icono{width:20px;height:20px;flex:none;display:inline-block;vertical-align:middle;color:inherit}
+.sv-icono.chico{width:16px;height:16px}
+.sv-icono.grande{width:28px;height:28px}
+
+/* ---------- 3. Botones: se reutiliza .boton / .boton.linea; acá solo estados y variantes que faltaban ---------- */
+.boton .sv-icono{margin:0 -4px}
+.boton.sv-solo-icono{padding:0;width:48px;min-width:48px}
+.boton.chico.sv-solo-icono{width:var(--toque);min-width:var(--toque)}
+.boton:disabled,.boton[aria-disabled="true"]{background:transparent;color:var(--c-texto-2);border-color:var(--c-borde-control);cursor:not-allowed}
+.boton[aria-busy="true"]{cursor:progress}
+.boton[aria-busy="true"]::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:var(--radio-redondo);animation:sv-gira .8s linear infinite}
+.boton.sv-texto{background:none;border-color:transparent;color:var(--c-texto);padding-inline:4px;text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--c-acento)}
+.boton.sv-texto:hover{color:var(--c-acento-texto)}
+
+/* ---------- 4. Enlaces editoriales ---------- */
+.sv-enlace{color:var(--c-texto);font-weight:var(--peso-medio);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;text-decoration-color:var(--c-texto-2);transition:text-decoration-color var(--dur-rapida),color var(--dur-rapida)}
+.sv-enlace:hover{text-decoration-color:var(--c-acento);color:var(--c-texto)}
+.sv-enlace.flecha{display:inline-flex;align-items:center;gap:8px;min-height:var(--toque)}
+.sv-enlace.flecha::after{content:"→";content:"→" / "";color:var(--c-acento-texto);transition:transform var(--dur-rapida)}
+.sv-enlace.flecha:hover::after{transform:translateX(3px)}
+.sv-enlace[href^="http"]:not([href*="gonzalopalomequemp.github.io"]) .sv-icono{width:14px;height:14px;margin-left:4px}
+
+/* ---------- 5. Encabezado de sección (rótulo + título + entradilla) ---------- */
+/* Reúne las piezas existentes .slug, .titulo e .intro con los tokens: sirve para páginas internas */
+.sv-encabezado{display:grid;gap:var(--e-3);margin-bottom:var(--e-7)}
+.sv-encabezado .sv-rotulo{display:flex;align-items:center;gap:14px;font:var(--peso-fuerte) var(--t-chico) var(--id-rotulo-fuente);text-transform:var(--id-rotulo-caja);color:var(--id-acento-texto);letter-spacing:.02em}
+.sv-encabezado .sv-rotulo::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;opacity:.6}
+.sv-encabezado p:last-child{color:var(--c-texto-suave);max-width:var(--ancho-texto)}
+
+/* ---------- 6. Separadores editoriales ---------- */
+.sv-separador{border:0;border-top:var(--borde) var(--id-borde-estilo) var(--id-borde);margin:var(--e-7) 0}
+[data-identidad="fuera-de-guion"] .sv-separador,.sv-separador.doble{border-top-width:3px;border-top-style:double}
+.sv-separador.acento{border-top:var(--borde-grueso) solid var(--id-acento);width:48px}
+/* Transición de guion: «CORTE A:» alineado a la derecha */
+.sv-corte{display:block;text-align:right;font:var(--peso-fuerte) var(--t-mini) var(--f-guion);letter-spacing:var(--tracking-rotulo);color:var(--c-texto-2);margin:var(--e-7) 0}
+/* Encabezado de escena: número, texto y línea */
+.sv-escena{display:flex;align-items:center;gap:14px;font:var(--peso-fuerte) var(--t-chico) var(--f-guion);text-transform:uppercase;color:var(--c-acento-texto)}
+.sv-escena b{color:var(--c-texto-2);font-weight:var(--peso-texto)}
+.sv-escena::after{content:"";flex:1;max-width:220px;height:1px;background:currentColor;opacity:.6}
+
+/* ---------- 7. Etiquetas de categoría y estados de proyecto ---------- */
+.sv-etiquetas{display:flex;flex-wrap:wrap;gap:var(--e-2);list-style:none;padding:0}
+.sv-etiqueta{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:2px 9px;border:var(--borde) solid var(--c-borde-control);border-radius:var(--radio-1);
+  font:var(--peso-fuerte) var(--t-mini)/1.2 var(--f-guion);text-transform:uppercase;letter-spacing:.04em;color:var(--c-texto);background:transparent;text-decoration:none}
+.sv-etiqueta.acento{border-color:var(--c-acento);color:var(--c-acento-texto)}
+.sv-etiqueta.llena{background:var(--c-acento);border-color:var(--c-acento);color:var(--c-sobre-acento)}
+a.sv-etiqueta:hover{border-color:var(--c-texto)}
+[data-identidad="proyectos"] .sv-etiqueta{border-color:var(--c-tinta);color:var(--c-tinta)}
+/* Estado de un proyecto: el texto dice el estado; la marca (vacía → llena) lo refuerza sin depender del color */
+.sv-estado{display:inline-flex;align-items:center;gap:8px;font:var(--peso-fuerte) var(--t-mini)/1.2 var(--f-guion);text-transform:uppercase;letter-spacing:.04em;color:var(--id-texto)}
+.sv-estado::before{content:"";width:12px;height:12px;border:var(--borde-grueso) solid var(--id-acento);flex:none}
+.sv-estado[data-estado="idea"]::before{border-style:dashed}
+.sv-estado[data-estado="escritura"]::before{background:linear-gradient(90deg,var(--id-acento) 33%,transparent 0)}
+.sv-estado[data-estado="desarrollo"]::before{background:linear-gradient(90deg,var(--id-acento) 50%,transparent 0)}
+.sv-estado[data-estado="produccion"]::before{background:linear-gradient(90deg,var(--id-acento) 75%,transparent 0)}
+.sv-estado[data-estado="terminado"]::before{background:var(--id-acento)}
+.sv-estado[data-estado="pausa"]::before{border-color:var(--c-texto-2);background:linear-gradient(90deg,transparent 30%,var(--c-texto-2) 30% 45%,transparent 45% 55%,var(--c-texto-2) 55% 70%,transparent 70%)}
+
+/* ---------- 8. Tarjetas ---------- */
+/* Tarjeta de contenido: filete superior, rótulo, título, texto y metadatos; toda la tarjeta es el enlace del título */
+.sv-tarjeta{position:relative;display:grid;gap:var(--e-3);align-content:start;padding:var(--e-5);background:var(--id-superficie);color:var(--id-texto);
+  border-top:var(--borde-grueso) var(--id-borde-estilo) var(--id-acento);border-radius:0 0 var(--id-radio) var(--id-radio);min-width:0}
+[data-identidad="fuera-de-guion"] .sv-tarjeta{border-top-width:4px}
+.sv-tarjeta.sin-fondo{background:transparent;padding-inline:0}
+.sv-tarjeta h3{font:var(--id-titulo-peso) var(--t-subtitulo)/var(--lh-titulo) var(--f-titulo);text-transform:var(--id-titulo-caja);letter-spacing:-.01em;overflow-wrap:break-word}
+.sv-tarjeta h3 a{text-decoration:none;color:inherit}
+.sv-tarjeta h3 a::after{content:"";position:absolute;inset:0}          /* enlace extendido: un solo punto de tabulación por tarjeta */
+.sv-tarjeta h3 a:focus-visible{outline:0}
+.sv-tarjeta:has(h3 a:focus-visible){outline:var(--foco-ancho) solid var(--c-foco);outline-offset:var(--foco-separacion)}
+.sv-tarjeta:hover h3{color:var(--id-acento-texto)}
+.sv-tarjeta p{font-size:var(--t-medio);line-height:1.55;color:var(--id-texto-2)}
+.sv-tarjeta .sv-t-meta{color:var(--id-texto-2)}
+.sv-tarjeta .sv-t-etiqueta{color:var(--id-acento-texto)}
+[data-identidad="proyectos"] .sv-tarjeta{border:var(--borde) solid var(--c-tinta);border-top:6px solid var(--id-acento)}
+[data-identidad="laboratorio"] .sv-tarjeta{border:var(--borde) dashed var(--id-borde);border-top:var(--borde-grueso) solid var(--id-acento)}
+/* Tarjeta de obra audiovisual: fotograma (16:9) o afiche (2:3) sobre negro, completo y sin recortar */
+.sv-obra{position:relative;display:grid;gap:var(--e-3);align-content:start;min-width:0;color:var(--c-texto)}
+.sv-obra-imagen{aspect-ratio:16/9;background:var(--id-marco);overflow:hidden}
+.sv-obra.afiche .sv-obra-imagen{aspect-ratio:2/3}
+.sv-obra-imagen img{width:100%;height:100%;object-fit:contain;transition:transform var(--dur-lenta) var(--curva-salida)}
+.sv-obra:hover .sv-obra-imagen img{transform:scale(1.02)}
+.sv-obra-num{font:var(--peso-fuerte) var(--t-mini) var(--f-guion);color:var(--c-acento-texto);letter-spacing:.04em}
+.sv-obra h3{font:var(--peso-pantalla) var(--t-subtitulo)/1.05 var(--f-titulo);text-transform:uppercase;letter-spacing:-.01em}
+.sv-obra h3 a{text-decoration:none;color:inherit}
+.sv-obra h3 a::after{content:"";position:absolute;inset:0}
+.sv-obra h3 a:focus-visible{outline:0}
+.sv-obra:has(h3 a:focus-visible){outline:var(--foco-ancho) solid var(--c-foco);outline-offset:var(--foco-separacion)}
+.sv-obra:hover h3{color:var(--c-acento-texto)}
+.sv-obra-datos{font:var(--peso-texto) var(--t-chico)/1.4 var(--f-guion);color:var(--c-texto-2)}
+.sv-obra-premio{display:flex;gap:8px;align-items:baseline;font-size:var(--t-chico);color:var(--c-texto-suave)}
+.sv-obra-premio b{font:var(--peso-fuerte) var(--t-mini) var(--f-guion);color:var(--c-acento-texto)}
+.sv-grilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:var(--e-6) var(--e-5)}
+
+/* ---------- 9. Campos de formulario ---------- */
+.sv-campo{display:grid;gap:6px;min-width:0}
+.sv-campo label,.sv-campo legend{font:var(--peso-fuerte) 12px var(--f-guion);text-transform:uppercase;letter-spacing:.04em;color:var(--c-texto-suave)}
+.sv-campo .req{color:var(--c-acento-texto)}
+.sv-control{width:100%;min-height:46px;background:var(--c-fondo);color:var(--c-texto);border:var(--borde) solid var(--c-borde-control);border-radius:var(--radio-1);
+  font:500 var(--t-medio) var(--f-texto);padding:10px 12px;transition:border-color var(--dur-rapida)}
+textarea.sv-control{min-height:120px;resize:vertical;line-height:1.5}
+.sv-control::placeholder{color:var(--c-texto-2);opacity:1}
+.sv-control:hover{border-color:var(--c-texto-2)}
+.sv-control:focus-visible{outline:var(--foco-ancho) solid var(--c-foco);outline-offset:0;border-color:var(--c-texto)}
+.sv-control:disabled{opacity:.55;cursor:not-allowed}
+.sv-control[aria-invalid="true"]{border-color:var(--c-error-borde);border-width:var(--borde-grueso)}
+.sv-ayuda{font-size:var(--t-chico);color:var(--c-texto-2)}
+.sv-error-campo{display:flex;gap:6px;align-items:flex-start;font-size:var(--t-chico);font-weight:var(--peso-medio);color:var(--c-error)}
+.sv-error-campo .sv-icono{width:16px;height:16px;margin-top:2px}
+/* Selector: select nativo con flecha propia */
+.sv-selector{position:relative}
+.sv-selector select{appearance:none;padding-right:40px;cursor:pointer}
+.sv-selector .sv-icono{position:absolute;right:12px;bottom:13px;pointer-events:none;color:var(--c-texto-2)}
+/* Casilla y opción: se reutiliza .check */
+
+/* ---------- 10. Buscador ---------- */
+.sv-buscador{position:relative;max-width:640px}
+.sv-buscador input{padding-left:44px;padding-right:48px;min-height:52px;font-size:var(--t-base);border:var(--borde) solid var(--c-borde-fuerte)}
+.sv-buscador input::-webkit-search-cancel-button{display:none}
+.sv-buscador>.sv-icono{position:absolute;left:14px;top:16px;color:var(--c-texto-2);pointer-events:none}
+.sv-buscador-limpiar{position:absolute;right:4px;top:4px;width:var(--toque);height:var(--toque);display:grid;place-items:center;background:none;border:0;color:var(--c-texto-2);cursor:pointer}
+.sv-buscador-limpiar:hover{color:var(--c-texto)}
+.sv-buscador-estado{margin-top:var(--e-2);font:var(--peso-texto) var(--t-chico) var(--f-guion);color:var(--c-texto-2)}
+
+/* ---------- 11. Filtros (un solo criterio para todo el sitio) ---------- */
+/* Botones con aria-pressed. Activo: relleno claro y texto oscuro (el rojo queda para la acción principal
+   y para «estás acá»). Hoy conviven tres variantes (.filtros, .formatos, .vista): ver la auditoría. */
+.sv-filtros{display:flex;flex-wrap:wrap;gap:var(--e-2);list-style:none;padding:0}
+.sv-filtro{display:inline-flex;align-items:center;gap:8px;min-height:var(--toque);padding:0 14px;background:transparent;color:var(--c-texto);
+  border:var(--borde) solid var(--c-borde-control);border-radius:var(--radio-1);font:var(--peso-medio) var(--t-chico) var(--f-texto);cursor:pointer;
+  transition:border-color var(--dur-rapida),background var(--dur-rapida),color var(--dur-rapida)}
+.sv-filtro:hover{border-color:var(--c-texto)}
+.sv-filtro[aria-pressed="true"],.sv-filtro[aria-current]{background:var(--c-texto);color:var(--c-fondo);border-color:var(--c-texto)}
+.sv-filtro .cuenta{font:var(--peso-fuerte) 12px var(--f-guion);color:var(--c-texto-2)}
+.sv-filtro[aria-pressed="true"] .cuenta,.sv-filtro[aria-current] .cuenta{color:var(--tinta-gris)}
+/* Pestañas segmentadas (vista grilla / lista) */
+.sv-segmentos{display:inline-flex;border:var(--borde) solid var(--c-borde-control);border-radius:var(--radio-1)}
+.sv-segmentos .sv-filtro{border:0;border-radius:0}
+.sv-segmentos .sv-filtro+.sv-filtro{border-left:var(--borde) solid var(--c-borde-control)}
+
+/* ---------- 12. Paginación ---------- */
+.sv-paginacion ol{display:flex;flex-wrap:wrap;align-items:center;gap:4px;list-style:none;padding:0}
+.sv-paginacion a,.sv-paginacion span{display:inline-grid;place-items:center;min-width:var(--toque);min-height:var(--toque);padding:0 8px;
+  font:var(--peso-fuerte) var(--t-chico) var(--f-guion);color:var(--c-texto);text-decoration:none;border-bottom:var(--borde-grueso) solid transparent}
+.sv-paginacion a:hover{border-bottom-color:var(--c-texto-2)}
+.sv-paginacion [aria-current="page"]{border-bottom-color:var(--c-acento);color:var(--c-texto)}
+.sv-paginacion .anterior,.sv-paginacion .siguiente{display:inline-flex;gap:6px;border:var(--borde) solid var(--c-borde-control);padding:0 12px}
+.sv-paginacion [aria-disabled="true"]{color:var(--c-texto-2);border-color:var(--c-borde)}
+
+/* ---------- 13. Galerías: se reutiliza .galeria + .visor (componentes.css, js/comun.js) ---------- */
+
+/* ---------- 14. Ventanas emergentes (dialog nativo) ---------- */
+.sv-dialogo{margin:auto;border:var(--borde) solid var(--c-borde-control-sup);border-top:var(--borde-grueso) solid var(--c-acento);border-radius:var(--radio-2);
+  background:var(--c-superficie);color:var(--c-texto);padding:0;width:min(560px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.sv-dialogo::backdrop{background:var(--c-velo)}
+.sv-dialogo-cab{display:flex;justify-content:space-between;align-items:center;gap:var(--e-4);padding:var(--e-4) var(--e-5);border-bottom:var(--borde) solid var(--c-borde)}
+.sv-dialogo-cab h2{font:var(--peso-fuerte) var(--t-destacado)/1.2 var(--f-titulo)}
+.sv-dialogo-cuerpo{padding:var(--e-5);overflow:auto}
+.sv-dialogo-pie{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:var(--e-3);padding:0 var(--e-5) var(--e-5)}
+.sv-cerrar{display:grid;place-items:center;width:var(--toque);height:var(--toque);background:none;border:var(--borde) solid var(--c-borde-control-sup);color:var(--c-texto);cursor:pointer}
+.sv-cerrar:hover{border-color:var(--c-texto)}
+
+/* ---------- 15. Mensajes (error, éxito, aviso, información) ---------- */
+/* Siempre ícono + texto: el color nunca es la única señal. role="alert" solo para errores que aparecen después de una acción. */
+.sv-mensaje{display:grid;grid-template-columns:auto 1fr;gap:var(--e-3);align-items:start;padding:var(--e-4);background:var(--c-superficie);
+  border-left:4px solid var(--c-texto-2);font-size:var(--t-medio);line-height:1.5;color:var(--c-texto)}
+.sv-mensaje .sv-icono{margin-top:1px}
+.sv-mensaje b{display:block}
+.sv-mensaje.error{border-left-color:var(--c-error-borde)}.sv-mensaje.error .sv-icono{color:var(--c-error)}
+.sv-mensaje.exito{border-left-color:var(--c-exito)}.sv-mensaje.exito .sv-icono{color:var(--c-exito)}
+.sv-mensaje.aviso{border-left-color:var(--c-aviso)}.sv-mensaje.aviso .sv-icono{color:var(--c-aviso)}
+
+/* ---------- 16. Estado vacío ---------- */
+.sv-vacio{display:grid;justify-items:start;gap:var(--e-3);padding:var(--e-7) var(--e-5);border:var(--borde) dashed var(--c-borde-control);text-align:left}
+.sv-vacio .sv-t-etiqueta{color:var(--c-texto-2)}
+.sv-vacio h3{font:var(--peso-fuerte) var(--t-subtitulo)/1.2 var(--f-titulo)}
+.sv-vacio p{color:var(--c-texto-suave);max-width:46ch}
+
+/* ---------- 17. Indicadores de carga ---------- */
+/* Barra que recorre el ancho, como el contador de una moviola. Va con role="status" y un texto para lectores de pantalla. */
+.sv-carga{display:grid;gap:var(--e-2);max-width:320px}
+.sv-carga-barra{height:2px;background:var(--c-borde);position:relative;overflow:hidden}
+.sv-carga-barra::after{content:"";position:absolute;inset:0 auto 0 0;width:30%;background:var(--c-acento);animation:sv-recorre 1.2s var(--curva) infinite}
+.sv-carga-texto{font:var(--peso-texto) var(--t-chico) var(--f-guion);color:var(--c-texto-2)}
+/* Bloque provisorio mientras llega el contenido (sin brillo animado) */
+.sv-esqueleto{background:var(--c-superficie);min-height:1em}
+@keyframes sv-recorre{from{transform:translateX(-100%)}to{transform:translateX(340%)}}
+@keyframes sv-gira{to{transform:rotate(360deg)}}
+
+/* ---------- Movimiento reducido ---------- */
+@media (prefers-reduced-motion:reduce){
+  .sv-carga-barra::after{animation:none;width:100%;opacity:.5}
+  .boton[aria-busy="true"]::before{animation:none;border-right-color:currentColor;opacity:.5}
+  .sv-obra-imagen img,.sv-enlace,.sv-enlace.flecha::after,.sv-filtro,.sv-control{transition:none}
+  .sv-obra:hover .sv-obra-imagen img{transform:none}
+}
+/* Colores forzados (Windows): los indicadores dibujados con fondo siguen viéndose */
+@media (forced-colors:active){
+  .sv-estado::before,.sv-carga-barra::after{background:CanvasText;border-color:CanvasText}
+  .sv-filtro[aria-pressed="true"]{outline:2px solid Highlight}
+}
